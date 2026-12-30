@@ -1,0 +1,58 @@
+{
+  "id": "LAB-112",
+  "module": "Capstone projects",
+  "title": "Privacy-conscious photo application",
+  "level": "Advanced",
+  "minutes": 5,
+  "requires": [],
+  "app": "PhotoBox",
+  "scene": "A photo journal needs user-selected images and private captions. Choose an architecture.",
+  "theory": "Media selection and caption retention are separate boundaries.",
+  "objective": "Route private journal captions.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Public gallery for captions",
+    "Picker plus app-private captions"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic PhotoBox case.",
+    "Route private journal captions.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Media selection and caption retention are separate boundaries."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "CODE",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/security-tips",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "25 points · Model the data flow and identify who can access the PhotoBox fixture.",
+    "25 points · Explain and implement this control — Internal storage.",
+    "25 points · Attach a repeatable positive and negative test including expected and observed outcomes.",
+    "25 points · Document remaining risk and justify the following conclusion — Media selection and caption retention are separate boundaries."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Route private journal captions",
+    "options": [
+      "Internal storage",
+      "Shared gallery",
+      "Public captions folder"
+    ],
+    "target": 0
+  }
+}

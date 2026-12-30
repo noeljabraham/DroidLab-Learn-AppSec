@@ -1,0 +1,57 @@
+{
+  "id": "LAB-040",
+  "module": "Authentication and identity",
+  "title": "Building a secure authentication flow",
+  "level": "Beginner",
+  "minutes": 5,
+  "requires": [],
+  "app": "CampusConnect",
+  "scene": "A portal allows profile access after token expiry when offline. Define a protected flow.",
+  "theory": "An explicit expiry boundary prevents stale authorization.",
+  "objective": "Choose the expected protected response for an expired session.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Extend expired sessions silently",
+    "Lock protected views until renewed"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic CampusConnect case.",
+    "Choose the expected protected response for an expired session.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "An explicit expiry boundary prevents stale authorization."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "AUTH",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/security-tips",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "An explicit expiry boundary prevents stale authorization."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Choose the expected protected response for an expired session",
+    "options": [
+      "Sign in again",
+      "Load cached grades",
+      "Silently trust display name"
+    ],
+    "target": 0
+  }
+}

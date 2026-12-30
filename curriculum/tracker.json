@@ -1,0 +1,1805 @@
+{
+  "total": 120,
+  "challenges": [
+    {
+      "id": "CTF-001",
+      "lab_id": "LAB-001",
+      "name": "The Overcurious Calculator",
+      "status": "Tested",
+      "location": "challenges/permissions/overcurious-calculator",
+      "assessment_type": "genuine_android_practical",
+      "tests": [
+        "tests/test_ctf.py"
+      ],
+      "verification_result": "Verified in test_ctf.py",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-002",
+      "lab_id": "LAB-029",
+      "name": "The Forgotten Draft",
+      "status": "Tested",
+      "location": "challenges/storage/forgotten-draft",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "tests/test_ctf.py"
+      ],
+      "verification_result": "Verified in test_ctf.py",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-003",
+      "lab_id": "LAB-057",
+      "name": "Private Messages",
+      "status": "Tested",
+      "location": "challenges/privacy/private-messages",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "tests/test_ctf.py"
+      ],
+      "verification_result": "Verified in test_ctf.py",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-004",
+      "lab_id": "LAB-068",
+      "name": "The Missing Timeline",
+      "status": "Tested",
+      "location": "challenges/forensics/missing-timeline",
+      "assessment_type": "prepared_evidence",
+      "tests": [
+        "tests/test_ctf.py"
+      ],
+      "verification_result": "Verified in test_ctf.py",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-005",
+      "lab_id": "LAB-035",
+      "name": "Session Expired",
+      "status": "Tested",
+      "location": "challenges/authentication/session-expired",
+      "assessment_type": "secure_coding",
+      "tests": [
+        "tests/test_ctf.py"
+      ],
+      "verification_result": "Verified in test_ctf.py",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-006",
+      "lab_id": "LAB-076",
+      "name": "The Silent Alert",
+      "status": "Tested",
+      "location": "challenges/operations/silent-alert",
+      "assessment_type": "prepared_evidence",
+      "tests": [
+        "tests/test_ctf.py"
+      ],
+      "verification_result": "Verified in test_ctf.py",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-007",
+      "lab_id": "LAB-060",
+      "name": "The Secure Release",
+      "status": "Tested",
+      "location": "challenges/development/secure-release",
+      "assessment_type": "secure_coding",
+      "tests": [
+        "tests/test_ctf.py"
+      ],
+      "verification_result": "Verified in test_ctf.py",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-008",
+      "lab_id": "LAB-080",
+      "name": "Incident Commander",
+      "status": "Tested",
+      "location": "challenges/incident-response/incident-commander",
+      "assessment_type": "prepared_evidence",
+      "tests": [
+        "tests/test_ctf.py"
+      ],
+      "verification_result": "Verified in test_ctf.py",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-009",
+      "lab_id": "LAB-002",
+      "name": "Exploring Android architecture (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-009",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-010",
+      "lab_id": "LAB-003",
+      "name": "Navigating the Android development environment (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-010",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-011",
+      "lab_id": "LAB-004",
+      "name": "Understanding application identities (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-011",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-012",
+      "lab_id": "LAB-005",
+      "name": "Exploring the application lifecycle (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-012",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-013",
+      "lab_id": "LAB-006",
+      "name": "Understanding Android permissions (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-013",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-014",
+      "lab_id": "LAB-007",
+      "name": "Exploring application-private storage (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-014",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-015",
+      "lab_id": "LAB-008",
+      "name": "Comparing shared and private storage (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-015",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-016",
+      "lab_id": "LAB-009",
+      "name": "Understanding application sandboxing (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-016",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-017",
+      "lab_id": "LAB-010",
+      "name": "Exploring training application logs (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-017",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-018",
+      "lab_id": "LAB-011",
+      "name": "Android security fundamentals assessment (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-018",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-019",
+      "lab_id": "LAB-012",
+      "name": "Camera permission management (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-019",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-020",
+      "lab_id": "LAB-013",
+      "name": "Microphone privacy (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-020",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-021",
+      "lab_id": "LAB-014",
+      "name": "Location permission management (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-021",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-022",
+      "lab_id": "LAB-015",
+      "name": "Approximate versus precise location (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-022",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-023",
+      "lab_id": "LAB-016",
+      "name": "Background location awareness (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-023",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-024",
+      "lab_id": "LAB-017",
+      "name": "Android privacy dashboard (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-024",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-025",
+      "lab_id": "LAB-018",
+      "name": "One-time permission behavior (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-025",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-026",
+      "lab_id": "LAB-019",
+      "name": "Implementing the Android photo picker (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-026",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-027",
+      "lab_id": "LAB-020",
+      "name": "Privacy-friendly application redesign (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-027",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-028",
+      "lab_id": "LAB-021",
+      "name": "Classifying sensitive application data (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-028",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-029",
+      "lab_id": "LAB-022",
+      "name": "Storing application preferences safely (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-029",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-030",
+      "lab_id": "LAB-023",
+      "name": "Managing application-private files (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-030",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-031",
+      "lab_id": "LAB-024",
+      "name": "Understanding local databases (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-031",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-032",
+      "lab_id": "LAB-025",
+      "name": "Protecting sensitive database fields (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-032",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-033",
+      "lab_id": "LAB-026",
+      "name": "Removing unnecessary sensitive data (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-033",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-034",
+      "lab_id": "LAB-027",
+      "name": "Android Keystore fundamentals (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-034",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-035",
+      "lab_id": "LAB-028",
+      "name": "Managing temporary files (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-035",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-036",
+      "lab_id": "LAB-030",
+      "name": "Building a protected notes application (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-036",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-037",
+      "lab_id": "LAB-031",
+      "name": "Designing a secure login interface (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-037",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-038",
+      "lab_id": "LAB-032",
+      "name": "Password policy evaluation (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-038",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-039",
+      "lab_id": "LAB-033",
+      "name": "Implementing platform credential management (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-039",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-040",
+      "lab_id": "LAB-034",
+      "name": "Biometric authentication simulation (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-040",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-041",
+      "lab_id": "LAB-036",
+      "name": "Secure logout (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-041",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-042",
+      "lab_id": "LAB-037",
+      "name": "Account recovery design (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-042",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-043",
+      "lab_id": "LAB-038",
+      "name": "Multi-factor authentication concepts using test identities (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-043",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-044",
+      "lab_id": "LAB-039",
+      "name": "Reauthentication for sensitive actions (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-044",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-045",
+      "lab_id": "LAB-040",
+      "name": "Building a secure authentication flow (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-045",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-046",
+      "lab_id": "LAB-041",
+      "name": "Understanding application network requests (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-046",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-047",
+      "lab_id": "LAB-042",
+      "name": "Configuring HTTPS for a local training service (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-047",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-048",
+      "lab_id": "LAB-043",
+      "name": "Android network security configuration (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-048",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-049",
+      "lab_id": "LAB-044",
+      "name": "Understanding certificate validation (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-049",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-050",
+      "lab_id": "LAB-045",
+      "name": "Reviewing prepared network recordings (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-050",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-051",
+      "lab_id": "LAB-046",
+      "name": "Protecting sensitive request data (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-051",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-052",
+      "lab_id": "LAB-047",
+      "name": "Implementing safe network error handling (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-052",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-053",
+      "lab_id": "LAB-048",
+      "name": "Managing offline application behavior (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-053",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-054",
+      "lab_id": "LAB-049",
+      "name": "Secure API client configuration (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-054",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-055",
+      "lab_id": "LAB-050",
+      "name": "Building a privacy-conscious network client (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-055",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-056",
+      "lab_id": "LAB-051",
+      "name": "Android manifest fundamentals (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-056",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-057",
+      "lab_id": "LAB-052",
+      "name": "Configuring component visibility (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-057",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-058",
+      "lab_id": "LAB-053",
+      "name": "Safe intent handling (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-058",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-059",
+      "lab_id": "LAB-054",
+      "name": "Application input validation (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-059",
+      "assessment_type": "secure_coding",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-060",
+      "lab_id": "LAB-055",
+      "name": "Secure WebView configuration (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-060",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-061",
+      "lab_id": "LAB-056",
+      "name": "Safe file sharing (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-061",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-062",
+      "lab_id": "LAB-058",
+      "name": "Removing sensitive information from logs (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-062",
+      "assessment_type": "secure_coding",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-063",
+      "lab_id": "LAB-059",
+      "name": "Dependency maintenance (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-063",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-064",
+      "lab_id": "LAB-061",
+      "name": "Evidence handling fundamentals (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-064",
+      "assessment_type": "prepared_evidence",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-065",
+      "lab_id": "LAB-062",
+      "name": "Digital chain of custody (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-065",
+      "assessment_type": "prepared_evidence",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-066",
+      "lab_id": "LAB-063",
+      "name": "Examining synthetic device information (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-066",
+      "assessment_type": "prepared_evidence",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-067",
+      "lab_id": "LAB-064",
+      "name": "Reviewing sample application databases (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-067",
+      "assessment_type": "prepared_evidence",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-068",
+      "lab_id": "LAB-065",
+      "name": "Examining prepared message records (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-068",
+      "assessment_type": "prepared_evidence",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-069",
+      "lab_id": "LAB-066",
+      "name": "Reviewing synthetic call records (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-069",
+      "assessment_type": "prepared_evidence",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-070",
+      "lab_id": "LAB-067",
+      "name": "Understanding image metadata (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-070",
+      "assessment_type": "prepared_evidence",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-071",
+      "lab_id": "LAB-069",
+      "name": "Correlating prepared evidence sources (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-071",
+      "assessment_type": "prepared_evidence",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-072",
+      "lab_id": "LAB-070",
+      "name": "Writing a mobile investigation report (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-072",
+      "assessment_type": "prepared_evidence",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-073",
+      "lab_id": "LAB-071",
+      "name": "Recognizing suspicious application behavior (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-073",
+      "assessment_type": "prepared_evidence",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-074",
+      "lab_id": "LAB-072",
+      "name": "Identifying misleading application listings (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-074",
+      "assessment_type": "prepared_evidence",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-075",
+      "lab_id": "LAB-073",
+      "name": "SMS phishing awareness (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-075",
+      "assessment_type": "prepared_evidence",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-076",
+      "lab_id": "LAB-074",
+      "name": "QR code safety (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-076",
+      "assessment_type": "prepared_evidence",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-077",
+      "lab_id": "LAB-075",
+      "name": "Recognizing suspicious notifications (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-077",
+      "assessment_type": "prepared_evidence",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-078",
+      "lab_id": "LAB-077",
+      "name": "Responding to excessive permission requests (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-078",
+      "assessment_type": "prepared_evidence",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-079",
+      "lab_id": "LAB-078",
+      "name": "Lost-device response (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-079",
+      "assessment_type": "prepared_evidence",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-080",
+      "lab_id": "LAB-079",
+      "name": "Mobile incident containment simulation (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-080",
+      "assessment_type": "prepared_evidence",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-081",
+      "lab_id": "LAB-081",
+      "name": "Enterprise device security fundamentals (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-081",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-082",
+      "lab_id": "LAB-082",
+      "name": "Work profile concepts (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-082",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-083",
+      "lab_id": "LAB-083",
+      "name": "Personal and corporate data separation (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-083",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-084",
+      "lab_id": "LAB-084",
+      "name": "Device compliance assessment (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-084",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-085",
+      "lab_id": "LAB-085",
+      "name": "Screen-lock policies (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-085",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-086",
+      "lab_id": "LAB-086",
+      "name": "Application approval policies (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-086",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-087",
+      "lab_id": "LAB-087",
+      "name": "Enterprise application distribution simulation (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-087",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-088",
+      "lab_id": "LAB-088",
+      "name": "Device inventory management (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-088",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-089",
+      "lab_id": "LAB-089",
+      "name": "Corporate data protection (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-089",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-090",
+      "lab_id": "LAB-090",
+      "name": "Enterprise compliance investigation (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-090",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-091",
+      "lab_id": "LAB-091",
+      "name": "Threat modeling a training application (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-091",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-092",
+      "lab_id": "LAB-092",
+      "name": "Identifying sensitive data flows (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-092",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-093",
+      "lab_id": "LAB-093",
+      "name": "Data minimization (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-093",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-094",
+      "lab_id": "LAB-094",
+      "name": "Secure architecture decisions (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-094",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-095",
+      "lab_id": "LAB-095",
+      "name": "Security requirements documentation (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-095",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-096",
+      "lab_id": "LAB-096",
+      "name": "Reviewing original training application source (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-096",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-097",
+      "lab_id": "LAB-097",
+      "name": "Writing defensive unit tests (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-097",
+      "assessment_type": "secure_coding",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-098",
+      "lab_id": "LAB-098",
+      "name": "Writing Android security instrumentation tests (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-098",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-099",
+      "lab_id": "LAB-099",
+      "name": "Mapping controls to OWASP MASVS (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-099",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-100",
+      "lab_id": "LAB-100",
+      "name": "Producing an application security review (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-100",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-101",
+      "lab_id": "LAB-101",
+      "name": "Understanding mobile security telemetry (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-101",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-102",
+      "lab_id": "LAB-102",
+      "name": "Reading structured application events (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-102",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-103",
+      "lab_id": "LAB-103",
+      "name": "Classifying simulated security alerts (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-103",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-104",
+      "lab_id": "LAB-104",
+      "name": "Investigating unusual permission activity (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-104",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-105",
+      "lab_id": "LAB-105",
+      "name": "Reviewing synthetic authentication events (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-105",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-106",
+      "lab_id": "LAB-106",
+      "name": "Identifying privacy policy violations (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-106",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-107",
+      "lab_id": "LAB-107",
+      "name": "Creating defensive monitoring rules (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-107",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-108",
+      "lab_id": "LAB-108",
+      "name": "Prioritizing incidents (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-108",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-109",
+      "lab_id": "LAB-109",
+      "name": "Preparing an incident escalation (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-109",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-110",
+      "lab_id": "LAB-110",
+      "name": "Operating a simulated mobile SOC (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-110",
+      "assessment_type": "browser_simulation",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "Browser simulation (non-emulator)",
+      "remaining_work": "Native Android activity expansion",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-111",
+      "lab_id": "LAB-111",
+      "name": "Secure calculator application (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-111",
+      "assessment_type": "instructor_reviewed",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-112",
+      "lab_id": "LAB-112",
+      "name": "Privacy-conscious photo application (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-112",
+      "assessment_type": "instructor_reviewed",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-113",
+      "lab_id": "LAB-113",
+      "name": "Protected personal notes application (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-113",
+      "assessment_type": "instructor_reviewed",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-114",
+      "lab_id": "LAB-114",
+      "name": "Secure student portal (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-114",
+      "assessment_type": "instructor_reviewed",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-115",
+      "lab_id": "LAB-115",
+      "name": "Privacy-friendly messaging application (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-115",
+      "assessment_type": "instructor_reviewed",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-116",
+      "lab_id": "LAB-116",
+      "name": "Secure fictional healthcare application (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-116",
+      "assessment_type": "instructor_reviewed",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-117",
+      "lab_id": "LAB-117",
+      "name": "Secure fictional banking application (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-117",
+      "assessment_type": "instructor_reviewed",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-118",
+      "lab_id": "LAB-118",
+      "name": "Mobile digital investigation (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-118",
+      "assessment_type": "instructor_reviewed",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-119",
+      "lab_id": "LAB-119",
+      "name": "Enterprise mobile compliance project (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-119",
+      "assessment_type": "instructor_reviewed",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    },
+    {
+      "id": "CTF-120",
+      "lab_id": "LAB-120",
+      "name": "Complete Android security engineering project (CTF)",
+      "status": "Implemented",
+      "location": "curriculum/ctf_catalog.json#CTF-120",
+      "assessment_type": "instructor_reviewed",
+      "tests": [
+        "scripts/build_ctf_catalog.py"
+      ],
+      "verification_result": "Catalog validated",
+      "known_limitations": "",
+      "remaining_work": "None",
+      "next_action": "Maintain regression coverage"
+    }
+  ]
+}

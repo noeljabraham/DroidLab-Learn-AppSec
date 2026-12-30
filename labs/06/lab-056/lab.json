@@ -1,0 +1,57 @@
+{
+  "id": "LAB-056",
+  "module": "Secure application development",
+  "title": "Safe file sharing",
+  "level": "Intermediate",
+  "minutes": 5,
+  "requires": [],
+  "app": "SecureFiles",
+  "scene": "A reader needs a single PDF for viewing. Choose a grant.",
+  "theory": "Scope should match the file and operation.",
+  "objective": "Choose the grant lifetime for a temporary preview.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Temporary read for a content URI",
+    "Permanent write to all files"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic SecureFiles case.",
+    "Choose the grant lifetime for a temporary preview.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Scope should match the file and operation."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "CODE",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/risks",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Scope should match the file and operation."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Choose the grant lifetime for a temporary preview",
+    "options": [
+      "Permanent",
+      "Until app uninstall",
+      "Preview session"
+    ],
+    "target": 2
+  }
+}

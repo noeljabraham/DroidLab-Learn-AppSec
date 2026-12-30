@@ -1,0 +1,58 @@
+{
+  "id": "LAB-117",
+  "module": "Capstone projects",
+  "title": "Secure fictional banking application",
+  "level": "Advanced",
+  "minutes": 5,
+  "requires": [],
+  "app": "PocketBank",
+  "scene": "A payment project retries on timeout. Choose a financial integrity test.",
+  "theory": "The ledger is the authoritative outcome.",
+  "objective": "Set expected ledger entries after retrying the same operation.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Replay one operation ID and expect one ledger entry",
+    "Count loading indicators"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic PocketBank case.",
+    "Set expected ledger entries after retrying the same operation.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "The ledger is the authoritative outcome."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "CODE",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/security-tips",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "25 points · Model the data flow and identify who can access the PocketBank fixture.",
+    "25 points · Explain and implement this control — 1.",
+    "25 points · Attach a repeatable positive and negative test including expected and observed outcomes.",
+    "25 points · Document remaining risk and justify the following conclusion — The ledger is the authoritative outcome."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Set expected ledger entries after retrying the same operation",
+    "options": [
+      "2",
+      "1",
+      "3"
+    ],
+    "target": 1
+  }
+}

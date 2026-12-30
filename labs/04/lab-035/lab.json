@@ -1,0 +1,57 @@
+{
+  "id": "LAB-035",
+  "module": "Authentication and identity",
+  "title": "Session expiration",
+  "level": "Beginner",
+  "minutes": 5,
+  "requires": [],
+  "app": "ShopEasy",
+  "scene": "Session expires at 12:00. A checkout starts at 12:03. Decide its disposition.",
+  "theory": "A display name does not establish validity.",
+  "objective": "Calculate elapsed time past expiry at 12:03.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Accept a cached user label",
+    "Require a fresh session"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic ShopEasy case.",
+    "Calculate elapsed time past expiry at 12:03.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "A display name does not establish validity."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "AUTH",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/security-tips",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "A display name does not establish validity."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Calculate elapsed time past expiry at 12:03",
+    "options": [
+      "3 minutes",
+      "12 minutes",
+      "0 minutes"
+    ],
+    "target": 0
+  }
+}

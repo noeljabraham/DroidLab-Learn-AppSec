@@ -1,0 +1,57 @@
+{
+  "id": "LAB-071",
+  "module": "Mobile threats and incident response",
+  "title": "Recognizing suspicious application behavior",
+  "level": "Intermediate",
+  "minutes": 5,
+  "requires": [],
+  "app": "DeviceCare",
+  "scene": "An offline ruler requests call history. Classify the request.",
+  "theory": "The capability exceeds the stated purpose.",
+  "objective": "Set the disposition of call history access for an offline ruler.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Necessary for measuring",
+    "Unexplained by its advertised function"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic DeviceCare case.",
+    "Set the disposition of call history access for an offline ruler.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "The capability exceeds the stated purpose."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PRIVACY",
+  "refs": [
+    "https://developer.android.com/training/permissions/usage-notes",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "The capability exceeds the stated purpose."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Set the disposition of call history access for an offline ruler",
+    "options": [
+      "Grant always",
+      "Deny",
+      "Grant during measurement"
+    ],
+    "target": 1
+  }
+}

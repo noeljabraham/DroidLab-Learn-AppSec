@@ -1,0 +1,57 @@
+{
+  "id": "LAB-093",
+  "module": "Android security engineering",
+  "title": "Data minimization",
+  "level": "Advanced",
+  "minutes": 5,
+  "requires": [],
+  "app": "CampusConnect",
+  "scene": "Library eligibility needs an enrolled flag only. Select an API response.",
+  "theory": "A narrow response prevents unnecessary disclosure.",
+  "objective": "Minimize the library eligibility field set.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Full student transcript",
+    "Boolean eligibility"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic CampusConnect case.",
+    "Minimize the library eligibility field set.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "A narrow response prevents unnecessary disclosure."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "CODE",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/risks",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "A narrow response prevents unnecessary disclosure."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Minimize the library eligibility field set",
+    "options": [
+      "eligible",
+      "eligible and grades",
+      "Full transcript"
+    ],
+    "target": 0
+  }
+}

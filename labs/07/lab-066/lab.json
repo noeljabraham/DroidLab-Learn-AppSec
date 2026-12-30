@@ -1,0 +1,57 @@
+{
+  "id": "LAB-066",
+  "module": "Mobile digital forensics",
+  "title": "Reviewing synthetic call records",
+  "level": "Intermediate",
+  "minutes": 5,
+  "requires": [],
+  "app": "Agent",
+  "scene": "Call C8 is outgoing, duration 0, status missed. Classify the record.",
+  "theory": "A zero duration missed record cannot establish speech.",
+  "objective": "Record the observed duration in seconds.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Attempt without confirmed conversation",
+    "Completed conversation"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic Agent case.",
+    "Record the observed duration in seconds.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "A zero duration missed record cannot establish speech."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "STORAGE",
+  "refs": [
+    "https://developer.android.com/training/data-storage",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "A zero duration missed record cannot establish speech."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Record the observed duration in seconds",
+    "options": [
+      "60",
+      "0",
+      "8"
+    ],
+    "target": 1
+  }
+}

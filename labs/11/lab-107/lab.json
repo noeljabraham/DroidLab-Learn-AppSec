@@ -1,0 +1,57 @@
+{
+  "id": "LAB-107",
+  "module": "Mobile security operations",
+  "title": "Creating defensive monitoring rules",
+  "level": "Advanced",
+  "minutes": 5,
+  "requires": [],
+  "app": "Agent",
+  "scene": "Rule should alert at five denials within ten minutes. Choose the matching window.",
+  "theory": "Both frequency and interval matter.",
+  "objective": "Set the duration for a five-denial monitoring rule.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Five denials in eight minutes",
+    "Five denials in an hour, evenly spaced"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic Agent case.",
+    "Set the duration for a five-denial monitoring rule.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Both frequency and interval matter."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PRIVACY",
+  "refs": [
+    "https://developer.android.com/training/permissions/usage-notes",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Both frequency and interval matter."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Set the duration for a five-denial monitoring rule",
+    "options": [
+      "1 day",
+      "10 minutes",
+      "1 hour"
+    ],
+    "target": 1
+  }
+}

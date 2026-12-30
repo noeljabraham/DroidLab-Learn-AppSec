@@ -1,0 +1,21 @@
+{
+  "validation_type": "permission_and_function",
+  "simulator": "permission-manager",
+  "objectives": [
+    "Camera denied",
+    "Microphone denied",
+    "Contacts denied",
+    "Location denied",
+    "Arithmetic calculation succeeds"
+  ],
+  "evidence_fields": ["camera_denied", "mic_denied", "contacts_denied", "location_denied", "calc_ok"],
+  "expected_evidence": {
+    "camera_denied": true,
+    "mic_denied": true,
+    "contacts_denied": true,
+    "location_denied": true,
+    "calc_ok": true
+  },
+  "explanation": "A calculator requires no dangerous runtime permissions. Revoking Camera, Microphone, Contacts, and Location enforces least privilege without degrading core arithmetic.",
+  "reference_solution": "Deny all 4 dangerous permissions in Android Settings (or Permission Manager) and run 2 + 3 = in CalcPlus."
+}

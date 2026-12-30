@@ -1,0 +1,57 @@
+{
+  "id": "LAB-105",
+  "module": "Mobile security operations",
+  "title": "Reviewing synthetic authentication events",
+  "level": "Advanced",
+  "minutes": 5,
+  "requires": [],
+  "app": "PocketBank",
+  "scene": "Timeline has four denials then success from a new demo device. Choose triage.",
+  "theory": "A pattern warrants investigation without proving identity.",
+  "objective": "Assign triage confidence for four denials then success.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Declare compromise proven",
+    "Verify the session with the owner"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic PocketBank case.",
+    "Assign triage confidence for four denials then success.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "A pattern warrants investigation without proving identity."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PRIVACY",
+  "refs": [
+    "https://developer.android.com/training/permissions/usage-notes",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "A pattern warrants investigation without proving identity."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Assign triage confidence for four denials then success",
+    "options": [
+      "Proven compromise",
+      "Needs confirmation",
+      "No review necessary"
+    ],
+    "target": 1
+  }
+}

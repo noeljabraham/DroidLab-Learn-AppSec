@@ -1,0 +1,57 @@
+{
+  "id": "LAB-016",
+  "module": "Permissions and privacy",
+  "title": "Background location awareness",
+  "level": "Beginner",
+  "minutes": 5,
+  "requires": [],
+  "app": "LocationMate",
+  "scene": "A map shows nearby parks only while visible. Choose a scope.",
+  "theory": "The requested feature ends when the map closes.",
+  "objective": "Set location access for a visible map.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Continuous background access",
+    "Foreground only"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic LocationMate case.",
+    "Set location access for a visible map.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "The requested feature ends when the map closes."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PRIVACY",
+  "refs": [
+    "https://developer.android.com/training/permissions/requesting",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "The requested feature ends when the map closes."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Set location access for a visible map",
+    "options": [
+      "While using app",
+      "Background polling",
+      "Always"
+    ],
+    "target": 0
+  }
+}

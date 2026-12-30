@@ -1,0 +1,57 @@
+{
+  "id": "LAB-023",
+  "module": "Secure data storage",
+  "title": "Managing application-private files",
+  "level": "Beginner",
+  "minutes": 5,
+  "requires": [],
+  "app": "SecureFiles",
+  "scene": "An invoice cache uses a filename from form input. Choose the storage rule.",
+  "theory": "App-generated names keep writes inside the intended directory.",
+  "objective": "Choose an app-generated file destination.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Use a submitted absolute path",
+    "Generate an internal identifier"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic SecureFiles case.",
+    "Choose an app-generated file destination.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "App-generated names keep writes inside the intended directory."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "STORAGE",
+  "refs": [
+    "https://developer.android.com/training/data-storage",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "App-generated names keep writes inside the intended directory."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Choose an app-generated file destination",
+    "options": [
+      "Public camera roll",
+      "filesDir/invoice-07",
+      "Downloads/invoices"
+    ],
+    "target": 1
+  }
+}

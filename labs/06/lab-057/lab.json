@@ -1,0 +1,57 @@
+{
+  "id": "LAB-057",
+  "module": "Secure application development",
+  "title": "Secure notification design",
+  "level": "Intermediate",
+  "minutes": 5,
+  "requires": [],
+  "app": "ChatSpace",
+  "scene": "A lock screen previews a private conversation. Choose public text.",
+  "theory": "A generic alert limits disclosure to passersby.",
+  "objective": "Set the public lock-screen preview.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "New message",
+    "Full message body"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic ChatSpace case.",
+    "Set the public lock-screen preview.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "A generic alert limits disclosure to passersby."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "CODE",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/risks",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "A generic alert limits disclosure to passersby."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Set the public lock-screen preview",
+    "options": [
+      "Message plus sender",
+      "New message",
+      "Case notes from Sam"
+    ],
+    "target": 1
+  }
+}

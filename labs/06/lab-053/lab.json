@@ -1,0 +1,57 @@
+{
+  "id": "LAB-053",
+  "module": "Secure application development",
+  "title": "Safe intent handling",
+  "level": "Intermediate",
+  "minutes": 5,
+  "requires": [],
+  "app": "CampusConnect",
+  "scene": "A deep link contains an unrecognized host. Choose routing behavior.",
+  "theory": "A path alone cannot identify a trusted destination.",
+  "objective": "Resolve the unrecognized URI to a safe destination.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Reject and show a safe home screen",
+    "Trust any matching path"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic CampusConnect case.",
+    "Resolve the unrecognized URI to a safe destination.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "A path alone cannot identify a trusted destination."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "CODE",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/risks",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "A path alone cannot identify a trusted destination."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Resolve the unrecognized URI to a safe destination",
+    "options": [
+      "Local home",
+      "Automatic external navigation",
+      "Private record"
+    ],
+    "target": 0
+  }
+}

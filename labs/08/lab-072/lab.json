@@ -1,0 +1,57 @@
+{
+  "id": "LAB-072",
+  "module": "Mobile threats and incident response",
+  "title": "Identifying misleading application listings",
+  "level": "Intermediate",
+  "minutes": 5,
+  "requires": [],
+  "app": "ShopEasy",
+  "scene": "Two listings share an icon. Only one publisher matches the approved catalog. Choose a signal.",
+  "theory": "Artwork is easy to reuse.",
+  "objective": "Choose the matching publisher for the catalog entry Example Academy.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Verified publisher and package",
+    "Icon similarity"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic ShopEasy case.",
+    "Choose the matching publisher for the catalog entry Example Academy.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Artwork is easy to reuse."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PRIVACY",
+  "refs": [
+    "https://developer.android.com/training/permissions/usage-notes",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Artwork is easy to reuse."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Choose the matching publisher for the catalog entry Example Academy",
+    "options": [
+      "Similar icon only",
+      "Publisher missing",
+      "Example Academy"
+    ],
+    "target": 2
+  }
+}

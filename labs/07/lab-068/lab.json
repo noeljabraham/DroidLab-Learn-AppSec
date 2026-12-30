@@ -1,0 +1,57 @@
+{
+  "id": "LAB-068",
+  "module": "Mobile digital forensics",
+  "title": "Reconstructing an activity timeline",
+  "level": "Intermediate",
+  "minutes": 5,
+  "requires": [],
+  "app": "LocationMate",
+  "scene": "Event A is 11:02 UTC. B is 12:01 UTC+1. Order them.",
+  "theory": "B normalizes to 11:01 UTC.",
+  "objective": "Normalize B at 12:01 UTC+1.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "A then B",
+    "B then A"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic LocationMate case.",
+    "Normalize B at 12:01 UTC+1.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "B normalizes to 11:01 UTC."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "STORAGE",
+  "refs": [
+    "https://developer.android.com/training/data-storage",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "B normalizes to 11:01 UTC."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Normalize B at 12:01 UTC+1",
+    "options": [
+      "13:01 UTC",
+      "11:01 UTC",
+      "12:01 UTC"
+    ],
+    "target": 1
+  }
+}

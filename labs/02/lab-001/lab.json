@@ -1,0 +1,59 @@
+{
+  "id": "LAB-001",
+  "module": "Permissions and privacy",
+  "title": "The Suspicious Calculator",
+  "level": "Beginner",
+  "minutes": 15,
+  "requires": [],
+  "app": "CalcPlus",
+  "scene": "Arithmetic needs no personal data. Revoke each unrelated grant and prove addition still works.",
+  "theory": "Removing unnecessary grants limits access without changing arithmetic.",
+  "objective": "Apply least privilege without breaking arithmetic.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "No runtime grants",
+    "Keep contacts for arithmetic"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "All four permissions granted. No calculation recorded.",
+  "reset": "Clear CalcPlus data, restore the four grants and relaunch.",
+  "tasks": [
+    "Open CalcPlus.",
+    "Review requested permissions.",
+    "Open App info → Permissions.",
+    "Deny camera.",
+    "Deny microphone.",
+    "Deny contacts.",
+    "Deny location.",
+    "Return to CalcPlus.",
+    "Calculate 2 + 3 or another expression.",
+    "Submit the experiment."
+  ],
+  "hints": [
+    "Which sensors does addition need?",
+    "Open Settings → Apps → CalcPlus → Permissions. Choose Don’t allow for each grant.",
+    "Return to CalcPlus and press 2 + 3 = after revoking all four."
+  ],
+  "evidence": "Four denied grants plus a successful calculation after denial.",
+  "check": "permissions",
+  "weights": [
+    20,
+    20,
+    20,
+    20,
+    20
+  ],
+  "standard": "PRIVACY",
+  "refs": [
+    "https://developer.android.com/training/permissions/requesting",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Removing unnecessary grants limits access without changing arithmetic."
+  ],
+  "pass": 100
+}

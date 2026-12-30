@@ -1,0 +1,58 @@
+{
+  "id": "LAB-114",
+  "module": "Capstone projects",
+  "title": "Secure student portal",
+  "level": "Advanced",
+  "minutes": 5,
+  "requires": [],
+  "app": "CampusConnect",
+  "scene": "Portal projects expose grades across class groups. Choose a release criterion.",
+  "theory": "Server-side scoping enforces enrollment.",
+  "objective": "Set server response for a student outside the class.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Server rejects out-of-class requests",
+    "Hide other class links only"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic CampusConnect case.",
+    "Set server response for a student outside the class.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Server-side scoping enforces enrollment."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "CODE",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/security-tips",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "25 points · Model the data flow and identify who can access the CampusConnect fixture.",
+    "25 points · Explain and implement this control — Deny access.",
+    "25 points · Attach a repeatable positive and negative test including expected and observed outcomes.",
+    "25 points · Document remaining risk and justify the following conclusion — Server-side scoping enforces enrollment."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Set server response for a student outside the class",
+    "options": [
+      "Deny access",
+      "Return grades",
+      "Hide only the link"
+    ],
+    "target": 0
+  }
+}

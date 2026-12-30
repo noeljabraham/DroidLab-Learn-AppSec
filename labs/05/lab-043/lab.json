@@ -1,0 +1,57 @@
+{
+  "id": "LAB-043",
+  "module": "Network security",
+  "title": "Android network security configuration",
+  "level": "Intermediate",
+  "minutes": 5,
+  "requires": [],
+  "app": "ShopEasy",
+  "scene": "A release manifest references a network policy allowing cleartext everywhere. Select a release policy.",
+  "theory": "A restrictive policy reduces accidental plaintext requests in clients that honor it.",
+  "objective": "Edit the release default for cleartext.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Set cleartextTrafficPermitted to false",
+    "Permit all HTTP destinations"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic ShopEasy case.",
+    "Edit the release default for cleartext.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "A restrictive policy reduces accidental plaintext requests in clients that honor it."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "NETWORK",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/security-config",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "A restrictive policy reduces accidental plaintext requests in clients that honor it."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Edit the release default for cleartext",
+    "options": [
+      "true",
+      "false",
+      "Allow every domain"
+    ],
+    "target": 1
+  }
+}

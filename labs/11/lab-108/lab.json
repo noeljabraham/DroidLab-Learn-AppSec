@@ -1,0 +1,57 @@
+{
+  "id": "LAB-108",
+  "module": "Mobile security operations",
+  "title": "Prioritizing incidents",
+  "level": "Advanced",
+  "minutes": 5,
+  "requires": [],
+  "app": "HealthRecord",
+  "scene": "Queue has active exposure of records and a stale theme warning. Prioritize.",
+  "theory": "Current impact on sensitive information takes precedence.",
+  "objective": "Assign the first response team to the high-impact event.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Active exposure",
+    "Theme warning"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic HealthRecord case.",
+    "Assign the first response team to the high-impact event.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Current impact on sensitive information takes precedence."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PRIVACY",
+  "refs": [
+    "https://developer.android.com/training/permissions/usage-notes",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Current impact on sensitive information takes precedence."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Assign the first response team to the high-impact event",
+    "options": [
+      "Theme warning",
+      "Routine inventory",
+      "Medical record exposure"
+    ],
+    "target": 2
+  }
+}

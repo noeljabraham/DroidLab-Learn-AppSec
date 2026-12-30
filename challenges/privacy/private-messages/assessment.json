@@ -1,0 +1,17 @@
+{
+  "validation_type": "notification_privacy",
+  "simulator": "notification-privacy",
+  "objectives": [
+    "Sensitive content hidden on lock screen",
+    "Generic notification visible",
+    "Authorized in-app viewing functional"
+  ],
+  "evidence_fields": ["sensitive_hidden", "generic_visible", "in_app_functional"],
+  "expected_evidence": {
+    "sensitive_hidden": true,
+    "generic_visible": true,
+    "in_app_functional": true
+  },
+  "explanation": "VISIBILITY_PRIVATE with a sanitized publicVersion prevents shoulder-surfing on the lock screen without breaking notification delivery.",
+  "reference_solution": "Configure VISIBILITY_PRIVATE and set publicVersion to 'New message'."
+}

@@ -1,0 +1,57 @@
+{
+  "id": "LAB-029",
+  "module": "Secure data storage",
+  "title": "Implementing secure logout cleanup",
+  "level": "Beginner",
+  "minutes": 5,
+  "requires": [],
+  "app": "CampusConnect",
+  "scene": "After logout, grades remain available offline. Select a cleanup test.",
+  "theory": "Cached records can outlive a session.",
+  "objective": "Select the test after clearing a session.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Check database and in-memory state",
+    "Check the sign-in title only"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic CampusConnect case.",
+    "Select the test after clearing a session.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Cached records can outlive a session."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "STORAGE",
+  "refs": [
+    "https://developer.android.com/training/data-storage",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Cached records can outlive a session."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Select the test after clearing a session",
+    "options": [
+      "Reopen offline and inspect grade visibility",
+      "Change orientation only",
+      "Check network icon"
+    ],
+    "target": 0
+  }
+}

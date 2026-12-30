@@ -1,0 +1,27 @@
+{
+  "id": "CTF-002",
+  "lab_id": "LAB-029",
+  "title": "The Forgotten Draft",
+  "category": "Secure storage",
+  "difficulty": "Easy",
+  "points": 100,
+  "estimated_minutes": 15,
+  "environment_type": "emulator_or_browser",
+  "assessment_type": "browser_simulation",
+  "flag_mechanism": "per_participant",
+  "version": "1.0",
+  "initial_state": "VaultNotes retains synthetic temporary drafts in app-private cache after logout.",
+  "objectives": [
+    "Close the active user session.",
+    "Clear temporary draft files on logout.",
+    "Keep encrypted private notes protected.",
+    "Verify a fresh session starts with an empty draft buffer."
+  ],
+  "rules": ["Use synthetic VaultNotes records only."],
+  "resources": ["VaultNotes Storage Explorer", "Logout cleanup policy"],
+  "reset_instructions": "Restore synthetic draft_tmp_01.txt and active session token.",
+  "refs": [
+    "https://developer.android.com/training/data-storage/app-specific",
+    "https://mas.owasp.org/MASVS/controls/MASVS-STORAGE-1"
+  ]
+}

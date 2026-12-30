@@ -1,0 +1,58 @@
+{
+  "id": "LAB-115",
+  "module": "Capstone projects",
+  "title": "Privacy-friendly messaging application",
+  "level": "Advanced",
+  "minutes": 5,
+  "requires": [],
+  "app": "ChatSpace",
+  "scene": "The messaging project must support private previews. Choose an acceptance test.",
+  "theory": "Lock-screen presentation has a different audience.",
+  "objective": "Configure public chat notification content.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Check only the unlocked thread",
+    "Lock the device and verify generic text"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic ChatSpace case.",
+    "Configure public chat notification content.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Lock-screen presentation has a different audience."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "CODE",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/security-tips",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "25 points · Model the data flow and identify who can access the ChatSpace fixture.",
+    "25 points · Explain and implement this control — Generic alert.",
+    "25 points · Attach a repeatable positive and negative test including expected and observed outcomes.",
+    "25 points · Document remaining risk and justify the following conclusion — Lock-screen presentation has a different audience."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Configure public chat notification content",
+    "options": [
+      "Full message",
+      "Generic alert",
+      "Full transcript"
+    ],
+    "target": 1
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "LAB-090",
+  "module": "Enterprise mobile security",
+  "title": "Enterprise compliance investigation",
+  "level": "Advanced",
+  "minutes": 5,
+  "requires": [],
+  "app": "DeviceCare",
+  "scene": "A patch exemption expired yesterday. Resolve the outstanding finding.",
+  "theory": "An exception has an end date.",
+  "objective": "Set the status of an expired exception.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Reopen and assign remediation",
+    "Treat the exemption as permanent"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic DeviceCare case.",
+    "Set the status of an expired exception.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "An exception has an end date."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PLATFORM",
+  "refs": [
+    "https://developer.android.com/work/managed-profiles",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "An exception has an end date."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Set the status of an expired exception",
+    "options": [
+      "Permanent waiver",
+      "Closed",
+      "Open"
+    ],
+    "target": 2
+  }
+}

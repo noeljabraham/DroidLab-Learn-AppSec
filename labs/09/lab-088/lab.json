@@ -1,0 +1,57 @@
+{
+  "id": "LAB-088",
+  "module": "Enterprise mobile security",
+  "title": "Device inventory management",
+  "level": "Advanced",
+  "minutes": 5,
+  "requires": [],
+  "app": "DeviceCare",
+  "scene": "Assets A1 and A2 share a model and display name. Select a deduplication key.",
+  "theory": "Model names repeat across inventory.",
+  "objective": "Identify how many assets A1 and A2 represent.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Model",
+    "Managed asset ID"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic DeviceCare case.",
+    "Identify how many assets A1 and A2 represent.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Model names repeat across inventory."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PLATFORM",
+  "refs": [
+    "https://developer.android.com/work/managed-profiles",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Model names repeat across inventory."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Identify how many assets A1 and A2 represent",
+    "options": [
+      "1",
+      "0",
+      "2"
+    ],
+    "target": 2
+  }
+}

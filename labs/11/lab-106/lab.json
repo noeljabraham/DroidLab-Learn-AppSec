@@ -1,0 +1,57 @@
+{
+  "id": "LAB-106",
+  "module": "Mobile security operations",
+  "title": "Identifying privacy policy violations",
+  "level": "Advanced",
+  "minutes": 5,
+  "requires": [],
+  "app": "PhotoBox",
+  "scene": "The policy deletes previews after 24 hours. A preview is 36 hours old. Record a finding.",
+  "theory": "The preview exceeded its lifetime by twelve hours.",
+  "objective": "Compute hours past a 24-hour retention target at age 36.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Within policy",
+    "Retention overrun"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic PhotoBox case.",
+    "Compute hours past a 24-hour retention target at age 36.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "The preview exceeded its lifetime by twelve hours."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PRIVACY",
+  "refs": [
+    "https://developer.android.com/training/permissions/usage-notes",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "The preview exceeded its lifetime by twelve hours."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Compute hours past a 24-hour retention target at age 36",
+    "options": [
+      "12",
+      "24",
+      "36"
+    ],
+    "target": 0
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "CTF-006",
+  "lab_id": "LAB-076",
+  "title": "The Silent Alert",
+  "category": "Mobile security operations",
+  "difficulty": "Medium",
+  "points": 200,
+  "estimated_minutes": 20,
+  "environment_type": "browser",
+  "assessment_type": "prepared_evidence",
+  "flag_mechanism": "per_participant",
+  "version": "1.0",
+  "initial_state": "Synthetic mobile security event stream contains 6 alerts (3 benign, 3 correlated high-risk).",
+  "objectives": [
+    "Filter relevant security alerts from noise.",
+    "Classify severity of the correlated events.",
+    "Select the appropriate defensive containment action."
+  ],
+  "rules": ["Evaluate only the provided synthetic telemetry stream."],
+  "resources": ["Mobile SecOps Console", "Synthetic alert stream"],
+  "reset_instructions": "Clear alert triage selections.",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/risks",
+    "https://mas.owasp.org/MASVS/controls/MASVS-RESILIENCE-1"
+  ]
+}

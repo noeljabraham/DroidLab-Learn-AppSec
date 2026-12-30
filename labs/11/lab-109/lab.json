@@ -1,0 +1,57 @@
+{
+  "id": "LAB-109",
+  "module": "Mobile security operations",
+  "title": "Preparing an incident escalation",
+  "level": "Advanced",
+  "minutes": 5,
+  "requires": [],
+  "app": "CampusConnect",
+  "scene": "A responder needs an escalation without personal data. Select the payload.",
+  "theory": "The receiving team needs actionable context.",
+  "objective": "Remove an unnecessary escalation attachment.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Entire student roster",
+    "Case ID, severity, timeline and owner"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic CampusConnect case.",
+    "Remove an unnecessary escalation attachment.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "The receiving team needs actionable context."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PRIVACY",
+  "refs": [
+    "https://developer.android.com/training/permissions/usage-notes",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "The receiving team needs actionable context."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Remove an unnecessary escalation attachment",
+    "options": [
+      "Severity label",
+      "Case ID",
+      "Full roster"
+    ],
+    "target": 2
+  }
+}

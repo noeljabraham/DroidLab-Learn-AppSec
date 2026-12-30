@@ -1,0 +1,5 @@
+[
+  {"index": 0, "cost": 10, "text": "Inspect the application storage explorer under cache/drafts/."},
+  {"index": 1, "cost": 20, "text": "Enable 'Purge temporary drafts on logout' and close the active session."},
+  {"index": 2, "cost": 30, "text": "Start a fresh session and confirm draft_tmp_01.txt is absent while private_vault.enc remains."}
+]

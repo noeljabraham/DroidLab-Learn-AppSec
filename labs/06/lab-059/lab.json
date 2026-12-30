@@ -1,0 +1,57 @@
+{
+  "id": "LAB-059",
+  "module": "Secure application development",
+  "title": "Dependency maintenance",
+  "level": "Intermediate",
+  "minutes": 5,
+  "requires": [],
+  "app": "ShopEasy",
+  "scene": "A dependency has a supported security patch. Plan the release.",
+  "theory": "Pinning preserves reproducibility while tests check compatibility.",
+  "objective": "Choose a reproducible release dependency selector.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Pin the reviewed patch and run tests",
+    "Use an unbounded latest version"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic ShopEasy case.",
+    "Choose a reproducible release dependency selector.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Pinning preserves reproducibility while tests check compatibility."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "CODE",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/risks",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Pinning preserves reproducibility while tests check compatibility."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Choose a reproducible release dependency selector",
+    "options": [
+      "Exact reviewed version",
+      "Any major release",
+      "Latest available"
+    ],
+    "target": 0
+  }
+}

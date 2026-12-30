@@ -1,0 +1,57 @@
+{
+  "id": "LAB-099",
+  "module": "Android security engineering",
+  "title": "Mapping controls to OWASP MASVS",
+  "level": "Advanced",
+  "minutes": 5,
+  "requires": [],
+  "app": "PocketBank",
+  "scene": "Map a test of server identity during HTTPS to MASVS.",
+  "theory": "Transport peer authentication belongs to network communication.",
+  "objective": "Select the validation target for a network identity test.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "MASVS-STORAGE",
+    "MASVS-NETWORK"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic PocketBank case.",
+    "Select the validation target for a network identity test.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Transport peer authentication belongs to network communication."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "CODE",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/risks",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Transport peer authentication belongs to network communication."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Select the validation target for a network identity test",
+    "options": [
+      "Local database",
+      "Home screen",
+      "Server certificate identity"
+    ],
+    "target": 2
+  }
+}

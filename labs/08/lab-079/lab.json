@@ -1,0 +1,57 @@
+{
+  "id": "LAB-079",
+  "module": "Mobile threats and incident response",
+  "title": "Mobile incident containment simulation",
+  "level": "Intermediate",
+  "minutes": 5,
+  "requires": [],
+  "app": "DeviceCare",
+  "scene": "A managed lab device sends unexplained traffic. Select containment preserving evidence.",
+  "theory": "Isolation limits continued traffic while retaining context.",
+  "objective": "Apply the first network containment state.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Isolate per policy and preserve logs",
+    "Erase before documenting"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic DeviceCare case.",
+    "Apply the first network containment state.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Isolation limits continued traffic while retaining context."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PRIVACY",
+  "refs": [
+    "https://developer.android.com/training/permissions/usage-notes",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Isolation limits continued traffic while retaining context."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Apply the first network containment state",
+    "options": [
+      "Isolated with evidence retained",
+      "Evidence erased",
+      "Fully connected"
+    ],
+    "target": 0
+  }
+}

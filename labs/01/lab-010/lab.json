@@ -1,0 +1,57 @@
+{
+  "id": "LAB-010",
+  "module": "Android fundamentals",
+  "title": "Exploring training application logs",
+  "level": "Beginner",
+  "minutes": 5,
+  "requires": [],
+  "app": "Agent",
+  "scene": "Compare two trace formats for a failed session. Select a diagnostic record.",
+  "theory": "A status code explains failure without retaining a session secret.",
+  "objective": "Choose one field to redact from status=408 token=T17.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "event=session_failed code=408",
+    "event=session_failed token=T17"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic Agent case.",
+    "Choose one field to redact from status=408 token=T17.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "A status code explains failure without retaining a session secret."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PLATFORM",
+  "refs": [
+    "https://developer.android.com/guide/components/fundamentals",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "A status code explains failure without retaining a session secret."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Choose one field to redact from status=408 token=T17",
+    "options": [
+      "token",
+      "Neither",
+      "status"
+    ],
+    "target": 0
+  }
+}

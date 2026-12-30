@@ -1,0 +1,57 @@
+{
+  "id": "LAB-074",
+  "module": "Mobile threats and incident response",
+  "title": "QR code safety",
+  "level": "Intermediate",
+  "minutes": 5,
+  "requires": [],
+  "app": "CampusConnect",
+  "scene": "A QR preview shows an unrelated host for campus login. Respond.",
+  "theory": "Printed context does not verify a destination.",
+  "objective": "Classify the unrelated QR destination.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Cancel and report the poster",
+    "Continue because the poster looks official"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic CampusConnect case.",
+    "Classify the unrelated QR destination.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Printed context does not verify a destination."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PRIVACY",
+  "refs": [
+    "https://developer.android.com/training/permissions/usage-notes",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Printed context does not verify a destination."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Classify the unrelated QR destination",
+    "options": [
+      "Approved by poster design",
+      "Campus verified",
+      "Unverified"
+    ],
+    "target": 2
+  }
+}

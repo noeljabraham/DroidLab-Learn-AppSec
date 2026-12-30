@@ -1,0 +1,57 @@
+{
+  "id": "LAB-028",
+  "module": "Secure data storage",
+  "title": "Managing temporary files",
+  "level": "Beginner",
+  "minutes": 5,
+  "requires": [],
+  "app": "SecureFiles",
+  "scene": "A preview leaves decrypted thumbnails after dismissal. Choose a cleanup trigger.",
+  "theory": "Cache eviction has no immediate deadline.",
+  "objective": "Choose the expected thumbnail count after preview close.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Delete previews when the viewer closes",
+    "Wait for uninstall"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic SecureFiles case.",
+    "Choose the expected thumbnail count after preview close.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Cache eviction has no immediate deadline."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "STORAGE",
+  "refs": [
+    "https://developer.android.com/training/data-storage",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Cache eviction has no immediate deadline."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Choose the expected thumbnail count after preview close",
+    "options": [
+      "0",
+      "All previous thumbnails",
+      "1"
+    ],
+    "target": 0
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "LAB-005",
+  "module": "Android fundamentals",
+  "title": "Exploring the application lifecycle",
+  "level": "Beginner",
+  "minutes": 5,
+  "requires": [],
+  "app": "VaultNotes",
+  "scene": "Rotate a note editor. The activity is recreated and the draft disappears. Preserve the draft during rotation.",
+  "theory": "A ViewModel survives configuration changes within its scope.",
+  "objective": "Choose a second test for lost draft state.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Store the draft in a public file",
+    "Keep transient state in a ViewModel"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic VaultNotes case.",
+    "Choose a second test for lost draft state.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "A ViewModel survives configuration changes within its scope."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PLATFORM",
+  "refs": [
+    "https://developer.android.com/guide/components/fundamentals",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "A ViewModel survives configuration changes within its scope."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Choose a second test for lost draft state",
+    "options": [
+      "Read the icon",
+      "Change font only",
+      "Rotate twice and compare text"
+    ],
+    "target": 2
+  }
+}

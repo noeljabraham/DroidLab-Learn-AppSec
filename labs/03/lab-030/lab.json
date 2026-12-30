@@ -1,0 +1,57 @@
+{
+  "id": "LAB-030",
+  "module": "Secure data storage",
+  "title": "Building a protected notes application",
+  "level": "Beginner",
+  "minutes": 5,
+  "requires": [],
+  "app": "VaultNotes",
+  "scene": "A note editor must protect saved drafts and still reopen them. Select the acceptance test.",
+  "theory": "Round-trip and storage checks cover availability and confidentiality.",
+  "objective": "Select the expected result after authorizing and reopening a saved note.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Verify the Save toast",
+    "Verify ciphertext storage and authorized reopen"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic VaultNotes case.",
+    "Select the expected result after authorizing and reopening a saved note.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Round-trip and storage checks cover availability and confidentiality."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "STORAGE",
+  "refs": [
+    "https://developer.android.com/training/data-storage",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Round-trip and storage checks cover availability and confidentiality."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Select the expected result after authorizing and reopening a saved note",
+    "options": [
+      "Original text recovered",
+      "Only ciphertext visible",
+      "Blank note"
+    ],
+    "target": 0
+  }
+}

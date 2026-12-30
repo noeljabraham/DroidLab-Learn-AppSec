@@ -1,0 +1,57 @@
+{
+  "id": "LAB-104",
+  "module": "Mobile security operations",
+  "title": "Investigating unusual permission activity",
+  "level": "Advanced",
+  "minutes": 5,
+  "requires": [],
+  "app": "LocationMate",
+  "scene": "Foreground route ended 17:05. Location read at 17:20. Select the anomaly.",
+  "theory": "Later access needs a separate explanation.",
+  "objective": "Filter activity for access outside the route window.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "17:20 read",
+    "17:02 read"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic LocationMate case.",
+    "Filter activity for access outside the route window.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Later access needs a separate explanation."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PRIVACY",
+  "refs": [
+    "https://developer.android.com/training/permissions/usage-notes",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Later access needs a separate explanation."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Filter activity for access outside the route window",
+    "options": [
+      "17:05 end event",
+      "17:02",
+      "17:20"
+    ],
+    "target": 2
+  }
+}

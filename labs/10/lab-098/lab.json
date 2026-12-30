@@ -1,0 +1,57 @@
+{
+  "id": "LAB-098",
+  "module": "Android security engineering",
+  "title": "Writing Android security instrumentation tests",
+  "level": "Advanced",
+  "minutes": 5,
+  "requires": [],
+  "app": "PhotoBox",
+  "scene": "An instrumentation test denies camera access. Choose a useful assertion.",
+  "theory": "The assertion tests graceful degradation directly.",
+  "objective": "Choose the expected feature state after denying camera.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Activity starts",
+    "Picker works and capture is unavailable"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic PhotoBox case.",
+    "Choose the expected feature state after denying camera.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "The assertion tests graceful degradation directly."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "CODE",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/risks",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "The assertion tests graceful degradation directly."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Choose the expected feature state after denying camera",
+    "options": [
+      "All media disabled",
+      "Gallery picker available",
+      "Capture still active"
+    ],
+    "target": 1
+  }
+}

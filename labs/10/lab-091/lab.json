@@ -1,0 +1,57 @@
+{
+  "id": "LAB-091",
+  "module": "Android security engineering",
+  "title": "Threat modeling a training application",
+  "level": "Advanced",
+  "minutes": 5,
+  "requires": [],
+  "app": "VaultNotes",
+  "scene": "An untrusted caller requests a note export. Identify the trust boundary.",
+  "theory": "External input crosses into protected storage.",
+  "objective": "Classify a request crossing from another UID.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Incoming request to the export component",
+    "Text color setting"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic VaultNotes case.",
+    "Classify a request crossing from another UID.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "External input crosses into protected storage."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "CODE",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/risks",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "External input crosses into protected storage."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Classify a request crossing from another UID",
+    "options": [
+      "Display metadata",
+      "Trusted internal state",
+      "External input"
+    ],
+    "target": 2
+  }
+}

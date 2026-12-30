@@ -1,0 +1,57 @@
+{
+  "id": "LAB-100",
+  "module": "Android security engineering",
+  "title": "Producing an application security review",
+  "level": "Advanced",
+  "minutes": 5,
+  "requires": [],
+  "app": "Agent",
+  "scene": "A review finds verbose logs in build 7. Choose closure evidence.",
+  "theory": "A repeatable check links the finding to remediation.",
+  "objective": "Choose the build to retest after build 7 is patched.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Retest redaction on the fixed build",
+    "Developer intent alone"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic Agent case.",
+    "Choose the build to retest after build 7 is patched.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "A repeatable check links the finding to remediation."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "CODE",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/risks",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "A repeatable check links the finding to remediation."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Choose the build to retest after build 7 is patched",
+    "options": [
+      "Unrelated app",
+      "Fixed artifact",
+      "Only build 7"
+    ],
+    "target": 1
+  }
+}

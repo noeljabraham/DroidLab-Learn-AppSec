@@ -1,0 +1,57 @@
+{
+  "id": "LAB-096",
+  "module": "Android security engineering",
+  "title": "Reviewing original training application source",
+  "level": "Advanced",
+  "minutes": 5,
+  "requires": [],
+  "app": "ChatSpace",
+  "scene": "Review synthetic Kotlin Log.d(tag, message.body). Choose a patch.",
+  "theory": "Changing a label leaves content exposed.",
+  "objective": "Select the diagnostic payload after editing the log call.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Change the log tag",
+    "Remove the body from logging"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic ChatSpace case.",
+    "Select the diagnostic payload after editing the log call.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Changing a label leaves content exposed."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "CODE",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/risks",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Changing a label leaves content exposed."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Select the diagnostic payload after editing the log call",
+    "options": [
+      "Message body",
+      "Message body with new tag",
+      "Event code only"
+    ],
+    "target": 2
+  }
+}

@@ -1,0 +1,12 @@
+# Student handbook
+
+1. Select Start Learning for the calculator or choose a module from Learning paths. Guest progress stays on this device. Use Profile to choose an alias before starting if you want it displayed on your certificate.
+2. In a browser, open Permissions and turn off Camera, Microphone, Contacts and Location. Try Check answer. Return to Calculator and enter 2 + 3 =. Submit. The simulation uses its own state and cannot verify a device.
+3. For genuine Android practice, launch the local academy. Open Device manager and check SDK tools, memory, image, acceleration and disk. Start one AVD or let Prepare lab start it. Open Playground → Android → Prepare lab. This reinstalls the current training app and clears its synthetic data.
+4. In CalcPlus, try a calculation first. Open App settings → Permissions. Open each requested group and choose Don’t allow. Some versions display Contacts and accounts. Use Back between groups. Open app and do another calculation. Submit. Reopen the app if Android stopped it after a permission change.
+5. Score is 20 per denied capability, plus 20 for a successful calculation after all denials. A partial submission counts. Reset restores the grants and removes the result marker. Only improvements add XP. Checklist marks are private reminders. Attempt evidence is available from Progress.
+6. In a case simulation, apply a value to the synthetic fixture and choose a response. The tasks are worth 60 and 40 respectively. Hints and references explain the choices. Use the separator handles or arrow keys to adjust the panels. The native window supports gestures when the embedded view is too small.
+7. For capstones, write a report using the rubric. Export it for review or send it separately through Profile after opting into classroom sync. Do not include personal information. Local case completion is distinct from instructor grading.
+8. Save, end the session and use Resume on the dashboard. Profile supports JSON backup, merge and deletion. Imported scores are self-reported. A local certificate ID is meaningful only within its issuing profile. An instructor can independently verify supervised work.
+
+Offline use requires the installed local edition or locally served static export. Linked external references and remote classrooms require connectivity. A failed sync leaves attempts on the computer. Reconnect with a student credential in Profile for a later session.

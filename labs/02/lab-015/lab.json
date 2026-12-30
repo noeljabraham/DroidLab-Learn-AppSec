@@ -1,0 +1,57 @@
+{
+  "id": "LAB-015",
+  "module": "Permissions and privacy",
+  "title": "Approximate versus precise location",
+  "level": "Beginner",
+  "minutes": 5,
+  "requires": [],
+  "app": "LocationMate",
+  "scene": "The forecast covers a whole city. Choose the minimum location detail.",
+  "theory": "City forecasts do not require street-level accuracy.",
+  "objective": "Set LocationMate accuracy for a regional forecast.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Approximate location",
+    "Precise coordinates"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic LocationMate case.",
+    "Set LocationMate accuracy for a regional forecast.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "City forecasts do not require street-level accuracy."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PRIVACY",
+  "refs": [
+    "https://developer.android.com/training/permissions/requesting",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "City forecasts do not require street-level accuracy."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Set LocationMate accuracy for a regional forecast",
+    "options": [
+      "Always precise",
+      "Precise",
+      "Approximate"
+    ],
+    "target": 2
+  }
+}

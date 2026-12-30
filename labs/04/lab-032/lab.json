@@ -1,0 +1,57 @@
+{
+  "id": "LAB-032",
+  "module": "Authentication and identity",
+  "title": "Password policy evaluation",
+  "level": "Beginner",
+  "minutes": 5,
+  "requires": [],
+  "app": "CampusConnect",
+  "scene": "A form silently truncates long passphrases to eight characters. Choose a fix.",
+  "theory": "Silent truncation makes different inputs equivalent.",
+  "objective": "Choose a boundary case to test truncation.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Preserve the full supported input",
+    "Truncate at twelve instead"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic CampusConnect case.",
+    "Choose a boundary case to test truncation.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Silent truncation makes different inputs equivalent."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "AUTH",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/security-tips",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Silent truncation makes different inputs equivalent."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Choose a boundary case to test truncation",
+    "options": [
+      "Inputs identical until character nine",
+      "Two identical inputs",
+      "Empty username only"
+    ],
+    "target": 0
+  }
+}

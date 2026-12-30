@@ -1,0 +1,57 @@
+{
+  "id": "LAB-003",
+  "module": "Android fundamentals",
+  "title": "Navigating the Android development environment",
+  "level": "Beginner",
+  "minutes": 5,
+  "requires": [],
+  "app": "DeviceCare",
+  "scene": "Studio lists a connected personal handset and DroidLab_Studio. Select a deployment target.",
+  "theory": "The dedicated virtual device is the only authorized target.",
+  "objective": "Choose the tool for creating an AVD.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "DroidLab_Studio only",
+    "First online serial"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic DeviceCare case.",
+    "Choose the tool for creating an AVD.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "The dedicated virtual device is the only authorized target."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PLATFORM",
+  "refs": [
+    "https://developer.android.com/guide/components/fundamentals",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "The dedicated virtual device is the only authorized target."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Choose the tool for creating an AVD",
+    "options": [
+      "Logcat",
+      "Layout Inspector",
+      "Device Manager"
+    ],
+    "target": 2
+  }
+}

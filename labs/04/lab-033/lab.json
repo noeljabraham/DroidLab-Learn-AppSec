@@ -1,0 +1,57 @@
+{
+  "id": "LAB-033",
+  "module": "Authentication and identity",
+  "title": "Implementing platform credential management",
+  "level": "Beginner",
+  "minutes": 5,
+  "requires": [],
+  "app": "CampusConnect",
+  "scene": "A sign-in form proposes saving passwords locally for autofill. Choose an integration.",
+  "theory": "Platform credential providers manage selection and storage.",
+  "objective": "Choose a component to remove after credential integration.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Use Credential Manager",
+    "Store passwords in app preferences"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic CampusConnect case.",
+    "Choose a component to remove after credential integration.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Platform credential providers manage selection and storage."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "AUTH",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/security-tips",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Platform credential providers manage selection and storage."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Choose a component to remove after credential integration",
+    "options": [
+      "Sign-in button",
+      "Raw password cache",
+      "Account chooser"
+    ],
+    "target": 1
+  }
+}

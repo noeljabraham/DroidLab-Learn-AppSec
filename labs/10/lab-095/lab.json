@@ -1,0 +1,57 @@
+{
+  "id": "LAB-095",
+  "module": "Android security engineering",
+  "title": "Security requirements documentation",
+  "level": "Advanced",
+  "minutes": 5,
+  "requires": [],
+  "app": "SecureFiles",
+  "scene": "Rewrite “keep exports secure” as a testable requirement.",
+  "theory": "A scoped actor and operation make verification possible.",
+  "objective": "Choose a negative test for selected-recipient sharing.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Only selected recipients can read the chosen file",
+    "Use good security"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic SecureFiles case.",
+    "Choose a negative test for selected-recipient sharing.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "A scoped actor and operation make verification possible."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "CODE",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/risks",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "A scoped actor and operation make verification possible."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Choose a negative test for selected-recipient sharing",
+    "options": [
+      "Unselected reader denied",
+      "File name visible",
+      "Authorized reader succeeds"
+    ],
+    "target": 0
+  }
+}

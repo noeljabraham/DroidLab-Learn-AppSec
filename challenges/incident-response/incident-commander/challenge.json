@@ -1,0 +1,27 @@
+{
+  "id": "CTF-008",
+  "lab_id": "LAB-080",
+  "title": "Incident Commander",
+  "category": "Incident response",
+  "difficulty": "Hard",
+  "points": 350,
+  "estimated_minutes": 35,
+  "environment_type": "browser",
+  "assessment_type": "prepared_evidence",
+  "flag_mechanism": "multi_stage",
+  "version": "1.0",
+  "initial_state": "Multi-stage enterprise incident simulation with 3 affected training assets.",
+  "objectives": [
+    "Identify all affected training assets.",
+    "Prioritize containment before wiping volatile evidence.",
+    "Preserve forensic evidence package.",
+    "Complete the structured incident response report."
+  ],
+  "rules": ["Follow NIST/enterprise mobile IR order: Identify -> Preserve -> Contain -> Report."],
+  "resources": ["Incident Response Simulator", "Synthetic enterprise alert feed"],
+  "reset_instructions": "Reset incident stage decisions and response report.",
+  "refs": [
+    "https://developer.android.com/enterprise/security",
+    "https://mas.owasp.org/MASVS/controls/MASVS-RESILIENCE-1"
+  ]
+}

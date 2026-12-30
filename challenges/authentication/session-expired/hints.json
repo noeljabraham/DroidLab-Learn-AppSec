@@ -1,0 +1,5 @@
+[
+  {"index": 0, "cost": 20, "text": "Check how isSessionValid(nowEpoch, expiresAt) compares timestamps."},
+  {"index": 1, "cost": 40, "text": "Reject tokens where nowEpoch >= expiresAt and trigger reauthentication."},
+  {"index": 2, "cost": 60, "text": "Ensure logout() nulls out both in-memory and persistent session tokens."}
+]

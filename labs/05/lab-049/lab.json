@@ -1,0 +1,57 @@
+{
+  "id": "LAB-049",
+  "module": "Network security",
+  "title": "Secure API client configuration",
+  "level": "Intermediate",
+  "minutes": 5,
+  "requires": [],
+  "app": "CampusConnect",
+  "scene": "An API client can follow redirects to unrelated hosts with session headers. Set a rule.",
+  "theory": "Session material belongs only at trusted destinations.",
+  "objective": "Set the destination policy for authenticated requests.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Restrict authenticated requests to approved origins",
+    "Attach headers to every redirect"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic CampusConnect case.",
+    "Set the destination policy for authenticated requests.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Session material belongs only at trusted destinations."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "NETWORK",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/security-config",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Session material belongs only at trusted destinations."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Set the destination policy for authenticated requests",
+    "options": [
+      "Approved origins only",
+      "All redirect targets",
+      "Any host with a similar name"
+    ],
+    "target": 0
+  }
+}

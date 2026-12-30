@@ -1,0 +1,58 @@
+{
+  "id": "LAB-116",
+  "module": "Capstone projects",
+  "title": "Secure fictional healthcare application",
+  "level": "Advanced",
+  "minutes": 5,
+  "requires": [],
+  "app": "HealthRecord",
+  "scene": "A clinic prototype sends full charts to scheduling. Redesign the interface.",
+  "theory": "Scheduling needs limited information.",
+  "objective": "Minimize a scheduling record.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Duplicate the clinical database",
+    "Provide appointment slots and a case alias"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic HealthRecord case.",
+    "Minimize a scheduling record.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Scheduling needs limited information."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "CODE",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/security-tips",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "25 points · Model the data flow and identify who can access the HealthRecord fixture.",
+    "25 points · Explain and implement this control — Case alias and slot.",
+    "25 points · Attach a repeatable positive and negative test including expected and observed outcomes.",
+    "25 points · Document remaining risk and justify the following conclusion — Scheduling needs limited information."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Minimize a scheduling record",
+    "options": [
+      "Full diagnosis",
+      "Case alias and slot",
+      "Entire chart"
+    ],
+    "target": 1
+  }
+}

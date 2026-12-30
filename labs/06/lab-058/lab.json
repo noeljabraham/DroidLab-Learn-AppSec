@@ -1,0 +1,57 @@
+{
+  "id": "LAB-058",
+  "module": "Secure application development",
+  "title": "Removing sensitive information from logs",
+  "level": "Intermediate",
+  "minutes": 5,
+  "requires": [],
+  "app": "PocketBank",
+  "scene": "A debug line includes a balance and timeout. Keep only needed diagnostics.",
+  "theory": "A timeout can be diagnosed without financial data.",
+  "objective": "Select the field retained for diagnostics.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Timeout code",
+    "Full balance and account"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic PocketBank case.",
+    "Select the field retained for diagnostics.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "A timeout can be diagnosed without financial data."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "CODE",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/risks",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "A timeout can be diagnosed without financial data."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Select the field retained for diagnostics",
+    "options": [
+      "Account number",
+      "Balance",
+      "Timeout status"
+    ],
+    "target": 2
+  }
+}

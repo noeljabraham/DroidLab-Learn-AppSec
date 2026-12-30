@@ -1,0 +1,5 @@
+[
+  {"index": 0, "cost": 20, "text": "Convert each offset timestamp to UTC by subtracting its timezone offset."},
+  {"index": 1, "cost": 40, "text": "Notice that 04:10-05:00 equals 09:10 UTC, which occurs before 09:15+00:00."},
+  {"index": 2, "cost": 60, "text": "Order the events by UTC: EV-3 (09:05Z) -> EV-1 (09:10Z) -> EV-4 (09:15Z) -> EV-2 (09:20Z) -> EV-5 (09:25Z)."}
+]

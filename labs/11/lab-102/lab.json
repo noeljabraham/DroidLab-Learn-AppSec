@@ -1,0 +1,57 @@
+{
+  "id": "LAB-102",
+  "module": "Mobile security operations",
+  "title": "Reading structured application events",
+  "level": "Advanced",
+  "minutes": 5,
+  "requires": [],
+  "app": "CampusConnect",
+  "scene": "Event {action:login, result:denied, count:3}. Select the correct interpretation.",
+  "theory": "The result field sets the outcome.",
+  "objective": "Set the parsed number of denials from count=3.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Three denied attempts",
+    "Three successful sessions"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic CampusConnect case.",
+    "Set the parsed number of denials from count=3.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "The result field sets the outcome."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PRIVACY",
+  "refs": [
+    "https://developer.android.com/training/permissions/usage-notes",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "The result field sets the outcome."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Set the parsed number of denials from count=3",
+    "options": [
+      "0",
+      "1",
+      "3"
+    ],
+    "target": 2
+  }
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "index": 0,
+    "cost": 10,
+    "text": "Open App Settings -> Permissions for CalcPlus and inspect which capabilities a basic calculator actually needs."
+  },
+  {
+    "index": 1,
+    "cost": 20,
+    "text": "Set Camera, Microphone, Contacts, and Location to 'Don't allow'."
+  },
+  {
+    "index": 2,
+    "cost": 30,
+    "text": "Return to CalcPlus and compute 2 + 3 = to verify core arithmetic functionality remains intact."
+  }
+]

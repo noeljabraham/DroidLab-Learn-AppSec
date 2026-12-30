@@ -1,0 +1,5 @@
+[
+  {"index": 0, "cost": 10, "text": "Check the lock-screen visibility constant in NotificationCompat.Builder."},
+  {"index": 1, "cost": 20, "text": "Set visibility to VISIBILITY_PRIVATE and attach a generic publicVersion."},
+  {"index": 2, "cost": 30, "text": "Verify the lock screen displays 'New message' and unlocked in-app view still shows the full thread."}
+]

@@ -1,0 +1,57 @@
+{
+  "id": "LAB-017",
+  "module": "Permissions and privacy",
+  "title": "Android privacy dashboard",
+  "level": "Beginner",
+  "minutes": 5,
+  "requires": [],
+  "app": "DeviceCare",
+  "scene": "Dashboard shows microphone use at 14:10. The only voice call ended at 13:50. Identify the event to review.",
+  "theory": "The later event falls outside the reported call window.",
+  "objective": "Filter the privacy timeline for access after 14:00.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "13:45 call audio",
+    "14:10 microphone access"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic DeviceCare case.",
+    "Filter the privacy timeline for access after 14:00.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "The later event falls outside the reported call window."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PRIVACY",
+  "refs": [
+    "https://developer.android.com/training/permissions/requesting",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "The later event falls outside the reported call window."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Filter the privacy timeline for access after 14:00",
+    "options": [
+      "13:50 • call ended",
+      "14:10 • microphone",
+      "13:45 • microphone"
+    ],
+    "target": 1
+  }
+}

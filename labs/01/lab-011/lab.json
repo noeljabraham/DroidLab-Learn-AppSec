@@ -1,0 +1,57 @@
+{
+  "id": "LAB-011",
+  "module": "Android fundamentals",
+  "title": "Android security fundamentals assessment",
+  "level": "Beginner",
+  "minutes": 5,
+  "requires": [],
+  "app": "CampusConnect",
+  "scene": "A grade screen survives sign-out through Back. Choose a regression check.",
+  "theory": "A navigation test can expose stale protected state.",
+  "objective": "Select the protected state after sign-out.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Check the app icon",
+    "Sign out, press Back and assert no grades"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic CampusConnect case.",
+    "Select the protected state after sign-out.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "A navigation test can expose stale protected state."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PLATFORM",
+  "refs": [
+    "https://developer.android.com/guide/components/fundamentals",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "A navigation test can expose stale protected state."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Select the protected state after sign-out",
+    "options": [
+      "No cached grade screen",
+      "Grade preview on Back",
+      "Grades readable offline"
+    ],
+    "target": 0
+  }
+}

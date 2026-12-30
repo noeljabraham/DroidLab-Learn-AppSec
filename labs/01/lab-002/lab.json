@@ -1,0 +1,57 @@
+{
+  "id": "LAB-002",
+  "module": "Android fundamentals",
+  "title": "Exploring Android architecture",
+  "level": "Beginner",
+  "minutes": 5,
+  "requires": [],
+  "app": "Agent",
+  "scene": "A tap opens a receipt screen. Which Android component hosts its UI?",
+  "theory": "An activity hosts interactive content. Receivers handle broadcasts.",
+  "objective": "Bind the receipt screen to a lifecycle callback.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Activity",
+    "Broadcast receiver"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic Agent case.",
+    "Bind the receipt screen to a lifecycle callback.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "An activity hosts interactive content. Receivers handle broadcasts."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PLATFORM",
+  "refs": [
+    "https://developer.android.com/guide/components/fundamentals",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "An activity hosts interactive content. Receivers handle broadcasts."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Bind the receipt screen to a lifecycle callback",
+    "options": [
+      "onCreate",
+      "onReceive",
+      "onBind"
+    ],
+    "target": 0
+  }
+}

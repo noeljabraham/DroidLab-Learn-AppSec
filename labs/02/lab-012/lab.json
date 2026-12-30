@@ -1,0 +1,57 @@
+{
+  "id": "LAB-012",
+  "module": "Permissions and privacy",
+  "title": "Camera permission management",
+  "level": "Beginner",
+  "minutes": 5,
+  "requires": [],
+  "app": "PhotoBox",
+  "scene": "Camera is needed only when taking a picture. Select the request trigger.",
+  "theory": "An in-context request links capability to purpose.",
+  "objective": "Configure camera access after a user declines.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "First launch",
+    "Tap Capture"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic PhotoBox case.",
+    "Configure camera access after a user declines.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "An in-context request links capability to purpose."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PRIVACY",
+  "refs": [
+    "https://developer.android.com/training/permissions/requesting",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "An in-context request links capability to purpose."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Configure camera access after a user declines",
+    "options": [
+      "Disable browsing too",
+      "Capture disabled, browse enabled",
+      "Close app"
+    ],
+    "target": 1
+  }
+}

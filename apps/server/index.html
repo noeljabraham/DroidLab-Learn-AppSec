@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width"
+  /><title>DroidLab Classroom</title>
+  <style>
+    body {
+      font: 16px/1.6 system-ui;
+      background: #090e16;
+      color: #eef6fc;
+      max-width: 1120px;
+      margin: auto;
+      padding: 4%;
+    }
+    h1,
+    button,
+    summary {
+      color: #4be4ee;
+    }
+    section,
+    details {
+      padding: 18px;
+      border: 1px solid #26364a;
+      background: #101a28;
+      margin: 12px 0;
+      border-radius: 14px;
+      overflow: auto;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      border: 1px solid #3c5366;
+      background: #152539;
+      color: inherit;
+      padding: 8px;
+      margin: 5px;
+      border-radius: 7px;
+      max-width: 95%;
+    }
+    button {
+      background: #46dce6;
+      color: #091522;
+      cursor: pointer;
+    }
+    td,
+    th {
+      padding: 8px;
+      text-align: left;
+      border-bottom: 1px solid #30445a;
+      max-width: 45ch;
+      overflow-wrap: anywhere;
+    }
+    output {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      color: #70ebbe;
+    }
+    progress {
+      accent-color: #37dfda;
+    }
+  </style>
+  <h1>DroidLab / Classroom</h1>
+  <p>
+    Local machine results are student-controlled. Review supporting evidence
+    before awarding completion.
+  </p>
+  <form id="login">
+    <label
+      >Access credential
+      <input type="password" id="key" required autocomplete="off" /></label
+    ><button>Sign in</button>
+  </form>
+  <output id="status"></output>
+  <div id="desk" hidden>
+    <h2 id="title"></h2>
+    <button onclick="location.reload()">Sign out</button>
+    <form id="manage">
+      <section>
+        <label>Classroom <input name="room" list="rooms" required /></label
+        ><datalist id="rooms"></datalist>
+        <label>Student or instructor alias <input name="alias" /></label>
+        <button type="button" id="refresh">Show classroom</button>
+        <button type="button" id="csv">Download CSV</button>
+        <button type="button" id="project">Anonymous projection</button>
+      </section>
+      <section>
+        <label
+          >Action
+          <select name="action">
+            <option value="create">Create class and instructor</option>
+            <option value="enroll">Enroll student</option>
+            <option value="assign">Assign lab</option>
+            <option value="module">Assign selected module</option>
+            <option value="withdraw">Withdraw assignment</option>
+            <option value="grade">Review or override score</option>
+            <option value="issue">Issue reviewed module certificate</option>
+            <option value="invalidate">Revoke certificate</option>
+            <option value="revoke">Disable credential</option>
+          </select></label
+        >
+        <label
+          >Lab
+          <select name="lab" id="catalog"></select
+        ></label>
+        <label>Due <input type="date" name="due" /></label>
+        <label
+          >Score <input type="number" name="score" value="0" min="0" max="100"
+        /></label>
+        <label>Notes / rationale <input name="notes" /></label>
+        <label>Certificate ID <input name="certificate" /></label
+        ><button>Apply</button>
+      </section>
+    </form>
+    <div id="report"></div>
+  </div>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      msg = (s) => ($("status").textContent = s);
+    let token = "",
+      summary;
+    async function api(url, body) {
+      const r = await fetch(url, {
+        headers: {
+          Authorization: "Bearer " + token,
+          "Content-Type": "application/json",
+        },
+        method: body ? "POST" : "GET",
+        body: body && JSON.stringify(body),
+      });
+      if (!r.ok)
+        throw Error(r.status + " · " + JSON.stringify((await r.json()).detail));
+      return url.startsWith("/csv") ? r.blob() : r.json();
+    }
+    function element(tag, text, parent) {
+      const e = document.createElement(tag);
+      e.textContent = text;
+      parent.append(e);
+      return e;
+    }
+    async function guarded(fn) {
+      msg("");
+      try {
+        await fn();
+      } catch (e) {
+        msg(String(e));
+      }
+    }
+    const form = $("manage"),
+      room = () => form.elements.room.value,
+      params = () => "?room=" + encodeURIComponent(room());
+    async function load() {
+      summary = await api("/overview");
+      if (!summary.role)
+        throw Error("Use the academy profile to sync as a student.");
+      $("desk").hidden = false;
+      $("login").hidden = true;
+      $("title").textContent = [
+        summary.institution,
+        summary.role,
+        summary.health,
+        "Curriculum " + summary.version,
+      ].join(" · ");
+      $("rooms").replaceChildren();
+      for (const r of summary.rooms) element("option", r, $("rooms")).value = r;
+      $("catalog").replaceChildren();
+      for (const [id, title] of Object.entries(summary.courses))
+        element("option", id + " · " + title, $("catalog")).value = id;
+      if (summary.role === "instructor") {
+        form.elements.action.options[0].disabled = true;
+        form.elements.action.value = "enroll";
+        form.elements.room.readOnly = true;
+      }
+      if (!room()) form.elements.room.value = summary.rooms[0] || "";
+      if (room()) await report();
+    }
+    $("login").onsubmit = (e) => {
+      e.preventDefault();
+      token = $("key").value;
+      $("key").value = "";
+      guarded(load);
+    };
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      guarded(async () => {
+        let v = Object.fromEntries(new FormData(form));
+        v.due = v.due || null;
+        if (
+          ["invalidate", "revoke", "module", "withdraw"].includes(v.action) &&
+          !confirm("Confirm " + v.action + "?")
+        )
+          return;
+        const r = await api("/manage", v);
+        msg(
+          r.credential
+            ? "Copy securely now. Credential shown once.\n" + r.credential
+            : r.id || "Saved",
+        );
+        await load();
+      });
+    };
+    async function report(anonymous = false) {
+      const data = await api("/report" + params()),
+        root = $("report");
+      root.replaceChildren();
+      const scores = Object.create(null),
+        best = new Map(),
+        difficulty = new Map();
+      for (const [student, lab, score, mode] of data.events) {
+        if (mode === "Report") continue;
+        if (!best.has(student)) best.set(student, new Map());
+        const labs = best.get(student);
+        labs.set(lab, Math.max(labs.get(lab) || 0, score));
+        if (score < 100) difficulty.set(lab, (difficulty.get(lab) || 0) + 1);
+        const m = summary.courses[lab].split(" / ")[0];
+        (scores[m] ??= []).push(score);
+      }
+      const panel = element("section", "", root);
+      element("h2", "Classroom results · mean submitted score", panel);
+      for (const [m, values] of Object.entries(scores)) {
+        const avg = Math.round(values.reduce((a, b) => a + b) / values.length);
+        const line = element("p", m + " · " + avg + "% ", panel);
+        const bar = element("progress", "", line);
+        bar.max = 100;
+        bar.value = avg;
+        bar.setAttribute("aria-label", m);
+      }
+      if (difficulty.size) {
+        const [lab, count] = [...difficulty].sort((a, b) => b[1] - a[1])[0];
+        element(
+          "p",
+          "Most incomplete submissions · " + lab + " (" + count + ")",
+          panel,
+        );
+      }
+      const ranking = element("details", "", panel);
+      element("summary", "Optional leaderboard · best local scores", ranking);
+      const points = [...best]
+        .map(([name, labs]) => [
+          name,
+          [...labs.values()].reduce((a, b) => a + b, 0),
+        ])
+        .sort((a, b) => b[1] - a[1]);
+      points.forEach(([name, total], i) =>
+        element(
+          "p",
+          (anonymous ? "Rank " + (i + 1) : name) + " · " + total + " XP",
+          ranking,
+        ),
+      );
+      if (anonymous) {
+        $("desk")
+          .querySelectorAll("form,h2")
+          .forEach((x) => (x.hidden = true));
+        element("button", "Exit projection", root).onclick = () =>
+          location.reload();
+        return;
+      }
+      const filter = element("select", "", root);
+      filter.setAttribute("aria-label", "Individual student report");
+      element("option", "All students", filter).value = "";
+      for (const [alias, role] of data.members)
+        if (role === "student") element("option", alias, filter);
+      filter.onchange = () =>
+        root
+          .querySelectorAll("[data-alias]")
+          .forEach(
+            (row) =>
+              (row.hidden =
+                !!filter.value && row.dataset.alias !== filter.value),
+          );
+      const headings = {
+        members: "Alias Role",
+        assignments: "Lab Due Material",
+        events: "Alias Lab Score Source Report Received",
+        reviews: "Alias Lab Grade Feedback",
+        certificates: "ID Alias Module Date Active",
+        audit: "Actor Action Details Time",
+      };
+      for (const [name, rows] of Object.entries(data)) {
+        const section = element("details", "", root);
+        section.open = name === "events";
+        element("summary", name + " · " + rows.length, section);
+        const table = element("table", "", section),
+          h = element("tr", "", table);
+        for (const col of headings[name].split(" ")) element("th", col, h);
+        for (const row of rows) {
+          const tr = element("tr", "", table);
+          if (["events", "reviews", "members", "certificates"].includes(name))
+            tr.dataset.alias = row[name === "certificates" ? 1 : 0];
+          for (const cell of row) element("td", cell, tr);
+        }
+      }
+    }
+    $("refresh").onclick = () => guarded(() => report());
+    $("project").onclick = () => guarded(() => report(true));
+    $("csv").onclick = () =>
+      guarded(async () => {
+        const a = document.createElement("a");
+        a.download = "classroom.csv";
+        a.href = URL.createObjectURL(await api("/csv" + params()));
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+  </script>
+</html>

@@ -1,0 +1,26 @@
+{
+  "id": "CTF-004",
+  "lab_id": "LAB-068",
+  "title": "The Missing Timeline",
+  "category": "Digital forensics",
+  "difficulty": "Medium",
+  "points": 200,
+  "estimated_minutes": 25,
+  "environment_type": "browser",
+  "assessment_type": "prepared_evidence",
+  "flag_mechanism": "per_participant",
+  "version": "1.0",
+  "initial_state": "Five synthetic evidence artifacts with mixed UTC and local timezone offsets are loaded.",
+  "objectives": [
+    "Normalize all artifact timestamps to UTC.",
+    "Order the 5 events chronologically.",
+    "Identify the earliest anomalous event ID."
+  ],
+  "rules": ["Rely only on corroborated timestamps in the prepared synthetic evidence package."],
+  "resources": ["Digital Evidence Timeline Explorer", "Synthetic evidence bundle (messages, logs, calls, EXIF, app events)"],
+  "reset_instructions": "Clear timeline ordering and UTC normalization fields.",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/risks",
+    "https://mas.owasp.org/MASVS/controls/MASVS-STORAGE-2"
+  ]
+}

@@ -1,0 +1,5 @@
+[
+  {"index": 0, "cost": 35, "text": "Review AndroidManifest.xml for exported internal components and debuggable=true."},
+  {"index": 1, "cost": 70, "text": "Set cleartextTrafficPermitted=\"false\" in network_security_config.xml."},
+  {"index": 2, "cost": 105, "text": "Enable strict input bounds (1..99) and redact sensitive logs in release builds."}
+]

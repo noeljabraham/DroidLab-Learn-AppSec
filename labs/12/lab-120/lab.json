@@ -1,0 +1,58 @@
+{
+  "id": "LAB-120",
+  "module": "Capstone projects",
+  "title": "Complete Android security engineering project",
+  "level": "Advanced",
+  "minutes": 5,
+  "requires": [],
+  "app": "SecureFiles",
+  "scene": "A final project shares confidential files. Choose an assurance package.",
+  "theory": "A full review includes adverse cases and trust boundaries.",
+  "objective": "Choose a final test for an unapproved file recipient.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Data flow, scoped grant, denial test and retest evidence",
+    "A successful sharing screenshot only"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic SecureFiles case.",
+    "Choose a final test for an unapproved file recipient.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "A full review includes adverse cases and trust boundaries."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "CODE",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/security-tips",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "25 points · Model the data flow and identify who can access the SecureFiles fixture.",
+    "25 points · Explain and implement this control — Access denied.",
+    "25 points · Attach a repeatable positive and negative test including expected and observed outcomes.",
+    "25 points · Document remaining risk and justify the following conclusion — A full review includes adverse cases and trust boundaries."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Choose a final test for an unapproved file recipient",
+    "options": [
+      "Access denied",
+      "Shared edit capability",
+      "Full folder listing"
+    ],
+    "target": 0
+  }
+}

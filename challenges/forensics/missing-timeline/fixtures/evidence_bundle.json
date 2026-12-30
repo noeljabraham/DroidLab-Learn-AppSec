@@ -1,0 +1,9 @@
+{
+  "artifacts": [
+    {"id": "EV-1", "source": "app_event", "timestamp": "2026-10-12T04:10:00-05:00", "summary": "Unexpected runtime permission grant recorded"},
+    {"id": "EV-2", "source": "message", "timestamp": "2026-10-12T13:20:00+04:00", "summary": "Synthetic alert SMS received by test alias"},
+    {"id": "EV-3", "source": "call_log", "timestamp": "2026-10-12T09:05:00+00:00", "summary": "Outbound synthetic test call completed"},
+    {"id": "EV-4", "source": "exif_metadata", "timestamp": "2026-10-12T09:15:00+00:00", "summary": "PhotoBox synthetic fixture image saved"},
+    {"id": "EV-5", "source": "system_log", "timestamp": "2026-10-12T13:25:00+04:00", "summary": "DeviceCare compliance check flagged policy drift"}
+  ]
+}

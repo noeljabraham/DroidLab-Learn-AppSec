@@ -1,0 +1,57 @@
+{
+  "id": "LAB-075",
+  "module": "Mobile threats and incident response",
+  "title": "Recognizing suspicious notifications",
+  "level": "Intermediate",
+  "minutes": 5,
+  "requires": [],
+  "app": "DeviceCare",
+  "scene": "A notification claims to be a system update but its source is a game. Select a check.",
+  "theory": "Source attribution contradicts the displayed claim.",
+  "objective": "Choose the update source for inspection.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Tap the game notification",
+    "Use the system update screen"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic DeviceCare case.",
+    "Choose the update source for inspection.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Source attribution contradicts the displayed claim."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PRIVACY",
+  "refs": [
+    "https://developer.android.com/training/permissions/usage-notes",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Source attribution contradicts the displayed claim."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Choose the update source for inspection",
+    "options": [
+      "System settings",
+      "Game prompt",
+      "Notification advertisement"
+    ],
+    "target": 0
+  }
+}

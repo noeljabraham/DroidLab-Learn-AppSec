@@ -1,0 +1,57 @@
+{
+  "id": "LAB-055",
+  "module": "Secure application development",
+  "title": "Secure WebView configuration",
+  "level": "Intermediate",
+  "minutes": 5,
+  "requires": [],
+  "app": "HealthRecord",
+  "scene": "A static help page needs no scripts. Configure WebView.",
+  "theory": "Unused scripting creates unnecessary capability.",
+  "objective": "Edit JavaScript for static help content.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Leave JavaScript disabled",
+    "Enable script and native bridge"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic HealthRecord case.",
+    "Edit JavaScript for static help content.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Unused scripting creates unnecessary capability."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "CODE",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/risks",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Unused scripting creates unnecessary capability."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Edit JavaScript for static help content",
+    "options": [
+      "Disabled",
+      "Enabled",
+      "Enabled with native bridge"
+    ],
+    "target": 0
+  }
+}

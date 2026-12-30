@@ -1,0 +1,57 @@
+{
+  "id": "LAB-052",
+  "module": "Secure application development",
+  "title": "Configuring component visibility",
+  "level": "Intermediate",
+  "minutes": 5,
+  "requires": [],
+  "app": "VaultNotes",
+  "scene": "Only the note editor uses a helper activity. Set android:exported.",
+  "theory": "Internal helpers need no external callers.",
+  "objective": "Set visibility of an internal helper.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "true",
+    "false"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic VaultNotes case.",
+    "Set visibility of an internal helper.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Internal helpers need no external callers."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "CODE",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/risks",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Internal helpers need no external callers."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Set visibility of an internal helper",
+    "options": [
+      "Public",
+      "Internal only",
+      "Available to every caller"
+    ],
+    "target": 1
+  }
+}

@@ -1,0 +1,1 @@
+Original DroidLab educational material in labs/, curriculum/ and generated case fixtures is licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Credit DroidLab contributors, link the source and license, and indicate changes. External references retain their own terms.

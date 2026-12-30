@@ -1,0 +1,58 @@
+{
+  "id": "LAB-111",
+  "module": "Capstone projects",
+  "title": "Secure calculator application",
+  "level": "Advanced",
+  "minutes": 5,
+  "requires": [],
+  "app": "CalcPlus",
+  "scene": "Design a calculator release with optional history. Choose a baseline.",
+  "theory": "Arithmetic needs no ambient recording.",
+  "objective": "Configure a clean calculator install.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Local opt-in history without sensor grants",
+    "Request microphone at startup"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic CalcPlus case.",
+    "Configure a clean calculator install.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Arithmetic needs no ambient recording."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "CODE",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/security-tips",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "25 points · Model the data flow and identify who can access the CalcPlus fixture.",
+    "25 points · Explain and implement this control — History off until opted in.",
+    "25 points · Attach a repeatable positive and negative test including expected and observed outcomes.",
+    "25 points · Document remaining risk and justify the following conclusion — Arithmetic needs no ambient recording."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Configure a clean calculator install",
+    "options": [
+      "History off until opted in",
+      "Upload by default",
+      "Always record"
+    ],
+    "target": 0
+  }
+}

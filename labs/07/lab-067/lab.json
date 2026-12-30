@@ -1,0 +1,57 @@
+{
+  "id": "LAB-067",
+  "module": "Mobile digital forensics",
+  "title": "Understanding image metadata",
+  "level": "Intermediate",
+  "minutes": 5,
+  "requires": [],
+  "app": "PhotoBox",
+  "scene": "EXIF time is 10:00 UTC+2. Normalize it for the case file.",
+  "theory": "Subtract two hours to normalize this offset.",
+  "objective": "Apply the UTC correction to EXIF 10:00 at UTC+2.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "08:00 UTC",
+    "12:00 UTC"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic PhotoBox case.",
+    "Apply the UTC correction to EXIF 10:00 at UTC+2.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Subtract two hours to normalize this offset."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "STORAGE",
+  "refs": [
+    "https://developer.android.com/training/data-storage",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Subtract two hours to normalize this offset."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Apply the UTC correction to EXIF 10:00 at UTC+2",
+    "options": [
+      "Keep 10:00 UTC",
+      "Add 2 hours",
+      "Subtract 2 hours"
+    ],
+    "target": 2
+  }
+}

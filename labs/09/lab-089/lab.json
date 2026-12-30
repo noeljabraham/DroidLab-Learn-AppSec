@@ -1,0 +1,57 @@
+{
+  "id": "LAB-089",
+  "module": "Enterprise mobile security",
+  "title": "Corporate data protection",
+  "level": "Advanced",
+  "minutes": 5,
+  "requires": [],
+  "app": "ChatSpace",
+  "scene": "Policy prohibits copying work messages into personal chats. Configure sharing.",
+  "theory": "Cross-profile sharing needs explicit policy.",
+  "objective": "Choose an allowed work message destination.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Limit to managed recipients",
+    "Allow unrestricted clipboard"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic ChatSpace case.",
+    "Choose an allowed work message destination.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Cross-profile sharing needs explicit policy."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PLATFORM",
+  "refs": [
+    "https://developer.android.com/work/managed-profiles",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Cross-profile sharing needs explicit policy."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Choose an allowed work message destination",
+    "options": [
+      "Managed chat",
+      "Personal chat",
+      "Public clipboard"
+    ],
+    "target": 0
+  }
+}

@@ -1,0 +1,120 @@
+Agent|A tap opens a receipt screen. Which Android component hosts its UI?|Activity|Broadcast receiver|An activity hosts interactive content. Receivers handle broadcasts.
+DeviceCare|Studio lists a connected personal handset and DroidLab_Studio. Select a deployment target.|DroidLab_Studio only|First online serial|The dedicated virtual device is the only authorized target.
+CampusConnect|Two packages display Campus. Their application IDs end in .test and .demo. Identify the demo build.|Match the .demo application ID|Match the visible title|Labels can coincide across packages.
+VaultNotes|Rotate a note editor. The activity is recreated and the draft disappears. Preserve the draft during rotation.|Keep transient state in a ViewModel|Store the draft in a public file|A ViewModel survives configuration changes within its scope.
+PhotoBox|The user declines camera access but selects a saved image. Choose a fallback.|Keep the picker available|Close the editor|A picker selection does not require capturing a new photo.
+SecureFiles|A draft must disappear on uninstall and stay inside the sandbox. Choose a path.|filesDir|Public Downloads|Internal files are scoped to the app.
+PhotoBox|A student wants one finished poster visible to gallery apps but drafts private.|Export the final via MediaStore|Publish the draft folder|Shared media and internal files serve different audiences.
+ChatSpace|A separate app needs one attached PDF. Which boundary should remain intact?|Share one URI with a temporary grant|Expose the entire files directory|Separate UIDs normally isolate app data.
+Agent|Compare two trace formats for a failed session. Select a diagnostic record.|event=session_failed code=408|event=session_failed token=T17|A status code explains failure without retaining a session secret.
+CampusConnect|A grade screen survives sign-out through Back. Choose a regression check.|Sign out, press Back and assert no grades|Check the app icon|A navigation test can expose stale protected state.
+CalcPlus|Arithmetic needs no personal data. Revoke each unrelated grant and prove addition still works.|No runtime grants|Keep contacts for arithmetic|Removing unnecessary grants limits access without changing arithmetic.
+PhotoBox|Camera is needed only when taking a picture. Select the request trigger.|Tap Capture|First launch|An in-context request links capability to purpose.
+ChatSpace|A voice memo was cancelled. The microphone indicator remains on. Choose the cleanup.|Stop and release the recorder|Hide the recording timer|Removing UI alone does not end capture.
+LocationMate|A route preview works with a typed start point. GPS is denied. Choose the next screen.|Offer manual entry|Repeat the permission prompt|A manual route can run without location access.
+LocationMate|The forecast covers a whole city. Choose the minimum location detail.|Approximate location|Precise coordinates|City forecasts do not require street-level accuracy.
+LocationMate|A map shows nearby parks only while visible. Choose a scope.|Foreground only|Continuous background access|The requested feature ends when the map closes.
+DeviceCare|Dashboard shows microphone use at 14:10. The only voice call ended at 13:50. Identify the event to review.|14:10 microphone access|13:45 call audio|The later event falls outside the reported call window.
+PhotoBox|The tester selected Only this time and returned the next day. Plan a capture.|Check permission again|Assume a lasting grant|Temporary access can lapse between sessions.
+PhotoBox|An avatar editor needs one existing image. Select a contract.|PickVisualMedia for one image|Request full library access|The picker limits access to selected media.
+CampusConnect|An attendance form saves GPS, address book and course code. Only enrollment matters. Revise it.|Keep course and student alias|Keep all fields indefinitely|Retention should follow the attendance purpose.
+HealthRecord|Record R7 includes a diagnosis and theme. Apply a confidentiality label.|Restrict the diagnosis|Restrict only the theme|Clinical details warrant stronger controls than display preferences.
+VaultNotes|Preferences contain theme=dark and pin=1234. Choose a migration.|Keep theme and remove raw PIN|Rename the PIN field|A renamed field still holds the secret.
+SecureFiles|An invoice cache uses a filename from form input. Choose the storage rule.|Generate an internal identifier|Use a submitted absolute path|App-generated names keep writes inside the intended directory.
+CampusConnect|Look up course CS7 with a variable student ID. Select a query pattern.|Bind the ID to a placeholder|Concatenate the ID into SQL|Bindings separate supplied values from query syntax.
+HealthRecord|A local table contains medical notes needed offline. Choose field protection.|Authenticated encryption with managed keys|Base64 encode the text|Encoding provides no confidentiality.
+ShopEasy|The receipt needs a transaction ID only. Remove the surplus value.|Delete the full delivery address|Delete the transaction ID|The retained identifier is enough for reconciliation.
+VaultNotes|A feature needs a device-bound key. Select a key lifecycle.|Generate a key in Android Keystore|Ship a shared key in resources|Keystore can keep key material outside the app process.
+SecureFiles|A preview leaves decrypted thumbnails after dismissal. Choose a cleanup trigger.|Delete previews when the viewer closes|Wait for uninstall|Cache eviction has no immediate deadline.
+CampusConnect|After logout, grades remain available offline. Select a cleanup test.|Check database and in-memory state|Check the sign-in title only|Cached records can outlive a session.
+VaultNotes|A note editor must protect saved drafts and still reopen them. Select the acceptance test.|Verify ciphertext storage and authorized reopen|Verify the Save toast|Round-trip and storage checks cover availability and confidentiality.
+PocketBank|An account screen echoes a passphrase during screen sharing. Choose a default.|Mask input with optional reveal|Show characters permanently|Masking reduces incidental disclosure.
+CampusConnect|A form silently truncates long passphrases to eight characters. Choose a fix.|Preserve the full supported input|Truncate at twelve instead|Silent truncation makes different inputs equivalent.
+CampusConnect|A sign-in form proposes saving passwords locally for autofill. Choose an integration.|Use Credential Manager|Store passwords in app preferences|Platform credential providers manage selection and storage.
+PocketBank|A simulated biometric prompt returns Cancel. Choose the transfer state.|Keep transfer locked|Treat prompt display as success|Only successful authentication can authorize the protected step.
+ShopEasy|Session expires at 12:00. A checkout starts at 12:03. Decide its disposition.|Require a fresh session|Accept a cached user label|A display name does not establish validity.
+ChatSpace|An online logout clears the screen while a server session remains active. Complete logout.|Invalidate the session and clear local state|Clear only the avatar|Logout must cover both ends of the session.
+CampusConnect|Recovery messages reveal whether an email is enrolled. Choose neutral wording.|If eligible, instructions will arrive|No matching account|Consistent responses limit disclosure of membership.
+PocketBank|A demo identity uses a password. Select a different second factor.|Registered security key|Second memorized PIN|A possession factor differs from a knowledge factor.
+PocketBank|A signed-in learner changes the payout destination. Choose a gate.|Request recent authentication|Check that a profile photo exists|A sensitive change merits a fresh identity check.
+CampusConnect|A portal allows profile access after token expiry when offline. Define a protected flow.|Lock protected views until renewed|Extend expired sessions silently|An explicit expiry boundary prevents stale authorization.
+ShopEasy|Trace A fetches public catalog data. Trace B submits a delivery address. Mark the private flow.|Trace B|Trace A|The destination address links an order to a person.
+Agent|A local service certificate names lab.test. Select a matching HTTPS endpoint.|https://lab.test|https://other.test|The intended host must match the certificate identity.
+ShopEasy|A release manifest references a network policy allowing cleartext everywhere. Select a release policy.|Set cleartextTrafficPermitted to false|Permit all HTTP destinations|A restrictive policy reduces accidental plaintext requests in clients that honor it.
+PocketBank|A test endpoint presents an expired certificate. Decide what to display.|Connection blocked, retry later|Transfer confirmed|Failed server authentication leaves the transaction unconfirmed.
+ChatSpace|Prepared recording shows GET /sync at 08:01 and POST /messages at 08:04. Identify the send event.|08:04 POST|08:01 GET|The write endpoint corresponds to message submission.
+HealthRecord|A diagnosis appears in a request URL. Select a safer transport design.|Use a protected HTTPS body and redact logs|Move it to another query parameter|URLs often appear in diagnostics.
+ShopEasy|A timeout contains a stack trace and an order reference. Choose a user message.|Order status unknown, check orders|Display the full trace|An interrupted reply cannot prove that an order failed.
+PocketBank|A transfer loses connectivity after submission. Choose retry behavior.|Reconcile by operation ID first|Create a fresh transfer immediately|Idempotent reconciliation limits duplicate transactions.
+CampusConnect|An API client can follow redirects to unrelated hosts with session headers. Set a rule.|Restrict authenticated requests to approved origins|Attach headers to every redirect|Session material belongs only at trusted destinations.
+LocationMate|A weather client sends precise trails for a regional forecast. Choose a request payload.|Region code over HTTPS|Full trail over HTTPS|Transport protection alone does not minimize collection.
+Agent|A flashlight manifest requests contacts. Choose a manifest edit.|Remove READ_CONTACTS|Rename the activity|Removing the declaration eliminates that requested capability.
+VaultNotes|Only the note editor uses a helper activity. Set android:exported.|false|true|Internal helpers need no external callers.
+CampusConnect|A deep link contains an unrecognized host. Choose routing behavior.|Reject and show a safe home screen|Trust any matching path|A path alone cannot identify a trusted destination.
+ShopEasy|The stock limit is 5. A submitted quantity is 8. Choose the rule.|Enforce the range at submission|Rely on a disabled button|Business limits need validation at the processing boundary.
+HealthRecord|A static help page needs no scripts. Configure WebView.|Leave JavaScript disabled|Enable script and native bridge|Unused scripting creates unnecessary capability.
+SecureFiles|A reader needs a single PDF for viewing. Choose a grant.|Temporary read for a content URI|Permanent write to all files|Scope should match the file and operation.
+ChatSpace|A lock screen previews a private conversation. Choose public text.|New message|Full message body|A generic alert limits disclosure to passersby.
+PocketBank|A debug line includes a balance and timeout. Keep only needed diagnostics.|Timeout code|Full balance and account|A timeout can be diagnosed without financial data.
+ShopEasy|A dependency has a supported security patch. Plan the release.|Pin the reviewed patch and run tests|Use an unbounded latest version|Pinning preserves reproducibility while tests check compatibility.
+Agent|Release candidate reports debuggable=true. Decide the release gate.|Block until a non-debug artifact is verified|Approve because tests passed|Test success alone cannot establish release configuration.
+SecureFiles|Exhibit E4 has an original and a verified working copy. Choose the review target.|Working copy|Original|A working copy reduces accidental changes to the original.
+Agent|Log E7 shows collection and analysis but no handoff. Fill the gap.|Record sender, receiver, time and purpose|Repeat the case title|A custody record makes possession traceable.
+DeviceCare|Inventory D2 says build=36 and label=Demo 35. Identify recorded platform build.|36|35|A user-editable label is weaker than a recorded system field.
+CampusConnect|Rows (11,open), (12,closed), (13,open) are a synthetic database export. Count open rows.|2|3|Rows 11 and 13 meet the condition.
+ChatSpace|Message M3 has sent 09:01, delivered 09:04, read unknown. State the latest proven event.|Delivered at 09:04|Read at 09:04|Delivery alone cannot prove reading.
+Agent|Call C8 is outgoing, duration 0, status missed. Classify the record.|Attempt without confirmed conversation|Completed conversation|A zero duration missed record cannot establish speech.
+PhotoBox|EXIF time is 10:00 UTC+2. Normalize it for the case file.|08:00 UTC|12:00 UTC|Subtract two hours to normalize this offset.
+LocationMate|Event A is 11:02 UTC. B is 12:01 UTC+1. Order them.|B then A|A then B|B normalizes to 11:01 UTC.
+ShopEasy|Receipt R8 and payment P4 share order O2. R9 has the same minute only. Join on which key?|Order O2|Timestamp minute|A shared identifier is more specific than timing.
+Agent|A log ends at 16:00 with no later records. Choose defensible report language.|No records available after 16:00|No activity occurred after 16:00|Missing observations do not prove inactivity.
+DeviceCare|An offline ruler requests call history. Classify the request.|Unexplained by its advertised function|Necessary for measuring|The capability exceeds the stated purpose.
+ShopEasy|Two listings share an icon. Only one publisher matches the approved catalog. Choose a signal.|Verified publisher and package|Icon similarity|Artwork is easy to reuse.
+ChatSpace|A text urges immediate account verification via an unfamiliar link. Respond.|Open the known service independently|Follow the message link|An independent channel avoids trusting an unsolicited destination.
+CampusConnect|A QR preview shows an unrelated host for campus login. Respond.|Cancel and report the poster|Continue because the poster looks official|Printed context does not verify a destination.
+DeviceCare|A notification claims to be a system update but its source is a game. Select a check.|Use the system update screen|Tap the game notification|Source attribution contradicts the displayed claim.
+Agent|An alert claims active recording but the evidence is an old grant only. Decide certainty.|Investigate recent usage|Confirm ongoing capture|A grant permits access without proving use.
+PhotoBox|A crop tool requests contacts after selecting a photo. Respond.|Deny and check cropping still works|Grant just in case|Cropping an image needs no address book.
+CampusConnect|A managed test tablet is reported missing. Choose a first response.|Report loss and revoke active sessions|Wait for a billing cycle|Prompt reporting limits exposure.
+DeviceCare|A managed lab device sends unexplained traffic. Select containment preserving evidence.|Isolate per policy and preserve logs|Erase before documenting|Isolation limits continued traffic while retaining context.
+Agent|An incident report names a cause without confirming evidence. Edit the conclusion.|Separate observations from hypotheses|Present suspicion as fact|Confidence labels protect the integrity of conclusions.
+DeviceCare|A corporate enrollment record lacks a policy owner. Assign responsibility.|Named administrator with scoped rights|Shared unrestricted login|Individual accountability supports review.
+CampusConnect|Two copies of Mail exist. Choose the one for class data.|Work-badged Mail|Personal Mail|The badge distinguishes the managed profile.
+SecureFiles|A work document is being exported to personal storage against policy. Choose a destination.|Approved work storage|Personal Downloads|The destination must remain within the managed boundary.
+DeviceCare|Class policy requires patch level June or later. Device A reports May. Mark status.|Remediation required|Compliant|May precedes the stated minimum.
+DeviceCare|Policy allows at most 5 minutes idle. Device timeout is 15. Apply a setting.|5 minutes|10 minutes|The configured maximum is inclusive.
+ShopEasy|A package matches the approved name but the publisher differs. Decide deployment.|Hold pending publisher verification|Approve by name|Approval binds identity as well as display text.
+Agent|A new build passes lab checks. Choose a managed rollout.|Pilot with rollback criteria|Deploy to every group instantly|Staging bounds the impact of regression.
+DeviceCare|Assets A1 and A2 share a model and display name. Select a deduplication key.|Managed asset ID|Model|Model names repeat across inventory.
+ChatSpace|Policy prohibits copying work messages into personal chats. Configure sharing.|Limit to managed recipients|Allow unrestricted clipboard|Cross-profile sharing needs explicit policy.
+DeviceCare|A patch exemption expired yesterday. Resolve the outstanding finding.|Reopen and assign remediation|Treat the exemption as permanent|An exception has an end date.
+VaultNotes|An untrusted caller requests a note export. Identify the trust boundary.|Incoming request to the export component|Text color setting|External input crosses into protected storage.
+HealthRecord|A diagram shows diagnosis → analytics and theme → settings. Flag the sensitive transfer.|Diagnosis to analytics|Theme to settings|Health data crosses to a secondary recipient.
+CampusConnect|Library eligibility needs an enrolled flag only. Select an API response.|Boolean eligibility|Full student transcript|A narrow response prevents unnecessary disclosure.
+PocketBank|Where should final transaction authorization run in a client and service design?|Trusted service|Client animation callback|The service owns transaction state and can enforce policy.
+SecureFiles|Rewrite “keep exports secure” as a testable requirement.|Only selected recipients can read the chosen file|Use good security|A scoped actor and operation make verification possible.
+ChatSpace|Review synthetic Kotlin Log.d(tag, message.body). Choose a patch.|Remove the body from logging|Change the log tag|Changing a label leaves content exposed.
+ShopEasy|Quantity rule is 1 through 5 inclusive. Choose boundary tests.|0, 1, 5, 6|2, 3|Values on both sides catch off-by-one errors.
+PhotoBox|An instrumentation test denies camera access. Choose a useful assertion.|Picker works and capture is unavailable|Activity starts|The assertion tests graceful degradation directly.
+PocketBank|Map a test of server identity during HTTPS to MASVS.|MASVS-NETWORK|MASVS-STORAGE|Transport peer authentication belongs to network communication.
+Agent|A review finds verbose logs in build 7. Choose closure evidence.|Retest redaction on the fixed build|Developer intent alone|A repeatable check links the finding to remediation.
+Agent|A monitoring event needs counts by app version. Choose minimal fields.|Version and event type|Entire message and address book|Aggregate counts require little context.
+CampusConnect|Event {action:login, result:denied, count:3}. Select the correct interpretation.|Three denied attempts|Three successful sessions|The result field sets the outcome.
+DeviceCare|A policy warning was followed by a verified update and fresh pass. Classify current state.|Resolved with evidence|Still confirmed failing|A later pass supersedes the prior result for current status.
+LocationMate|Foreground route ended 17:05. Location read at 17:20. Select the anomaly.|17:20 read|17:02 read|Later access needs a separate explanation.
+PocketBank|Timeline has four denials then success from a new demo device. Choose triage.|Verify the session with the owner|Declare compromise proven|A pattern warrants investigation without proving identity.
+PhotoBox|The policy deletes previews after 24 hours. A preview is 36 hours old. Record a finding.|Retention overrun|Within policy|The preview exceeded its lifetime by twelve hours.
+Agent|Rule should alert at five denials within ten minutes. Choose the matching window.|Five denials in eight minutes|Five denials in an hour, evenly spaced|Both frequency and interval matter.
+HealthRecord|Queue has active exposure of records and a stale theme warning. Prioritize.|Active exposure|Theme warning|Current impact on sensitive information takes precedence.
+CampusConnect|A responder needs an escalation without personal data. Select the payload.|Case ID, severity, timeline and owner|Entire student roster|The receiving team needs actionable context.
+Agent|Two alerts share a correlation ID. A third has only a similar title. Group the queue.|Link the matching IDs for review|Merge all three automatically|Shared identifiers support a stronger initial association.
+CalcPlus|Design a calculator release with optional history. Choose a baseline.|Local opt-in history without sensor grants|Request microphone at startup|Arithmetic needs no ambient recording.
+PhotoBox|A photo journal needs user-selected images and private captions. Choose an architecture.|Picker plus app-private captions|Public gallery for captions|Media selection and caption retention are separate boundaries.
+VaultNotes|A notes project must survive rotation and protect data at rest. Choose a review plan.|Test recreation and encrypted persistence|Inspect colors only|State recovery and storage protection require independent checks.
+CampusConnect|Portal projects expose grades across class groups. Choose a release criterion.|Server rejects out-of-class requests|Hide other class links only|Server-side scoping enforces enrollment.
+ChatSpace|The messaging project must support private previews. Choose an acceptance test.|Lock the device and verify generic text|Check only the unlocked thread|Lock-screen presentation has a different audience.
+HealthRecord|A clinic prototype sends full charts to scheduling. Redesign the interface.|Provide appointment slots and a case alias|Duplicate the clinical database|Scheduling needs limited information.
+PocketBank|A payment project retries on timeout. Choose a financial integrity test.|Replay one operation ID and expect one ledger entry|Count loading indicators|The ledger is the authoritative outcome.
+Agent|A final investigation links a receipt and chat by time alone. Choose report scope.|Describe correlation and unresolved attribution|Assert a sender identity|Temporal proximity cannot establish authorship.
+DeviceCare|Fleet policy has two overdue exceptions. Choose a final deliverable.|Owner, deadline and retest for each exception|One fleet average only|Averages conceal unresolved devices.
+SecureFiles|A final project shares confidential files. Choose an assurance package.|Data flow, scoped grant, denial test and retest evidence|A successful sharing screenshot only|A full review includes adverse cases and trust boundaries.

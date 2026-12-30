@@ -1,0 +1,57 @@
+{
+  "id": "LAB-086",
+  "module": "Enterprise mobile security",
+  "title": "Application approval policies",
+  "level": "Advanced",
+  "minutes": 5,
+  "requires": [],
+  "app": "ShopEasy",
+  "scene": "A package matches the approved name but the publisher differs. Decide deployment.",
+  "theory": "Approval binds identity as well as display text.",
+  "objective": "Select the field that differs from the approved package.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Hold pending publisher verification",
+    "Approve by name"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic ShopEasy case.",
+    "Select the field that differs from the approved package.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Approval binds identity as well as display text."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PLATFORM",
+  "refs": [
+    "https://developer.android.com/work/managed-profiles",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Approval binds identity as well as display text."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Select the field that differs from the approved package",
+    "options": [
+      "Category",
+      "Publisher",
+      "Display name"
+    ],
+    "target": 1
+  }
+}

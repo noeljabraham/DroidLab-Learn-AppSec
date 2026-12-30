@@ -1,0 +1,17 @@
+{
+  "validation_type": "secops_triage",
+  "simulator": "secops-console",
+  "objectives": [
+    "Identify correlated alerts AL-102, AL-104, AL-106",
+    "Classify severity as High",
+    "Select quarantine & session revocation containment"
+  ],
+  "evidence_fields": ["correlated_alerts", "severity", "containment"],
+  "expected_evidence": {
+    "correlated_alerts": ["AL-102", "AL-104", "AL-106"],
+    "severity": "High",
+    "containment": "quarantine_and_revoke"
+  },
+  "explanation": "Correlating multiple low-noise signals across network, device posture, and manifest policy reveals high-severity drift requiring profile quarantine.",
+  "reference_solution": "Select AL-102, AL-104, AL-106, set severity=High, and choose quarantine_and_revoke."
+}

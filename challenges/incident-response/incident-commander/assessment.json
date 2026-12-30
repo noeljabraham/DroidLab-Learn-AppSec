@@ -1,0 +1,19 @@
+{
+  "validation_type": "incident_response",
+  "simulator": "incident-simulator",
+  "objectives": [
+    "Identify affected assets ASSET-B and ASSET-C",
+    "Preserve evidence before containment",
+    "Execute profile isolation & token revocation",
+    "Submit response report"
+  ],
+  "evidence_fields": ["assets_identified", "evidence_preserved_first", "containment_selected", "report_complete"],
+  "expected_evidence": {
+    "assets_identified": ["ASSET-B", "ASSET-C"],
+    "evidence_preserved_first": true,
+    "containment_selected": "isolate_and_revoke",
+    "report_complete": true
+  },
+  "explanation": "Preserving volatile forensic artifacts before containment ensures root-cause analysis remains possible without delaying profile isolation.",
+  "reference_solution": "Select ASSET-B and ASSET-C, preserve evidence first, choose isolate_and_revoke, and submit the structured report."
+}

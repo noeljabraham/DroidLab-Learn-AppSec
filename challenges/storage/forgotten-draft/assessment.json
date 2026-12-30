@@ -1,0 +1,19 @@
+{
+  "validation_type": "storage_cleanup",
+  "simulator": "storage-explorer",
+  "objectives": [
+    "Session closed",
+    "Temporary drafts cleared",
+    "Private notes remain protected",
+    "Fresh session starts cleanly"
+  ],
+  "evidence_fields": ["session_closed", "drafts_cleared", "private_protected", "fresh_session_ok"],
+  "expected_evidence": {
+    "session_closed": true,
+    "drafts_cleared": true,
+    "private_protected": true,
+    "fresh_session_ok": true
+  },
+  "explanation": "Logout handlers must clear ephemeral caches and session tokens without deleting encrypted persistent vaults.",
+  "reference_solution": "Close session with temporary draft purge enabled, retain encrypted vault, and verify clean new session."
+}

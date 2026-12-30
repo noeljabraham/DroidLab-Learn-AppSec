@@ -1,0 +1,57 @@
+{
+  "id": "LAB-097",
+  "module": "Android security engineering",
+  "title": "Writing defensive unit tests",
+  "level": "Advanced",
+  "minutes": 5,
+  "requires": [],
+  "app": "ShopEasy",
+  "scene": "Quantity rule is 1 through 5 inclusive. Choose boundary tests.",
+  "theory": "Values on both sides catch off-by-one errors.",
+  "objective": "Label quantity 6 when the valid range is 1 to 5.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "0, 1, 5, 6",
+    "2, 3"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic ShopEasy case.",
+    "Label quantity 6 when the valid range is 1 to 5.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Values on both sides catch off-by-one errors."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "CODE",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/risks",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Values on both sides catch off-by-one errors."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Label quantity 6 when the valid range is 1 to 5",
+    "options": [
+      "Rejected",
+      "Accepted",
+      "Accepted if repeated"
+    ],
+    "target": 0
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "LAB-080",
+  "module": "Mobile threats and incident response",
+  "title": "Completing an incident response report",
+  "level": "Intermediate",
+  "minutes": 5,
+  "requires": [],
+  "app": "Agent",
+  "scene": "An incident report names a cause without confirming evidence. Edit the conclusion.",
+  "theory": "Confidence labels protect the integrity of conclusions.",
+  "objective": "Classify an unconfirmed root cause in the report.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Present suspicion as fact",
+    "Separate observations from hypotheses"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic Agent case.",
+    "Classify an unconfirmed root cause in the report.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Confidence labels protect the integrity of conclusions."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PRIVACY",
+  "refs": [
+    "https://developer.android.com/training/permissions/usage-notes",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Confidence labels protect the integrity of conclusions."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Classify an unconfirmed root cause in the report",
+    "options": [
+      "Verified fact",
+      "Hypothesis",
+      "Observed timestamp"
+    ],
+    "target": 1
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "LAB-018",
+  "module": "Permissions and privacy",
+  "title": "One-time permission behavior",
+  "level": "Beginner",
+  "minutes": 5,
+  "requires": [],
+  "app": "PhotoBox",
+  "scene": "The tester selected Only this time and returned the next day. Plan a capture.",
+  "theory": "Temporary access can lapse between sessions.",
+  "objective": "Set the permission state for a new session after temporary access expires.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Check permission again",
+    "Assume a lasting grant"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic PhotoBox case.",
+    "Set the permission state for a new session after temporary access expires.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Temporary access can lapse between sessions."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PRIVACY",
+  "refs": [
+    "https://developer.android.com/training/permissions/requesting",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Temporary access can lapse between sessions."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Set the permission state for a new session after temporary access expires",
+    "options": [
+      "Always restricted",
+      "Needs check",
+      "Always allowed"
+    ],
+    "target": 1
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "LAB-048",
+  "module": "Network security",
+  "title": "Managing offline application behavior",
+  "level": "Intermediate",
+  "minutes": 5,
+  "requires": [],
+  "app": "PocketBank",
+  "scene": "A transfer loses connectivity after submission. Choose retry behavior.",
+  "theory": "Idempotent reconciliation limits duplicate transactions.",
+  "objective": "Select the request identifier after a timeout for operation OP7.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Create a fresh transfer immediately",
+    "Reconcile by operation ID first"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic PocketBank case.",
+    "Select the request identifier after a timeout for operation OP7.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Idempotent reconciliation limits duplicate transactions."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "NETWORK",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/security-config",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Idempotent reconciliation limits duplicate transactions."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Select the request identifier after a timeout for operation OP7",
+    "options": [
+      "New OP8",
+      "No identifier",
+      "OP7"
+    ],
+    "target": 2
+  }
+}

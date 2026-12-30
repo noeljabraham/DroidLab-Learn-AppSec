@@ -1,0 +1,57 @@
+{
+  "id": "LAB-062",
+  "module": "Mobile digital forensics",
+  "title": "Digital chain of custody",
+  "level": "Intermediate",
+  "minutes": 5,
+  "requires": [],
+  "app": "Agent",
+  "scene": "Log E7 shows collection and analysis but no handoff. Fill the gap.",
+  "theory": "A custody record makes possession traceable.",
+  "objective": "Match a missing transfer between collection and analysis.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Record sender, receiver, time and purpose",
+    "Repeat the case title"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic Agent case.",
+    "Match a missing transfer between collection and analysis.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "A custody record makes possession traceable."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "STORAGE",
+  "refs": [
+    "https://developer.android.com/training/data-storage",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "A custody record makes possession traceable."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Match a missing transfer between collection and analysis",
+    "options": [
+      "Analysis to archive",
+      "Archive to disposal",
+      "Collector to examiner"
+    ],
+    "target": 2
+  }
+}

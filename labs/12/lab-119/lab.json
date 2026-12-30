@@ -1,0 +1,58 @@
+{
+  "id": "LAB-119",
+  "module": "Capstone projects",
+  "title": "Enterprise mobile compliance project",
+  "level": "Advanced",
+  "minutes": 5,
+  "requires": [],
+  "app": "DeviceCare",
+  "scene": "Fleet policy has two overdue exceptions. Choose a final deliverable.",
+  "theory": "Averages conceal unresolved devices.",
+  "objective": "Count remediation owners to assign for two overdue records with one owner each.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "One fleet average only",
+    "Owner, deadline and retest for each exception"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic DeviceCare case.",
+    "Count remediation owners to assign for two overdue records with one owner each.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Averages conceal unresolved devices."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "CODE",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/security-tips",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "25 points · Model the data flow and identify who can access the DeviceCare fixture.",
+    "25 points · Explain and implement this control — Two assignments.",
+    "25 points · Attach a repeatable positive and negative test including expected and observed outcomes.",
+    "25 points · Document remaining risk and justify the following conclusion — Averages conceal unresolved devices."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Count remediation owners to assign for two overdue records with one owner each",
+    "options": [
+      "Two assignments",
+      "One fleet average",
+      "No assignments"
+    ],
+    "target": 0
+  }
+}

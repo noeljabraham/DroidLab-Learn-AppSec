@@ -1,0 +1,57 @@
+{
+  "id": "LAB-004",
+  "module": "Android fundamentals",
+  "title": "Understanding application identities",
+  "level": "Beginner",
+  "minutes": 5,
+  "requires": [],
+  "app": "CampusConnect",
+  "scene": "Two packages display Campus. Their application IDs end in .test and .demo. Identify the demo build.",
+  "theory": "Labels can coincide across packages.",
+  "objective": "Select a unique installed identity.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Match the .demo application ID",
+    "Match the visible title"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic CampusConnect case.",
+    "Select a unique installed identity.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Labels can coincide across packages."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PLATFORM",
+  "refs": [
+    "https://developer.android.com/guide/components/fundamentals",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Labels can coincide across packages."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Select a unique installed identity",
+    "options": [
+      "academy.campus.demo",
+      "Campus",
+      "Demo icon"
+    ],
+    "target": 0
+  }
+}

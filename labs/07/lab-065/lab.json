@@ -1,0 +1,57 @@
+{
+  "id": "LAB-065",
+  "module": "Mobile digital forensics",
+  "title": "Examining prepared message records",
+  "level": "Intermediate",
+  "minutes": 5,
+  "requires": [],
+  "app": "ChatSpace",
+  "scene": "Message M3 has sent 09:01, delivered 09:04, read unknown. State the latest proven event.",
+  "theory": "Delivery alone cannot prove reading.",
+  "objective": "Enter a report status for the read receipt.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Read at 09:04",
+    "Delivered at 09:04"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic ChatSpace case.",
+    "Enter a report status for the read receipt.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Delivery alone cannot prove reading."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "STORAGE",
+  "refs": [
+    "https://developer.android.com/training/data-storage",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Delivery alone cannot prove reading."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Enter a report status for the read receipt",
+    "options": [
+      "Confirmed at 09:04",
+      "Confirmed at 09:01",
+      "Unknown"
+    ],
+    "target": 2
+  }
+}

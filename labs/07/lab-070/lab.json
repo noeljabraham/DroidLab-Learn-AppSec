@@ -1,0 +1,57 @@
+{
+  "id": "LAB-070",
+  "module": "Mobile digital forensics",
+  "title": "Writing a mobile investigation report",
+  "level": "Intermediate",
+  "minutes": 5,
+  "requires": [],
+  "app": "Agent",
+  "scene": "A log ends at 16:00 with no later records. Choose defensible report language.",
+  "theory": "Missing observations do not prove inactivity.",
+  "objective": "Set confidence in activity after the log cutoff.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "No records available after 16:00",
+    "No activity occurred after 16:00"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic Agent case.",
+    "Set confidence in activity after the log cutoff.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Missing observations do not prove inactivity."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "STORAGE",
+  "refs": [
+    "https://developer.android.com/training/data-storage",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Missing observations do not prove inactivity."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Set confidence in activity after the log cutoff",
+    "options": [
+      "Certainly active",
+      "Unknown",
+      "Certainly inactive"
+    ],
+    "target": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "validation_type": "timeline_reconstruction",
+  "simulator": "timeline-explorer",
+  "objectives": [
+    "Normalize all timestamps to UTC",
+    "Reconstruct chronological sequence",
+    "Identify initial anomalous event"
+  ],
+  "evidence_fields": ["ordered_ids", "utc_normalized", "initial_anomaly"],
+  "expected_evidence": {
+    "ordered_ids": ["EV-3", "EV-1", "EV-4", "EV-2", "EV-5"],
+    "utc_normalized": true,
+    "initial_anomaly": "EV-1"
+  },
+  "explanation": "Normalizing mixed timezone offsets to UTC prevents false causality during mobile incident investigations.",
+  "reference_solution": "Convert offsets to UTC: EV-3 (09:05Z), EV-1 (09:10Z, anomalous permission grant), EV-4 (09:15Z), EV-2 (09:20Z), EV-5 (09:25Z)."
+}

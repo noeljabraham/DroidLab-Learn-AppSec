@@ -1,0 +1,57 @@
+{
+  "id": "LAB-082",
+  "module": "Enterprise mobile security",
+  "title": "Work profile concepts",
+  "level": "Advanced",
+  "minutes": 5,
+  "requires": [],
+  "app": "CampusConnect",
+  "scene": "Two copies of Mail exist. Choose the one for class data.",
+  "theory": "The badge distinguishes the managed profile.",
+  "objective": "Select the managed mail context.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Work-badged Mail",
+    "Personal Mail"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic CampusConnect case.",
+    "Select the managed mail context.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "The badge distinguishes the managed profile."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PLATFORM",
+  "refs": [
+    "https://developer.android.com/work/managed-profiles",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "The badge distinguishes the managed profile."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Select the managed mail context",
+    "options": [
+      "Public browser",
+      "Work profile",
+      "Personal profile"
+    ],
+    "target": 1
+  }
+}

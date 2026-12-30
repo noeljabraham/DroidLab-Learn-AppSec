@@ -1,0 +1,57 @@
+{
+  "id": "LAB-078",
+  "module": "Mobile threats and incident response",
+  "title": "Lost-device response",
+  "level": "Intermediate",
+  "minutes": 5,
+  "requires": [],
+  "app": "CampusConnect",
+  "scene": "A managed test tablet is reported missing. Choose a first response.",
+  "theory": "Prompt reporting limits exposure.",
+  "objective": "Set the missing tablet session state.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Report loss and revoke active sessions",
+    "Wait for a billing cycle"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic CampusConnect case.",
+    "Set the missing tablet session state.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Prompt reporting limits exposure."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PRIVACY",
+  "refs": [
+    "https://developer.android.com/training/permissions/usage-notes",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Prompt reporting limits exposure."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Set the missing tablet session state",
+    "options": [
+      "Extended",
+      "Revoked",
+      "Active"
+    ],
+    "target": 1
+  }
+}

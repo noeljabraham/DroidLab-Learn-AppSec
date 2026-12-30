@@ -1,0 +1,26 @@
+{
+  "id": "CTF-003",
+  "lab_id": "LAB-057",
+  "title": "Private Messages",
+  "category": "Privacy",
+  "difficulty": "Easy",
+  "points": 100,
+  "estimated_minutes": 12,
+  "environment_type": "emulator_or_browser",
+  "assessment_type": "browser_simulation",
+  "flag_mechanism": "per_participant",
+  "version": "1.0",
+  "initial_state": "ChatSpace displays full message body and sender details on the lock screen (VISIBILITY_PUBLIC).",
+  "objectives": [
+    "Hide sensitive message content on the lock screen.",
+    "Retain a generic notification ('New message') when locked.",
+    "Preserve full authorized in-app message viewing."
+  ],
+  "rules": ["Do not disable all notifications; preserve utility while protecting privacy."],
+  "resources": ["Notification Privacy Simulator", "ChatSpace notification channel config"],
+  "reset_instructions": "Reset notification visibility to VISIBILITY_PUBLIC.",
+  "refs": [
+    "https://developer.android.com/develop/ui/views/notifications/build-notification#lockscreenNotification",
+    "https://mas.owasp.org/MASVS/controls/MASVS-PLATFORM-1"
+  ]
+}

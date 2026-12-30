@@ -1,0 +1,10 @@
+{
+  "events": [
+    {"id": "AL-101", "device": "DEV-04", "signal": "OS security patch verified", "noise": true},
+    {"id": "AL-102", "device": "DEV-09", "signal": "Cleartext HTTP attempt blocked by policy", "noise": false},
+    {"id": "AL-103", "device": "DEV-02", "signal": "Routine battery optimization check", "noise": true},
+    {"id": "AL-104", "device": "DEV-09", "signal": "Screen lock policy drift detected", "noise": false},
+    {"id": "AL-105", "device": "DEV-07", "signal": "Scheduled backup completed", "noise": true},
+    {"id": "AL-106", "device": "DEV-09", "signal": "Exported service accessed without signature permission", "noise": false}
+  ]
+}

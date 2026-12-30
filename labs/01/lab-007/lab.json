@@ -1,0 +1,57 @@
+{
+  "id": "LAB-007",
+  "module": "Android fundamentals",
+  "title": "Exploring application-private storage",
+  "level": "Beginner",
+  "minutes": 5,
+  "requires": [],
+  "app": "SecureFiles",
+  "scene": "A draft must disappear on uninstall and stay inside the sandbox. Choose a path.",
+  "theory": "Internal files are scoped to the app.",
+  "objective": "Classify a draft at filesDir/d1.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Public Downloads",
+    "filesDir"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic SecureFiles case.",
+    "Classify a draft at filesDir/d1.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Internal files are scoped to the app."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PLATFORM",
+  "refs": [
+    "https://developer.android.com/guide/components/fundamentals",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Internal files are scoped to the app."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Classify a draft at filesDir/d1",
+    "options": [
+      "Shared download",
+      "Internal app data",
+      "Public media"
+    ],
+    "target": 1
+  }
+}

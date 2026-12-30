@@ -1,0 +1,57 @@
+{
+  "id": "LAB-076",
+  "module": "Mobile threats and incident response",
+  "title": "Reviewing simulated security alerts",
+  "level": "Intermediate",
+  "minutes": 5,
+  "requires": [],
+  "app": "Agent",
+  "scene": "An alert claims active recording but the evidence is an old grant only. Decide certainty.",
+  "theory": "A grant permits access without proving use.",
+  "objective": "Tag a microphone grant without access history.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Confirm ongoing capture",
+    "Investigate recent usage"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic Agent case.",
+    "Tag a microphone grant without access history.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "A grant permits access without proving use."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PRIVACY",
+  "refs": [
+    "https://developer.android.com/training/permissions/usage-notes",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "A grant permits access without proving use."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Tag a microphone grant without access history",
+    "options": [
+      "Confirmed upload",
+      "Capability only",
+      "Confirmed recording"
+    ],
+    "target": 1
+  }
+}

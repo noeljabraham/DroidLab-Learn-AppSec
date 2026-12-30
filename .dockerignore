@@ -1,0 +1,5 @@
+**
+!requirements.txt
+!apps/server/**
+!apps/web/public/labs.json
+**/__pycache__/

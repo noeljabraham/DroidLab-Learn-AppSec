@@ -1,0 +1,57 @@
+{
+  "id": "LAB-054",
+  "module": "Secure application development",
+  "title": "Application input validation",
+  "level": "Intermediate",
+  "minutes": 5,
+  "requires": [],
+  "app": "ShopEasy",
+  "scene": "The stock limit is 5. A submitted quantity is 8. Choose the rule.",
+  "theory": "Business limits need validation at the processing boundary.",
+  "objective": "Set the highest permitted quantity with five items in stock.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Enforce the range at submission",
+    "Rely on a disabled button"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic ShopEasy case.",
+    "Set the highest permitted quantity with five items in stock.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Business limits need validation at the processing boundary."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "CODE",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/risks",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Business limits need validation at the processing boundary."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Set the highest permitted quantity with five items in stock",
+    "options": [
+      "5",
+      "6",
+      "8"
+    ],
+    "target": 0
+  }
+}

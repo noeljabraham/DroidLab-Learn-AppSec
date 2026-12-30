@@ -1,0 +1,57 @@
+{
+  "id": "LAB-077",
+  "module": "Mobile threats and incident response",
+  "title": "Responding to excessive permission requests",
+  "level": "Intermediate",
+  "minutes": 5,
+  "requires": [],
+  "app": "PhotoBox",
+  "scene": "A crop tool requests contacts after selecting a photo. Respond.",
+  "theory": "Cropping an image needs no address book.",
+  "objective": "Choose a functional test after a contacts denial.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Grant just in case",
+    "Deny and check cropping still works"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic PhotoBox case.",
+    "Choose a functional test after a contacts denial.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Cropping an image needs no address book."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PRIVACY",
+  "refs": [
+    "https://developer.android.com/training/permissions/usage-notes",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Cropping an image needs no address book."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Choose a functional test after a contacts denial",
+    "options": [
+      "Crop a synthetic image",
+      "Send a message",
+      "Import all contacts"
+    ],
+    "target": 0
+  }
+}

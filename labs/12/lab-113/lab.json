@@ -1,0 +1,58 @@
+{
+  "id": "LAB-113",
+  "module": "Capstone projects",
+  "title": "Protected personal notes application",
+  "level": "Advanced",
+  "minutes": 5,
+  "requires": [],
+  "app": "VaultNotes",
+  "scene": "A notes project must survive rotation and protect data at rest. Choose a review plan.",
+  "theory": "State recovery and storage protection require independent checks.",
+  "objective": "Select the protected notes negative test.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Test recreation and encrypted persistence",
+    "Inspect colors only"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic VaultNotes case.",
+    "Select the protected notes negative test.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "State recovery and storage protection require independent checks."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "CODE",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/security-tips",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "25 points · Model the data flow and identify who can access the VaultNotes fixture.",
+    "25 points · Explain and implement this control — No plaintext in persisted draft.",
+    "25 points · Attach a repeatable positive and negative test including expected and observed outcomes.",
+    "25 points · Document remaining risk and justify the following conclusion — State recovery and storage protection require independent checks."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Select the protected notes negative test",
+    "options": [
+      "Save animation plays",
+      "No plaintext in persisted draft",
+      "Editor launches"
+    ],
+    "target": 1
+  }
+}

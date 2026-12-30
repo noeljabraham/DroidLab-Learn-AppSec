@@ -1,0 +1,57 @@
+{
+  "id": "LAB-060",
+  "module": "Secure application development",
+  "title": "Secure application release checklist",
+  "level": "Intermediate",
+  "minutes": 5,
+  "requires": [],
+  "app": "Agent",
+  "scene": "Release candidate reports debuggable=true. Decide the release gate.",
+  "theory": "Test success alone cannot establish release configuration.",
+  "objective": "Configure the final release artifact.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Approve because tests passed",
+    "Block until a non-debug artifact is verified"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic Agent case.",
+    "Configure the final release artifact.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Test success alone cannot establish release configuration."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "CODE",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/risks",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Test success alone cannot establish release configuration."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Configure the final release artifact",
+    "options": [
+      "debuggable=true",
+      "Skip release check",
+      "debuggable=false"
+    ],
+    "target": 2
+  }
+}

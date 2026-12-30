@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgres:17.6-alpine
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+      POSTGRES_DB: academy
+    volumes:
+      - academy:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "academy"]
+      interval: 5s
+      retries: 12
+  classroom:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8787:8787"
+    environment:
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?Set ADMIN_TOKEN}
+      DATABASE_URL: postgresql://postgres:${DB_PASSWORD}@db/academy
+      INSTITUTION: ${INSTITUTION:-DroidLab}
+volumes:
+  academy:

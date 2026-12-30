@@ -1,0 +1,57 @@
+{
+  "id": "LAB-019",
+  "module": "Permissions and privacy",
+  "title": "Implementing the Android photo picker",
+  "level": "Beginner",
+  "minutes": 5,
+  "requires": [],
+  "app": "PhotoBox",
+  "scene": "An avatar editor needs one existing image. Select a contract.",
+  "theory": "The picker limits access to selected media.",
+  "objective": "Set maximum selectable avatars.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "PickVisualMedia for one image",
+    "Request full library access"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic PhotoBox case.",
+    "Set maximum selectable avatars.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "The picker limits access to selected media."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PRIVACY",
+  "refs": [
+    "https://developer.android.com/training/data-storage/shared/photopicker",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "The picker limits access to selected media."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Set maximum selectable avatars",
+    "options": [
+      "5",
+      "1",
+      "Unlimited"
+    ],
+    "target": 1
+  }
+}

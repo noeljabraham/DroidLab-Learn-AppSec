@@ -1,0 +1,57 @@
+{
+  "id": "LAB-006",
+  "module": "Android fundamentals",
+  "title": "Understanding Android permissions",
+  "level": "Beginner",
+  "minutes": 5,
+  "requires": [],
+  "app": "PhotoBox",
+  "scene": "The user declines camera access but selects a saved image. Choose a fallback.",
+  "theory": "A picker selection does not require capturing a new photo.",
+  "objective": "Choose the permission-free feature to retain.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Keep the picker available",
+    "Close the editor"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic PhotoBox case.",
+    "Choose the permission-free feature to retain.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "A picker selection does not require capturing a new photo."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PLATFORM",
+  "refs": [
+    "https://developer.android.com/guide/components/fundamentals",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "A picker selection does not require capturing a new photo."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Choose the permission-free feature to retain",
+    "options": [
+      "Record video",
+      "Start camera",
+      "Browse selected image"
+    ],
+    "target": 2
+  }
+}

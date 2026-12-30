@@ -1,0 +1,57 @@
+{
+  "id": "LAB-026",
+  "module": "Secure data storage",
+  "title": "Removing unnecessary sensitive data",
+  "level": "Beginner",
+  "minutes": 5,
+  "requires": [],
+  "app": "ShopEasy",
+  "scene": "The receipt needs a transaction ID only. Remove the surplus value.",
+  "theory": "The retained identifier is enough for reconciliation.",
+  "objective": "Select the field needed for transaction reconciliation.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Delete the full delivery address",
+    "Delete the transaction ID"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic ShopEasy case.",
+    "Select the field needed for transaction reconciliation.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "The retained identifier is enough for reconciliation."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "STORAGE",
+  "refs": [
+    "https://developer.android.com/training/data-storage",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "The retained identifier is enough for reconciliation."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Select the field needed for transaction reconciliation",
+    "options": [
+      "Transaction ID",
+      "Contact list",
+      "Delivery address"
+    ],
+    "target": 0
+  }
+}

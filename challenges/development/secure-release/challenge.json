@@ -1,0 +1,27 @@
+{
+  "id": "CTF-007",
+  "lab_id": "LAB-060",
+  "title": "The Secure Release",
+  "category": "Secure development",
+  "difficulty": "Hard",
+  "points": 350,
+  "estimated_minutes": 30,
+  "environment_type": "browser",
+  "assessment_type": "secure_coding",
+  "flag_mechanism": "per_participant",
+  "version": "1.0",
+  "initial_state": "Release candidate manifest & network_security_config.xml have insecure defaults.",
+  "objectives": [
+    "Set android:exported=\"false\" on internal components.",
+    "Disable cleartextTrafficPermitted in network_security_config.xml.",
+    "Disable debuggable flag and sensitive log output for release.",
+    "Enforce strict input validation on deep-link parameters."
+  ],
+  "rules": ["All 4 release hardening controls must pass together."],
+  "resources": ["Manifest & Network Config Editor", "Release Security Checklist"],
+  "reset_instructions": "Restore insecure release candidate configuration.",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/security-config",
+    "https://mas.owasp.org/MASVS/controls/MASVS-PLATFORM-1"
+  ]
+}

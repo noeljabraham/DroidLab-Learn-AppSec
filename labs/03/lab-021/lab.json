@@ -1,0 +1,57 @@
+{
+  "id": "LAB-021",
+  "module": "Secure data storage",
+  "title": "Classifying sensitive application data",
+  "level": "Beginner",
+  "minutes": 5,
+  "requires": [],
+  "app": "HealthRecord",
+  "scene": "Record R7 includes a diagnosis and theme. Apply a confidentiality label.",
+  "theory": "Clinical details warrant stronger controls than display preferences.",
+  "objective": "Select the field to exclude from ordinary support exports.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Restrict the diagnosis",
+    "Restrict only the theme"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic HealthRecord case.",
+    "Select the field to exclude from ordinary support exports.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Clinical details warrant stronger controls than display preferences."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "STORAGE",
+  "refs": [
+    "https://developer.android.com/training/data-storage",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Clinical details warrant stronger controls than display preferences."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Select the field to exclude from ordinary support exports",
+    "options": [
+      "Screen density",
+      "Theme",
+      "Diagnosis"
+    ],
+    "target": 2
+  }
+}

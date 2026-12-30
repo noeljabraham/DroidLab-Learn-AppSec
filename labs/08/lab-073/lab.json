@@ -1,0 +1,57 @@
+{
+  "id": "LAB-073",
+  "module": "Mobile threats and incident response",
+  "title": "SMS phishing awareness",
+  "level": "Intermediate",
+  "minutes": 5,
+  "requires": [],
+  "app": "ChatSpace",
+  "scene": "A text urges immediate account verification via an unfamiliar link. Respond.",
+  "theory": "An independent channel avoids trusting an unsolicited destination.",
+  "objective": "Set a verification channel for an urgent link.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Follow the message link",
+    "Open the known service independently"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic ChatSpace case.",
+    "Set a verification channel for an urgent link.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "An independent channel avoids trusting an unsolicited destination."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PRIVACY",
+  "refs": [
+    "https://developer.android.com/training/permissions/usage-notes",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "An independent channel avoids trusting an unsolicited destination."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Set a verification channel for an urgent link",
+    "options": [
+      "Known support contact",
+      "Message reply address",
+      "Sender-provided link"
+    ],
+    "target": 0
+  }
+}

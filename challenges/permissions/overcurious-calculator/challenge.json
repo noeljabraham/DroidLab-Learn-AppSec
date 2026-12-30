@@ -1,0 +1,28 @@
+{
+  "id": "CTF-001",
+  "lab_id": "LAB-001",
+  "title": "The Overcurious Calculator",
+  "category": "Android permissions",
+  "difficulty": "Easy",
+  "points": 100,
+  "estimated_minutes": 10,
+  "environment_type": "emulator_or_browser",
+  "assessment_type": "genuine_android_practical",
+  "flag_mechanism": "completion_token",
+  "version": "1.0",
+  "initial_state": "CalcPlus is installed with Camera, Microphone, Contacts, and Location permissions granted.",
+  "objectives": [
+    "Deny Camera, Microphone, Contacts, and Location permissions for CalcPlus.",
+    "Verify arithmetic calculation (e.g. 2 + 3 = 5) still functions without those permissions."
+  ],
+  "rules": [
+    "Apply least-privilege principles.",
+    "Do not uninstall or disable CalcPlus."
+  ],
+  "resources": ["CalcPlus training app", "Permission Manager simulator"],
+  "reset_instructions": "Re-grant all four runtime permissions and clear calculation state.",
+  "refs": [
+    "https://developer.android.com/training/permissions/requesting",
+    "https://mas.owasp.org/MASVS/controls/MASVS-PLATFORM-1"
+  ]
+}

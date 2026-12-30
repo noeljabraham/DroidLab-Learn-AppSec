@@ -1,0 +1,57 @@
+{
+  "id": "LAB-101",
+  "module": "Mobile security operations",
+  "title": "Understanding mobile security telemetry",
+  "level": "Advanced",
+  "minutes": 5,
+  "requires": [],
+  "app": "Agent",
+  "scene": "A monitoring event needs counts by app version. Choose minimal fields.",
+  "theory": "Aggregate counts require little context.",
+  "objective": "Select an aggregation key for event counts per release.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Version and event type",
+    "Entire message and address book"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic Agent case.",
+    "Select an aggregation key for event counts per release.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Aggregate counts require little context."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PRIVACY",
+  "refs": [
+    "https://developer.android.com/training/permissions/usage-notes",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Aggregate counts require little context."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Select an aggregation key for event counts per release",
+    "options": [
+      "Message text",
+      "Email address",
+      "Version"
+    ],
+    "target": 2
+  }
+}

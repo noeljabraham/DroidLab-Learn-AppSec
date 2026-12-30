@@ -1,0 +1,17 @@
+{
+  "validation_type": "session_lifecycle",
+  "simulator": "session-simulator",
+  "objectives": [
+    "Enforce session expiration",
+    "Require reauthentication on expiry",
+    "Clear token store on logout"
+  ],
+  "evidence_fields": ["expiry_enforced", "reauth_required", "logout_cleared"],
+  "expected_evidence": {
+    "expiry_enforced": true,
+    "reauth_required": true,
+    "logout_cleared": true
+  },
+  "explanation": "Session tokens must have bounded lifetimes, reject expired timestamps, and be purged completely upon logout.",
+  "reference_solution": "Enable strict expiry check (now < expiresAt), prompt reauthentication on expiry, and purge token on logout."
+}

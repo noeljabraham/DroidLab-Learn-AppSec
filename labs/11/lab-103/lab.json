@@ -1,0 +1,57 @@
+{
+  "id": "LAB-103",
+  "module": "Mobile security operations",
+  "title": "Classifying simulated security alerts",
+  "level": "Advanced",
+  "minutes": 5,
+  "requires": [],
+  "app": "DeviceCare",
+  "scene": "A policy warning was followed by a verified update and fresh pass. Classify current state.",
+  "theory": "A later pass supersedes the prior result for current status.",
+  "objective": "Choose the newest policy record for current status.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Still confirmed failing",
+    "Resolved with evidence"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic DeviceCare case.",
+    "Choose the newest policy record for current status.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "A later pass supersedes the prior result for current status."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PRIVACY",
+  "refs": [
+    "https://developer.android.com/training/permissions/usage-notes",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "A later pass supersedes the prior result for current status."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Choose the newest policy record for current status",
+    "options": [
+      "Oldest installation",
+      "Previous warning",
+      "Verified pass"
+    ],
+    "target": 2
+  }
+}

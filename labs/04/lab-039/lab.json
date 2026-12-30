@@ -1,0 +1,57 @@
+{
+  "id": "LAB-039",
+  "module": "Authentication and identity",
+  "title": "Reauthentication for sensitive actions",
+  "level": "Beginner",
+  "minutes": 5,
+  "requires": [],
+  "app": "PocketBank",
+  "scene": "A signed-in learner changes the payout destination. Choose a gate.",
+  "theory": "A sensitive change merits a fresh identity check.",
+  "objective": "Select the event that needs a fresh identity challenge.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Request recent authentication",
+    "Check that a profile photo exists"
+  ],
+  "answer": 0,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic PocketBank case.",
+    "Select the event that needs a fresh identity challenge.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "A sensitive change merits a fresh identity check."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "AUTH",
+  "refs": [
+    "https://developer.android.com/privacy-and-security/security-tips",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "A sensitive change merits a fresh identity check."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Select the event that needs a fresh identity challenge",
+    "options": [
+      "Read help",
+      "Edit payout account",
+      "Change theme"
+    ],
+    "target": 1
+  }
+}

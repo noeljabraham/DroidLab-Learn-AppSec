@@ -1,0 +1,26 @@
+{
+  "id": "CTF-005",
+  "lab_id": "LAB-035",
+  "title": "Session Expired",
+  "category": "Authentication",
+  "difficulty": "Medium",
+  "points": 200,
+  "estimated_minutes": 20,
+  "environment_type": "browser",
+  "assessment_type": "secure_coding",
+  "flag_mechanism": "per_participant",
+  "version": "1.0",
+  "initial_state": "CampusConnect student portal accepts expired session tokens and leaves tokens cached after logout.",
+  "objectives": [
+    "Enforce strict server-side/local session expiration check.",
+    "Require reauthentication for expired sessions.",
+    "Clear session tokens and state on logout."
+  ],
+  "rules": ["Use synthetic student portal identities only."],
+  "resources": ["Session Management Simulator", "CampusConnect AuthLifecycle workbook"],
+  "reset_instructions": "Restore unvalidated session cache.",
+  "refs": [
+    "https://developer.android.com/training/sign-in/credential-manager",
+    "https://mas.owasp.org/MASVS/controls/MASVS-AUTH-2"
+  ]
+}

@@ -1,0 +1,5 @@
+[
+  {"index": 0, "cost": 35, "text": "Identify both ASSET-B and ASSET-C from the alert feed."},
+  {"index": 1, "cost": 70, "text": "Always preserve volatile evidence/logs BEFORE performing destructive wipe or reset."},
+  {"index": 2, "cost": 105, "text": "Isolate the work profile, revoke synthetic tokens, and include root cause + containment in the report."}
+]

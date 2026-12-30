@@ -1,0 +1,19 @@
+{
+  "validation_type": "release_hardening",
+  "simulator": "manifest-editor",
+  "objectives": [
+    "Internal component exported=false",
+    "Cleartext traffic disabled",
+    "Debuggable & sensitive logs disabled",
+    "Input validation enforced"
+  ],
+  "evidence_fields": ["exported_false", "cleartext_disabled", "logs_redacted", "input_validated"],
+  "expected_evidence": {
+    "exported_false": true,
+    "cleartext_disabled": true,
+    "logs_redacted": true,
+    "input_validated": true
+  },
+  "explanation": "Production Android releases require least-privilege component visibility, HTTPS-only transport, no debuggable flag or secret logging, and validated inputs.",
+  "reference_solution": "Set exported=false, cleartextTrafficPermitted=false, debuggable=false/redacted logs, and input bounds 1..99."
+}

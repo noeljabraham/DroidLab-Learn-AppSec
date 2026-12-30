@@ -1,0 +1,57 @@
+{
+  "id": "LAB-110",
+  "module": "Mobile security operations",
+  "title": "Operating a simulated mobile SOC",
+  "level": "Advanced",
+  "minutes": 5,
+  "requires": [],
+  "app": "Agent",
+  "scene": "Two alerts share a correlation ID. A third has only a similar title. Group the queue.",
+  "theory": "Shared identifiers support a stronger initial association.",
+  "objective": "Set the incident grouping key.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Merge all three automatically",
+    "Link the matching IDs for review"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic Agent case.",
+    "Set the incident grouping key.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Shared identifiers support a stronger initial association."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PRIVACY",
+  "refs": [
+    "https://developer.android.com/training/permissions/usage-notes",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Shared identifiers support a stronger initial association."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Set the incident grouping key",
+    "options": [
+      "Display color",
+      "Correlation ID",
+      "Alert title"
+    ],
+    "target": 1
+  }
+}

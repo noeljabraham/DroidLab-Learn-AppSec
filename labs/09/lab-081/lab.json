@@ -1,0 +1,57 @@
+{
+  "id": "LAB-081",
+  "module": "Enterprise mobile security",
+  "title": "Enterprise device security fundamentals",
+  "level": "Advanced",
+  "minutes": 5,
+  "requires": [],
+  "app": "DeviceCare",
+  "scene": "A corporate enrollment record lacks a policy owner. Assign responsibility.",
+  "theory": "Individual accountability supports review.",
+  "objective": "Select the policy change audit principal.",
+  "question": "Which response best fits the evidence?",
+  "choices": [
+    "Shared unrestricted login",
+    "Named administrator with scoped rights"
+  ],
+  "answer": 1,
+  "version": "1.0.0",
+  "configuration": "Browser or dedicated API 30+ AVD",
+  "initial": "Unconfigured case with no selected response.",
+  "reset": "Reset to clear the fixture value and case response.",
+  "tasks": [
+    "Inspect the synthetic DeviceCare case.",
+    "Select the policy change audit principal.",
+    "Choose a response and submit both decisions."
+  ],
+  "hints": [
+    "Compare the available values with the constraint in the case.",
+    "Individual accountability supports review."
+  ],
+  "evidence": "Applied fixture value and case response",
+  "check": "decision",
+  "weights": [
+    60,
+    40
+  ],
+  "standard": "PLATFORM",
+  "refs": [
+    "https://developer.android.com/work/managed-profiles",
+    "https://mas.owasp.org/MASVS/"
+  ],
+  "rubric": [
+    "Identify the relevant constraint in the fixture.",
+    "Justify the selected control with a repeatable test.",
+    "Individual accountability supports review."
+  ],
+  "pass": 100,
+  "fixture": {
+    "prompt": "Select the policy change audit principal",
+    "options": [
+      "Shared login",
+      "Anonymous operator",
+      "Named administrator"
+    ],
+    "target": 2
+  }
+}
