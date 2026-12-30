@@ -16,6 +16,7 @@ test-results/
 dist/
 .ruff_cache/
 .DS_Store
+target/
 
 # Project generation, planning, architecture, and handoff docs
 ARCHITECTURE.md

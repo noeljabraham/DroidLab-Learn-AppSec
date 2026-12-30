@@ -11,6 +11,7 @@
     "assessment_type": "genuine_android_practical",
     "flag_mechanism": "completion_token",
     "version": "1.0",
+    "description": "# The Overcurious Calculator\n\nCalcPlus is a newly installed utility calculator that unexpectedly requests access to the device Camera, Microphone, Contacts, and Location.\n\nYour mission as a mobile security engineer is to enforce the principle of least privilege: revoke all four unnecessary runtime permissions while confirming that CalcPlus still performs arithmetic calculations normally.",
     "initial_state": "CalcPlus is installed with Camera, Microphone, Contacts, and Location permissions granted.",
     "objectives": [
       "Deny Camera, Microphone, Contacts, and Location permissions for CalcPlus.",
@@ -29,7 +30,6 @@
       "https://developer.android.com/training/permissions/requesting",
       "https://mas.owasp.org/MASVS/controls/MASVS-PLATFORM-1"
     ],
-    "description": "# The Overcurious Calculator\n\nCalcPlus is a newly installed utility calculator that unexpectedly requests access to the device Camera, Microphone, Contacts, and Location.\n\nYour mission as a mobile security engineer is to enforce the principle of least privilege: revoke all four unnecessary runtime permissions while confirming that CalcPlus still performs arithmetic calculations normally.",
     "hints": [
       {
         "index": 0,
@@ -47,6 +47,7 @@
         "text": "Return to CalcPlus and compute 2 + 3 = to verify core arithmetic functionality remains intact."
       }
     ],
+    "fixtures": {},
     "assessment": {
       "validation_type": "permission_and_function",
       "simulator": "permission-manager",
@@ -65,16 +66,16 @@
         "calc_ok"
       ],
       "expected_evidence": {
-        "camera_denied": true,
         "mic_denied": true,
-        "contacts_denied": true,
         "location_denied": true,
+        "camera_denied": true,
+        "contacts_denied": true,
         "calc_ok": true
       },
       "explanation": "A calculator requires no dangerous runtime permissions. Revoking Camera, Microphone, Contacts, and Location enforces least privilege without degrading core arithmetic.",
-      "reference_solution": "Deny all 4 dangerous permissions in Android Settings (or Permission Manager) and run 2 + 3 = in CalcPlus."
+      "reference_solution": "Deny all 4 dangerous permissions in Android Settings (or Permission Manager) and run 2 + 3 = in CalcPlus.",
+      "static_flag": ""
     },
-    "fixtures": {},
     "path": "challenges/permissions/overcurious-calculator"
   },
   {
@@ -89,6 +90,7 @@
     "assessment_type": "browser_simulation",
     "flag_mechanism": "per_participant",
     "version": "1.0",
+    "description": "# The Forgotten Draft\n\nVaultNotes allows learners to compose sensitive notes and save temporary drafts. However, when a user logs out, synthetic temporary drafts remain readable in `cache/drafts/draft_tmp_01.txt`.\n\nConfigure the logout cleanup lifecycle so temporary drafts are purged and the session is closed, while keeping encrypted private notes intact for authorized re-login.",
     "initial_state": "VaultNotes retains synthetic temporary drafts in app-private cache after logout.",
     "objectives": [
       "Close the active user session.",
@@ -108,7 +110,6 @@
       "https://developer.android.com/training/data-storage/app-specific",
       "https://mas.owasp.org/MASVS/controls/MASVS-STORAGE-1"
     ],
-    "description": "# The Forgotten Draft\n\nVaultNotes allows learners to compose sensitive notes and save temporary drafts. However, when a user logs out, synthetic temporary drafts remain readable in `cache/drafts/draft_tmp_01.txt`.\n\nConfigure the logout cleanup lifecycle so temporary drafts are purged and the session is closed, while keeping encrypted private notes intact for authorized re-login.",
     "hints": [
       {
         "index": 0,
@@ -126,6 +127,7 @@
         "text": "Start a fresh session and confirm draft_tmp_01.txt is absent while private_vault.enc remains."
       }
     ],
+    "fixtures": {},
     "assessment": {
       "validation_type": "storage_cleanup",
       "simulator": "storage-explorer",
@@ -142,15 +144,15 @@
         "fresh_session_ok"
       ],
       "expected_evidence": {
-        "session_closed": true,
-        "drafts_cleared": true,
         "private_protected": true,
-        "fresh_session_ok": true
+        "fresh_session_ok": true,
+        "session_closed": true,
+        "drafts_cleared": true
       },
       "explanation": "Logout handlers must clear ephemeral caches and session tokens without deleting encrypted persistent vaults.",
-      "reference_solution": "Close session with temporary draft purge enabled, retain encrypted vault, and verify clean new session."
+      "reference_solution": "Close session with temporary draft purge enabled, retain encrypted vault, and verify clean new session.",
+      "static_flag": ""
     },
-    "fixtures": {},
     "path": "challenges/storage/forgotten-draft"
   },
   {
@@ -165,6 +167,7 @@
     "assessment_type": "browser_simulation",
     "flag_mechanism": "per_participant",
     "version": "1.0",
+    "description": "# Private Messages\n\nChatSpace currently renders full synthetic message previews on the Android lock screen, exposing sensitive details to anyone nearby.\n\nConfigure the notification channel and `NotificationCompat.Builder` visibility so the lock screen shows only a generic public version (`New message`) while authorized in-app viewing remains functional.",
     "initial_state": "ChatSpace displays full message body and sender details on the lock screen (VISIBILITY_PUBLIC).",
     "objectives": [
       "Hide sensitive message content on the lock screen.",
@@ -183,7 +186,6 @@
       "https://developer.android.com/develop/ui/views/notifications/build-notification#lockscreenNotification",
       "https://mas.owasp.org/MASVS/controls/MASVS-PLATFORM-1"
     ],
-    "description": "# Private Messages\n\nChatSpace currently renders full synthetic message previews on the Android lock screen, exposing sensitive details to anyone nearby.\n\nConfigure the notification channel and `NotificationCompat.Builder` visibility so the lock screen shows only a generic public version (`New message`) while authorized in-app viewing remains functional.",
     "hints": [
       {
         "index": 0,
@@ -201,6 +203,7 @@
         "text": "Verify the lock screen displays 'New message' and unlocked in-app view still shows the full thread."
       }
     ],
+    "fixtures": {},
     "assessment": {
       "validation_type": "notification_privacy",
       "simulator": "notification-privacy",
@@ -215,14 +218,14 @@
         "in_app_functional"
       ],
       "expected_evidence": {
-        "sensitive_hidden": true,
+        "in_app_functional": true,
         "generic_visible": true,
-        "in_app_functional": true
+        "sensitive_hidden": true
       },
       "explanation": "VISIBILITY_PRIVATE with a sanitized publicVersion prevents shoulder-surfing on the lock screen without breaking notification delivery.",
-      "reference_solution": "Configure VISIBILITY_PRIVATE and set publicVersion to 'New message'."
+      "reference_solution": "Configure VISIBILITY_PRIVATE and set publicVersion to 'New message'.",
+      "static_flag": ""
     },
-    "fixtures": {},
     "path": "challenges/privacy/private-messages"
   },
   {
@@ -237,6 +240,7 @@
     "assessment_type": "prepared_evidence",
     "flag_mechanism": "per_participant",
     "version": "1.0",
+    "description": "# The Missing Timeline\n\nA training device reported an unexpected configuration change. You have been given a prepared synthetic evidence package containing fictional messages, event logs, call records, image EXIF metadata, and application events recorded across different timezone offsets (`+00:00`, `-05:00`, `+04:00`).\n\nNormalize every timestamp to UTC, reconstruct the true chronological sequence, and identify the initial anomalous event.",
     "initial_state": "Five synthetic evidence artifacts with mixed UTC and local timezone offsets are loaded.",
     "objectives": [
       "Normalize all artifact timestamps to UTC.",
@@ -255,7 +259,6 @@
       "https://developer.android.com/privacy-and-security/risks",
       "https://mas.owasp.org/MASVS/controls/MASVS-STORAGE-2"
     ],
-    "description": "# The Missing Timeline\n\nA training device reported an unexpected configuration change. You have been given a prepared synthetic evidence package containing fictional messages, event logs, call records, image EXIF metadata, and application events recorded across different timezone offsets (`+00:00`, `-05:00`, `+04:00`).\n\nNormalize every timestamp to UTC, reconstruct the true chronological sequence, and identify the initial anomalous event.",
     "hints": [
       {
         "index": 0,
@@ -273,6 +276,9 @@
         "text": "Order the events by UTC: EV-3 (09:05Z) -> EV-1 (09:10Z) -> EV-4 (09:15Z) -> EV-2 (09:20Z) -> EV-5 (09:25Z)."
       }
     ],
+    "fixtures": {
+      "evidence_bundle.json": "{\n  \"artifacts\": [\n    {\"id\": \"EV-1\", \"source\": \"app_event\", \"timestamp\": \"2026-10-12T04:10:00-05:00\", \"summary\": \"Unexpected runtime permission grant recorded\"},\n    {\"id\": \"EV-2\", \"source\": \"message\", \"timestamp\": \"2026-10-12T13:20:00+04:00\", \"summary\": \"Synthetic alert SMS received by test alias\"},\n    {\"id\": \"EV-3\", \"source\": \"call_log\", \"timestamp\": \"2026-10-12T09:05:00+00:00\", \"summary\": \"Outbound synthetic test call completed\"},\n    {\"id\": \"EV-4\", \"source\": \"exif_metadata\", \"timestamp\": \"2026-10-12T09:15:00+00:00\", \"summary\": \"PhotoBox synthetic fixture image saved\"},\n    {\"id\": \"EV-5\", \"source\": \"system_log\", \"timestamp\": \"2026-10-12T13:25:00+04:00\", \"summary\": \"DeviceCare compliance check flagged policy drift\"}\n  ]\n}\n"
+    },
     "assessment": {
       "validation_type": "timeline_reconstruction",
       "simulator": "timeline-explorer",
@@ -298,10 +304,8 @@
         "initial_anomaly": "EV-1"
       },
       "explanation": "Normalizing mixed timezone offsets to UTC prevents false causality during mobile incident investigations.",
-      "reference_solution": "Convert offsets to UTC: EV-3 (09:05Z), EV-1 (09:10Z, anomalous permission grant), EV-4 (09:15Z), EV-2 (09:20Z), EV-5 (09:25Z)."
-    },
-    "fixtures": {
-      "evidence_bundle.json": "{\n  \"artifacts\": [\n    {\"id\": \"EV-1\", \"source\": \"app_event\", \"timestamp\": \"2026-10-12T04:10:00-05:00\", \"summary\": \"Unexpected runtime permission grant recorded\"},\n    {\"id\": \"EV-2\", \"source\": \"message\", \"timestamp\": \"2026-10-12T13:20:00+04:00\", \"summary\": \"Synthetic alert SMS received by test alias\"},\n    {\"id\": \"EV-3\", \"source\": \"call_log\", \"timestamp\": \"2026-10-12T09:05:00+00:00\", \"summary\": \"Outbound synthetic test call completed\"},\n    {\"id\": \"EV-4\", \"source\": \"exif_metadata\", \"timestamp\": \"2026-10-12T09:15:00+00:00\", \"summary\": \"PhotoBox synthetic fixture image saved\"},\n    {\"id\": \"EV-5\", \"source\": \"system_log\", \"timestamp\": \"2026-10-12T13:25:00+04:00\", \"summary\": \"DeviceCare compliance check flagged policy drift\"}\n  ]\n}\n"
+      "reference_solution": "Convert offsets to UTC: EV-3 (09:05Z), EV-1 (09:10Z, anomalous permission grant), EV-4 (09:15Z), EV-2 (09:20Z), EV-5 (09:25Z).",
+      "static_flag": ""
     },
     "path": "challenges/forensics/missing-timeline"
   },
@@ -317,6 +321,7 @@
     "assessment_type": "secure_coding",
     "flag_mechanism": "per_participant",
     "version": "1.0",
+    "description": "# Session Expired\n\nThe fictional CampusConnect student portal currently trusts cached session tokens even after their `expiresAt` timestamp has passed, and fails to clear the token store on logout.\n\nConfigure and validate the session lifecycle so expired tokens trigger reauthentication and logout performs complete token cleanup.",
     "initial_state": "CampusConnect student portal accepts expired session tokens and leaves tokens cached after logout.",
     "objectives": [
       "Enforce strict server-side/local session expiration check.",
@@ -335,7 +340,6 @@
       "https://developer.android.com/training/sign-in/credential-manager",
       "https://mas.owasp.org/MASVS/controls/MASVS-AUTH-2"
     ],
-    "description": "# Session Expired\n\nThe fictional CampusConnect student portal currently trusts cached session tokens even after their `expiresAt` timestamp has passed, and fails to clear the token store on logout.\n\nConfigure and validate the session lifecycle so expired tokens trigger reauthentication and logout performs complete token cleanup.",
     "hints": [
       {
         "index": 0,
@@ -353,6 +357,7 @@
         "text": "Ensure logout() nulls out both in-memory and persistent session tokens."
       }
     ],
+    "fixtures": {},
     "assessment": {
       "validation_type": "session_lifecycle",
       "simulator": "session-simulator",
@@ -367,14 +372,14 @@
         "logout_cleared"
       ],
       "expected_evidence": {
-        "expiry_enforced": true,
         "reauth_required": true,
-        "logout_cleared": true
+        "logout_cleared": true,
+        "expiry_enforced": true
       },
       "explanation": "Session tokens must have bounded lifetimes, reject expired timestamps, and be purged completely upon logout.",
-      "reference_solution": "Enable strict expiry check (now < expiresAt), prompt reauthentication on expiry, and purge token on logout."
+      "reference_solution": "Enable strict expiry check (now < expiresAt), prompt reauthentication on expiry, and purge token on logout.",
+      "static_flag": ""
     },
-    "fixtures": {},
     "path": "challenges/authentication/session-expired"
   },
   {
@@ -389,6 +394,7 @@
     "assessment_type": "prepared_evidence",
     "flag_mechanism": "per_participant",
     "version": "1.0",
+    "description": "# The Silent Alert\n\nYour Mobile SecOps dashboard received six synthetic telemetry events from a training fleet. Three are routine background updates, while three represent a correlated policy violation (unapproved cleartext endpoint + disabled lock screen + unexpected exported service).\n\nIdentify the relevant alerts, classify the incident severity as `High`, and select the appropriate containment action.",
     "initial_state": "Synthetic mobile security event stream contains 6 alerts (3 benign, 3 correlated high-risk).",
     "objectives": [
       "Filter relevant security alerts from noise.",
@@ -407,7 +413,6 @@
       "https://developer.android.com/privacy-and-security/risks",
       "https://mas.owasp.org/MASVS/controls/MASVS-RESILIENCE-1"
     ],
-    "description": "# The Silent Alert\n\nYour Mobile SecOps dashboard received six synthetic telemetry events from a training fleet. Three are routine background updates, while three represent a correlated policy violation (unapproved cleartext endpoint + disabled lock screen + unexpected exported service).\n\nIdentify the relevant alerts, classify the incident severity as `High`, and select the appropriate containment action.",
     "hints": [
       {
         "index": 0,
@@ -425,6 +430,9 @@
         "text": "Classify severity as High and select 'Quarantine training profile & revoke session'."
       }
     ],
+    "fixtures": {
+      "alert_stream.json": "{\n  \"events\": [\n    {\"id\": \"AL-101\", \"device\": \"DEV-04\", \"signal\": \"OS security patch verified\", \"noise\": true},\n    {\"id\": \"AL-102\", \"device\": \"DEV-09\", \"signal\": \"Cleartext HTTP attempt blocked by policy\", \"noise\": false},\n    {\"id\": \"AL-103\", \"device\": \"DEV-02\", \"signal\": \"Routine battery optimization check\", \"noise\": true},\n    {\"id\": \"AL-104\", \"device\": \"DEV-09\", \"signal\": \"Screen lock policy drift detected\", \"noise\": false},\n    {\"id\": \"AL-105\", \"device\": \"DEV-07\", \"signal\": \"Scheduled backup completed\", \"noise\": true},\n    {\"id\": \"AL-106\", \"device\": \"DEV-09\", \"signal\": \"Exported service accessed without signature permission\", \"noise\": false}\n  ]\n}\n"
+    },
     "assessment": {
       "validation_type": "secops_triage",
       "simulator": "secops-console",
@@ -448,10 +456,8 @@
         "containment": "quarantine_and_revoke"
       },
       "explanation": "Correlating multiple low-noise signals across network, device posture, and manifest policy reveals high-severity drift requiring profile quarantine.",
-      "reference_solution": "Select AL-102, AL-104, AL-106, set severity=High, and choose quarantine_and_revoke."
-    },
-    "fixtures": {
-      "alert_stream.json": "{\n  \"events\": [\n    {\"id\": \"AL-101\", \"device\": \"DEV-04\", \"signal\": \"OS security patch verified\", \"noise\": true},\n    {\"id\": \"AL-102\", \"device\": \"DEV-09\", \"signal\": \"Cleartext HTTP attempt blocked by policy\", \"noise\": false},\n    {\"id\": \"AL-103\", \"device\": \"DEV-02\", \"signal\": \"Routine battery optimization check\", \"noise\": true},\n    {\"id\": \"AL-104\", \"device\": \"DEV-09\", \"signal\": \"Screen lock policy drift detected\", \"noise\": false},\n    {\"id\": \"AL-105\", \"device\": \"DEV-07\", \"signal\": \"Scheduled backup completed\", \"noise\": true},\n    {\"id\": \"AL-106\", \"device\": \"DEV-09\", \"signal\": \"Exported service accessed without signature permission\", \"noise\": false}\n  ]\n}\n"
+      "reference_solution": "Select AL-102, AL-104, AL-106, set severity=High, and choose quarantine_and_revoke.",
+      "static_flag": ""
     },
     "path": "challenges/operations/silent-alert"
   },
@@ -467,6 +473,7 @@
     "assessment_type": "secure_coding",
     "flag_mechanism": "per_participant",
     "version": "1.0",
+    "description": "# The Secure Release\n\nBefore publishing the fictional ShopEasy v2.4 training build, you must remediate four release-blocking security findings:\n\n1. An internal sync receiver is marked `android:exported=\"true\"`.\n2. `network_security_config.xml` allows `cleartextTrafficPermitted=\"true\"`.\n3. `android:debuggable=\"true\"` and verbose token logging are enabled.\n4. Deep-link quantity input lacks bounds validation (`1..99`).\n\nComplete the release security checklist and verify all four controls.",
     "initial_state": "Release candidate manifest & network_security_config.xml have insecure defaults.",
     "objectives": [
       "Set android:exported=\"false\" on internal components.",
@@ -486,7 +493,6 @@
       "https://developer.android.com/privacy-and-security/security-config",
       "https://mas.owasp.org/MASVS/controls/MASVS-PLATFORM-1"
     ],
-    "description": "# The Secure Release\n\nBefore publishing the fictional ShopEasy v2.4 training build, you must remediate four release-blocking security findings:\n\n1. An internal sync receiver is marked `android:exported=\"true\"`.\n2. `network_security_config.xml` allows `cleartextTrafficPermitted=\"true\"`.\n3. `android:debuggable=\"true\"` and verbose token logging are enabled.\n4. Deep-link quantity input lacks bounds validation (`1..99`).\n\nComplete the release security checklist and verify all four controls.",
     "hints": [
       {
         "index": 0,
@@ -504,6 +510,7 @@
         "text": "Enable strict input bounds (1..99) and redact sensitive logs in release builds."
       }
     ],
+    "fixtures": {},
     "assessment": {
       "validation_type": "release_hardening",
       "simulator": "manifest-editor",
@@ -522,13 +529,13 @@
       "expected_evidence": {
         "exported_false": true,
         "cleartext_disabled": true,
-        "logs_redacted": true,
-        "input_validated": true
+        "input_validated": true,
+        "logs_redacted": true
       },
       "explanation": "Production Android releases require least-privilege component visibility, HTTPS-only transport, no debuggable flag or secret logging, and validated inputs.",
-      "reference_solution": "Set exported=false, cleartextTrafficPermitted=false, debuggable=false/redacted logs, and input bounds 1..99."
+      "reference_solution": "Set exported=false, cleartextTrafficPermitted=false, debuggable=false/redacted logs, and input bounds 1..99.",
+      "static_flag": ""
     },
-    "fixtures": {},
     "path": "challenges/development/secure-release"
   },
   {
@@ -543,6 +550,7 @@
     "assessment_type": "prepared_evidence",
     "flag_mechanism": "multi_stage",
     "version": "1.0",
+    "description": "# Incident Commander\n\nAn enterprise training fleet has triggered a multi-stage security incident involving a compromised synthetic test account, an unapproved sideloaded test package on `ASSET-B`, and anomalous token reuse on `ASSET-C`.\n\nLead the response: identify the affected assets, preserve volatile evidence before containment, execute network/profile isolation, and submit a complete response summary.",
     "initial_state": "Multi-stage enterprise incident simulation with 3 affected training assets.",
     "objectives": [
       "Identify all affected training assets.",
@@ -562,7 +570,6 @@
       "https://developer.android.com/enterprise/security",
       "https://mas.owasp.org/MASVS/controls/MASVS-RESILIENCE-1"
     ],
-    "description": "# Incident Commander\n\nAn enterprise training fleet has triggered a multi-stage security incident involving a compromised synthetic test account, an unapproved sideloaded test package on `ASSET-B`, and anomalous token reuse on `ASSET-C`.\n\nLead the response: identify the affected assets, preserve volatile evidence before containment, execute network/profile isolation, and submit a complete response summary.",
     "hints": [
       {
         "index": 0,
@@ -580,6 +587,7 @@
         "text": "Isolate the work profile, revoke synthetic tokens, and include root cause + containment in the report."
       }
     ],
+    "fixtures": {},
     "assessment": {
       "validation_type": "incident_response",
       "simulator": "incident-simulator",
@@ -596,18 +604,18 @@
         "report_complete"
       ],
       "expected_evidence": {
+        "report_complete": true,
+        "containment_selected": "isolate_and_revoke",
+        "evidence_preserved_first": true,
         "assets_identified": [
           "ASSET-B",
           "ASSET-C"
-        ],
-        "evidence_preserved_first": true,
-        "containment_selected": "isolate_and_revoke",
-        "report_complete": true
+        ]
       },
       "explanation": "Preserving volatile forensic artifacts before containment ensures root-cause analysis remains possible without delaying profile isolation.",
-      "reference_solution": "Select ASSET-B and ASSET-C, preserve evidence first, choose isolate_and_revoke, and submit the structured report."
+      "reference_solution": "Select ASSET-B and ASSET-C, preserve evidence first, choose isolate_and_revoke, and submit the structured report.",
+      "static_flag": ""
     },
-    "fixtures": {},
     "path": "challenges/incident-response/incident-commander"
   },
   {
@@ -679,11 +687,13 @@
         "decision_answer": 0
       },
       "explanation": "An activity hosts interactive content. Receivers handle broadcasts.",
-      "reference_solution": "Select target option 0 and answer 0."
-    }
+      "reference_solution": "Select target option 0 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-010",
+    "id": "CTF-009",
     "lab_id": "LAB-003",
     "title": "Navigating the Android development environment (CTF)",
     "category": "Android fundamentals",
@@ -751,11 +761,13 @@
         "decision_answer": 0
       },
       "explanation": "The dedicated virtual device is the only authorized target.",
-      "reference_solution": "Select target option 2 and answer 0."
-    }
+      "reference_solution": "Select target option 2 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-011",
+    "id": "CTF-010",
     "lab_id": "LAB-004",
     "title": "Understanding application identities (CTF)",
     "category": "Android fundamentals",
@@ -823,11 +835,13 @@
         "decision_answer": 0
       },
       "explanation": "Labels can coincide across packages.",
-      "reference_solution": "Select target option 0 and answer 0."
-    }
+      "reference_solution": "Select target option 0 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-012",
+    "id": "CTF-011",
     "lab_id": "LAB-005",
     "title": "Exploring the application lifecycle (CTF)",
     "category": "Android fundamentals",
@@ -895,11 +909,13 @@
         "decision_answer": 1
       },
       "explanation": "A ViewModel survives configuration changes within its scope.",
-      "reference_solution": "Select target option 2 and answer 1."
-    }
+      "reference_solution": "Select target option 2 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-013",
+    "id": "CTF-012",
     "lab_id": "LAB-006",
     "title": "Understanding Android permissions (CTF)",
     "category": "Android fundamentals",
@@ -959,19 +975,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 2,
-        "decision_answer": 0
+        "decision_answer": 0,
+        "fixture_target": 2
       },
       "explanation": "A picker selection does not require capturing a new photo.",
-      "reference_solution": "Select target option 2 and answer 0."
-    }
+      "reference_solution": "Select target option 2 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-014",
+    "id": "CTF-013",
     "lab_id": "LAB-007",
     "title": "Exploring application-private storage (CTF)",
     "category": "Android fundamentals",
@@ -1039,11 +1057,13 @@
         "decision_answer": 1
       },
       "explanation": "Internal files are scoped to the app.",
-      "reference_solution": "Select target option 1 and answer 1."
-    }
+      "reference_solution": "Select target option 1 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-015",
+    "id": "CTF-014",
     "lab_id": "LAB-008",
     "title": "Comparing shared and private storage (CTF)",
     "category": "Android fundamentals",
@@ -1103,19 +1123,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 0,
-        "decision_answer": 0
+        "decision_answer": 0,
+        "fixture_target": 0
       },
       "explanation": "Shared media and internal files serve different audiences.",
-      "reference_solution": "Select target option 0 and answer 0."
-    }
+      "reference_solution": "Select target option 0 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-016",
+    "id": "CTF-015",
     "lab_id": "LAB-009",
     "title": "Understanding application sandboxing (CTF)",
     "category": "Android fundamentals",
@@ -1183,11 +1205,13 @@
         "decision_answer": 1
       },
       "explanation": "Separate UIDs normally isolate app data.",
-      "reference_solution": "Select target option 1 and answer 1."
-    }
+      "reference_solution": "Select target option 1 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-017",
+    "id": "CTF-016",
     "lab_id": "LAB-010",
     "title": "Exploring training application logs (CTF)",
     "category": "Android fundamentals",
@@ -1255,11 +1279,13 @@
         "decision_answer": 0
       },
       "explanation": "A status code explains failure without retaining a session secret.",
-      "reference_solution": "Select target option 0 and answer 0."
-    }
+      "reference_solution": "Select target option 0 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-018",
+    "id": "CTF-017",
     "lab_id": "LAB-011",
     "title": "Android security fundamentals assessment (CTF)",
     "category": "Android fundamentals",
@@ -1319,19 +1345,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 0,
-        "decision_answer": 1
+        "decision_answer": 1,
+        "fixture_target": 0
       },
       "explanation": "A navigation test can expose stale protected state.",
-      "reference_solution": "Select target option 0 and answer 1."
-    }
+      "reference_solution": "Select target option 0 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-019",
+    "id": "CTF-018",
     "lab_id": "LAB-012",
     "title": "Camera permission management (CTF)",
     "category": "Permissions and privacy",
@@ -1391,19 +1419,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 1,
-        "decision_answer": 1
+        "decision_answer": 1,
+        "fixture_target": 1
       },
       "explanation": "An in-context request links capability to purpose.",
-      "reference_solution": "Select target option 1 and answer 1."
-    }
+      "reference_solution": "Select target option 1 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-020",
+    "id": "CTF-019",
     "lab_id": "LAB-013",
     "title": "Microphone privacy (CTF)",
     "category": "Permissions and privacy",
@@ -1471,11 +1501,13 @@
         "decision_answer": 1
       },
       "explanation": "Removing UI alone does not end capture.",
-      "reference_solution": "Select target option 2 and answer 1."
-    }
+      "reference_solution": "Select target option 2 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-021",
+    "id": "CTF-020",
     "lab_id": "LAB-014",
     "title": "Location permission management (CTF)",
     "category": "Permissions and privacy",
@@ -1535,19 +1567,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 1,
-        "decision_answer": 0
+        "decision_answer": 0,
+        "fixture_target": 1
       },
       "explanation": "A manual route can run without location access.",
-      "reference_solution": "Select target option 1 and answer 0."
-    }
+      "reference_solution": "Select target option 1 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-022",
+    "id": "CTF-021",
     "lab_id": "LAB-015",
     "title": "Approximate versus precise location (CTF)",
     "category": "Permissions and privacy",
@@ -1615,11 +1649,13 @@
         "decision_answer": 0
       },
       "explanation": "City forecasts do not require street-level accuracy.",
-      "reference_solution": "Select target option 2 and answer 0."
-    }
+      "reference_solution": "Select target option 2 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-023",
+    "id": "CTF-022",
     "lab_id": "LAB-016",
     "title": "Background location awareness (CTF)",
     "category": "Permissions and privacy",
@@ -1687,11 +1723,13 @@
         "decision_answer": 1
       },
       "explanation": "The requested feature ends when the map closes.",
-      "reference_solution": "Select target option 0 and answer 1."
-    }
+      "reference_solution": "Select target option 0 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-024",
+    "id": "CTF-023",
     "lab_id": "LAB-017",
     "title": "Android privacy dashboard (CTF)",
     "category": "Permissions and privacy",
@@ -1740,7 +1778,7 @@
       }
     ],
     "fixtures": {
-      "fixture": "{\n  \"prompt\": \"Filter the privacy timeline for access after 14:00\",\n  \"options\": [\n    \"13:50 \\u2022 call ended\",\n    \"14:10 \\u2022 microphone\",\n    \"13:45 \\u2022 microphone\"\n  ],\n  \"target\": 1\n}"
+      "fixture": "{\n  \"prompt\": \"Filter the privacy timeline for access after 14:00\",\n  \"options\": [\n    \"13:50 • call ended\",\n    \"14:10 • microphone\",\n    \"13:45 • microphone\"\n  ],\n  \"target\": 1\n}"
     },
     "assessment": {
       "validation_type": "fixture_and_decision",
@@ -1751,19 +1789,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 1,
-        "decision_answer": 1
+        "decision_answer": 1,
+        "fixture_target": 1
       },
       "explanation": "The later event falls outside the reported call window.",
-      "reference_solution": "Select target option 1 and answer 1."
-    }
+      "reference_solution": "Select target option 1 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-025",
+    "id": "CTF-024",
     "lab_id": "LAB-018",
     "title": "One-time permission behavior (CTF)",
     "category": "Permissions and privacy",
@@ -1823,19 +1863,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 1,
-        "decision_answer": 0
+        "decision_answer": 0,
+        "fixture_target": 1
       },
       "explanation": "Temporary access can lapse between sessions.",
-      "reference_solution": "Select target option 1 and answer 0."
-    }
+      "reference_solution": "Select target option 1 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-026",
+    "id": "CTF-025",
     "lab_id": "LAB-019",
     "title": "Implementing the Android photo picker (CTF)",
     "category": "Permissions and privacy",
@@ -1903,11 +1945,13 @@
         "decision_answer": 0
       },
       "explanation": "The picker limits access to selected media.",
-      "reference_solution": "Select target option 1 and answer 0."
-    }
+      "reference_solution": "Select target option 1 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-027",
+    "id": "CTF-026",
     "lab_id": "LAB-020",
     "title": "Privacy-friendly application redesign (CTF)",
     "category": "Permissions and privacy",
@@ -1967,19 +2011,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 1,
-        "decision_answer": 0
+        "decision_answer": 0,
+        "fixture_target": 1
       },
       "explanation": "Retention should follow the attendance purpose.",
-      "reference_solution": "Select target option 1 and answer 0."
-    }
+      "reference_solution": "Select target option 1 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-028",
+    "id": "CTF-027",
     "lab_id": "LAB-021",
     "title": "Classifying sensitive application data (CTF)",
     "category": "Secure data storage",
@@ -2047,11 +2093,13 @@
         "decision_answer": 0
       },
       "explanation": "Clinical details warrant stronger controls than display preferences.",
-      "reference_solution": "Select target option 2 and answer 0."
-    }
+      "reference_solution": "Select target option 2 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-029",
+    "id": "CTF-028",
     "lab_id": "LAB-022",
     "title": "Storing application preferences safely (CTF)",
     "category": "Secure data storage",
@@ -2119,11 +2167,13 @@
         "decision_answer": 0
       },
       "explanation": "A renamed field still holds the secret.",
-      "reference_solution": "Select target option 1 and answer 0."
-    }
+      "reference_solution": "Select target option 1 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-030",
+    "id": "CTF-029",
     "lab_id": "LAB-023",
     "title": "Managing application-private files (CTF)",
     "category": "Secure data storage",
@@ -2191,11 +2241,13 @@
         "decision_answer": 1
       },
       "explanation": "App-generated names keep writes inside the intended directory.",
-      "reference_solution": "Select target option 1 and answer 1."
-    }
+      "reference_solution": "Select target option 1 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-031",
+    "id": "CTF-030",
     "lab_id": "LAB-024",
     "title": "Understanding local databases (CTF)",
     "category": "Secure data storage",
@@ -2255,19 +2307,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 0,
-        "decision_answer": 1
+        "decision_answer": 1,
+        "fixture_target": 0
       },
       "explanation": "Bindings separate supplied values from query syntax.",
-      "reference_solution": "Select target option 0 and answer 1."
-    }
+      "reference_solution": "Select target option 0 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-032",
+    "id": "CTF-031",
     "lab_id": "LAB-025",
     "title": "Protecting sensitive database fields (CTF)",
     "category": "Secure data storage",
@@ -2327,19 +2381,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 1,
-        "decision_answer": 1
+        "decision_answer": 1,
+        "fixture_target": 1
       },
       "explanation": "Encoding provides no confidentiality.",
-      "reference_solution": "Select target option 1 and answer 1."
-    }
+      "reference_solution": "Select target option 1 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-033",
+    "id": "CTF-032",
     "lab_id": "LAB-026",
     "title": "Removing unnecessary sensitive data (CTF)",
     "category": "Secure data storage",
@@ -2399,19 +2455,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 0,
-        "decision_answer": 0
+        "decision_answer": 0,
+        "fixture_target": 0
       },
       "explanation": "The retained identifier is enough for reconciliation.",
-      "reference_solution": "Select target option 0 and answer 0."
-    }
+      "reference_solution": "Select target option 0 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-034",
+    "id": "CTF-033",
     "lab_id": "LAB-027",
     "title": "Android Keystore fundamentals (CTF)",
     "category": "Secure data storage",
@@ -2471,19 +2529,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 1,
-        "decision_answer": 1
+        "decision_answer": 1,
+        "fixture_target": 1
       },
       "explanation": "Keystore can keep key material outside the app process.",
-      "reference_solution": "Select target option 1 and answer 1."
-    }
+      "reference_solution": "Select target option 1 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-035",
+    "id": "CTF-034",
     "lab_id": "LAB-028",
     "title": "Managing temporary files (CTF)",
     "category": "Secure data storage",
@@ -2551,11 +2611,13 @@
         "decision_answer": 0
       },
       "explanation": "Cache eviction has no immediate deadline.",
-      "reference_solution": "Select target option 0 and answer 0."
-    }
+      "reference_solution": "Select target option 0 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-036",
+    "id": "CTF-035",
     "lab_id": "LAB-030",
     "title": "Building a protected notes application (CTF)",
     "category": "Secure data storage",
@@ -2623,11 +2685,13 @@
         "decision_answer": 1
       },
       "explanation": "Round-trip and storage checks cover availability and confidentiality.",
-      "reference_solution": "Select target option 0 and answer 1."
-    }
+      "reference_solution": "Select target option 0 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-037",
+    "id": "CTF-036",
     "lab_id": "LAB-031",
     "title": "Designing a secure login interface (CTF)",
     "category": "Authentication and identity",
@@ -2695,11 +2759,13 @@
         "decision_answer": 0
       },
       "explanation": "Masking reduces incidental disclosure.",
-      "reference_solution": "Select target option 0 and answer 0."
-    }
+      "reference_solution": "Select target option 0 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-038",
+    "id": "CTF-037",
     "lab_id": "LAB-032",
     "title": "Password policy evaluation (CTF)",
     "category": "Authentication and identity",
@@ -2759,19 +2825,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 0,
-        "decision_answer": 0
+        "decision_answer": 0,
+        "fixture_target": 0
       },
       "explanation": "Silent truncation makes different inputs equivalent.",
-      "reference_solution": "Select target option 0 and answer 0."
-    }
+      "reference_solution": "Select target option 0 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-039",
+    "id": "CTF-038",
     "lab_id": "LAB-033",
     "title": "Implementing platform credential management (CTF)",
     "category": "Authentication and identity",
@@ -2839,11 +2907,13 @@
         "decision_answer": 0
       },
       "explanation": "Platform credential providers manage selection and storage.",
-      "reference_solution": "Select target option 1 and answer 0."
-    }
+      "reference_solution": "Select target option 1 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-040",
+    "id": "CTF-039",
     "lab_id": "LAB-034",
     "title": "Biometric authentication simulation (CTF)",
     "category": "Authentication and identity",
@@ -2903,19 +2973,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 1,
-        "decision_answer": 1
+        "decision_answer": 1,
+        "fixture_target": 1
       },
       "explanation": "Only successful authentication can authorize the protected step.",
-      "reference_solution": "Select target option 1 and answer 1."
-    }
+      "reference_solution": "Select target option 1 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-041",
+    "id": "CTF-040",
     "lab_id": "LAB-036",
     "title": "Secure logout (CTF)",
     "category": "Authentication and identity",
@@ -2975,19 +3047,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 2,
-        "decision_answer": 1
+        "decision_answer": 1,
+        "fixture_target": 2
       },
       "explanation": "Logout must cover both ends of the session.",
-      "reference_solution": "Select target option 2 and answer 1."
-    }
+      "reference_solution": "Select target option 2 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-042",
+    "id": "CTF-041",
     "lab_id": "LAB-037",
     "title": "Account recovery design (CTF)",
     "category": "Authentication and identity",
@@ -3047,19 +3121,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 2,
-        "decision_answer": 0
+        "decision_answer": 0,
+        "fixture_target": 2
       },
       "explanation": "Consistent responses limit disclosure of membership.",
-      "reference_solution": "Select target option 2 and answer 0."
-    }
+      "reference_solution": "Select target option 2 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-043",
+    "id": "CTF-042",
     "lab_id": "LAB-038",
     "title": "Multi-factor authentication concepts using test identities (CTF)",
     "category": "Authentication and identity",
@@ -3119,19 +3195,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 0,
-        "decision_answer": 1
+        "decision_answer": 1,
+        "fixture_target": 0
       },
       "explanation": "A possession factor differs from a knowledge factor.",
-      "reference_solution": "Select target option 0 and answer 1."
-    }
+      "reference_solution": "Select target option 0 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-044",
+    "id": "CTF-043",
     "lab_id": "LAB-039",
     "title": "Reauthentication for sensitive actions (CTF)",
     "category": "Authentication and identity",
@@ -3199,11 +3277,13 @@
         "decision_answer": 0
       },
       "explanation": "A sensitive change merits a fresh identity check.",
-      "reference_solution": "Select target option 1 and answer 0."
-    }
+      "reference_solution": "Select target option 1 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-045",
+    "id": "CTF-044",
     "lab_id": "LAB-040",
     "title": "Building a secure authentication flow (CTF)",
     "category": "Authentication and identity",
@@ -3263,19 +3343,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 0,
-        "decision_answer": 1
+        "decision_answer": 1,
+        "fixture_target": 0
       },
       "explanation": "An explicit expiry boundary prevents stale authorization.",
-      "reference_solution": "Select target option 0 and answer 1."
-    }
+      "reference_solution": "Select target option 0 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-046",
+    "id": "CTF-045",
     "lab_id": "LAB-041",
     "title": "Understanding application network requests (CTF)",
     "category": "Network security",
@@ -3324,7 +3406,7 @@
       }
     ],
     "fixtures": {
-      "fixture": "{\n  \"prompt\": \"Label the public flow\",\n  \"options\": [\n    \"B \\u2022 address submission\",\n    \"Both private\",\n    \"A \\u2022 catalog\"\n  ],\n  \"target\": 2\n}"
+      "fixture": "{\n  \"prompt\": \"Label the public flow\",\n  \"options\": [\n    \"B • address submission\",\n    \"Both private\",\n    \"A • catalog\"\n  ],\n  \"target\": 2\n}"
     },
     "assessment": {
       "validation_type": "fixture_and_decision",
@@ -3343,11 +3425,13 @@
         "decision_answer": 1
       },
       "explanation": "The destination address links an order to a person.",
-      "reference_solution": "Select target option 2 and answer 1."
-    }
+      "reference_solution": "Select target option 2 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-047",
+    "id": "CTF-046",
     "lab_id": "LAB-042",
     "title": "Configuring HTTPS for a local training service (CTF)",
     "category": "Network security",
@@ -3407,19 +3491,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 2,
-        "decision_answer": 0
+        "decision_answer": 0,
+        "fixture_target": 2
       },
       "explanation": "The intended host must match the certificate identity.",
-      "reference_solution": "Select target option 2 and answer 0."
-    }
+      "reference_solution": "Select target option 2 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-048",
+    "id": "CTF-047",
     "lab_id": "LAB-043",
     "title": "Android network security configuration (CTF)",
     "category": "Network security",
@@ -3479,19 +3565,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 1,
-        "decision_answer": 0
+        "decision_answer": 0,
+        "fixture_target": 1
       },
       "explanation": "A restrictive policy reduces accidental plaintext requests in clients that honor it.",
-      "reference_solution": "Select target option 1 and answer 0."
-    }
+      "reference_solution": "Select target option 1 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-049",
+    "id": "CTF-048",
     "lab_id": "LAB-044",
     "title": "Understanding certificate validation (CTF)",
     "category": "Network security",
@@ -3559,11 +3647,13 @@
         "decision_answer": 1
       },
       "explanation": "Failed server authentication leaves the transaction unconfirmed.",
-      "reference_solution": "Select target option 2 and answer 1."
-    }
+      "reference_solution": "Select target option 2 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-050",
+    "id": "CTF-049",
     "lab_id": "LAB-045",
     "title": "Reviewing prepared network recordings (CTF)",
     "category": "Network security",
@@ -3623,19 +3713,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 2,
-        "decision_answer": 1
+        "decision_answer": 1,
+        "fixture_target": 2
       },
       "explanation": "The write endpoint corresponds to message submission.",
-      "reference_solution": "Select target option 2 and answer 1."
-    }
+      "reference_solution": "Select target option 2 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-051",
+    "id": "CTF-050",
     "lab_id": "LAB-046",
     "title": "Protecting sensitive request data (CTF)",
     "category": "Network security",
@@ -3703,11 +3795,13 @@
         "decision_answer": 0
       },
       "explanation": "URLs often appear in diagnostics.",
-      "reference_solution": "Select target option 1 and answer 0."
-    }
+      "reference_solution": "Select target option 1 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-052",
+    "id": "CTF-051",
     "lab_id": "LAB-047",
     "title": "Implementing safe network error handling (CTF)",
     "category": "Network security",
@@ -3775,11 +3869,13 @@
         "decision_answer": 1
       },
       "explanation": "An interrupted reply cannot prove that an order failed.",
-      "reference_solution": "Select target option 2 and answer 1."
-    }
+      "reference_solution": "Select target option 2 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-053",
+    "id": "CTF-052",
     "lab_id": "LAB-048",
     "title": "Managing offline application behavior (CTF)",
     "category": "Network security",
@@ -3839,19 +3935,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 2,
-        "decision_answer": 1
+        "decision_answer": 1,
+        "fixture_target": 2
       },
       "explanation": "Idempotent reconciliation limits duplicate transactions.",
-      "reference_solution": "Select target option 2 and answer 1."
-    }
+      "reference_solution": "Select target option 2 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-054",
+    "id": "CTF-053",
     "lab_id": "LAB-049",
     "title": "Secure API client configuration (CTF)",
     "category": "Network security",
@@ -3919,11 +4017,13 @@
         "decision_answer": 0
       },
       "explanation": "Session material belongs only at trusted destinations.",
-      "reference_solution": "Select target option 0 and answer 0."
-    }
+      "reference_solution": "Select target option 0 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-055",
+    "id": "CTF-054",
     "lab_id": "LAB-050",
     "title": "Building a privacy-conscious network client (CTF)",
     "category": "Network security",
@@ -3991,11 +4091,13 @@
         "decision_answer": 1
       },
       "explanation": "Transport protection alone does not minimize collection.",
-      "reference_solution": "Select target option 0 and answer 1."
-    }
+      "reference_solution": "Select target option 0 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-056",
+    "id": "CTF-055",
     "lab_id": "LAB-051",
     "title": "Android manifest fundamentals (CTF)",
     "category": "Secure application development",
@@ -4055,19 +4157,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 2,
-        "decision_answer": 0
+        "decision_answer": 0,
+        "fixture_target": 2
       },
       "explanation": "Removing the declaration eliminates that requested capability.",
-      "reference_solution": "Select target option 2 and answer 0."
-    }
+      "reference_solution": "Select target option 2 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-057",
+    "id": "CTF-056",
     "lab_id": "LAB-052",
     "title": "Configuring component visibility (CTF)",
     "category": "Secure application development",
@@ -4135,11 +4239,13 @@
         "decision_answer": 1
       },
       "explanation": "Internal helpers need no external callers.",
-      "reference_solution": "Select target option 1 and answer 1."
-    }
+      "reference_solution": "Select target option 1 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-058",
+    "id": "CTF-057",
     "lab_id": "LAB-053",
     "title": "Safe intent handling (CTF)",
     "category": "Secure application development",
@@ -4207,11 +4313,13 @@
         "decision_answer": 0
       },
       "explanation": "A path alone cannot identify a trusted destination.",
-      "reference_solution": "Select target option 0 and answer 0."
-    }
+      "reference_solution": "Select target option 0 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-059",
+    "id": "CTF-058",
     "lab_id": "LAB-054",
     "title": "Application input validation (CTF)",
     "category": "Secure application development",
@@ -4271,19 +4379,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 0,
-        "decision_answer": 0
+        "decision_answer": 0,
+        "fixture_target": 0
       },
       "explanation": "Business limits need validation at the processing boundary.",
-      "reference_solution": "Select target option 0 and answer 0."
-    }
+      "reference_solution": "Select target option 0 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-060",
+    "id": "CTF-059",
     "lab_id": "LAB-055",
     "title": "Secure WebView configuration (CTF)",
     "category": "Secure application development",
@@ -4351,11 +4461,13 @@
         "decision_answer": 0
       },
       "explanation": "Unused scripting creates unnecessary capability.",
-      "reference_solution": "Select target option 0 and answer 0."
-    }
+      "reference_solution": "Select target option 0 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-061",
+    "id": "CTF-060",
     "lab_id": "LAB-056",
     "title": "Safe file sharing (CTF)",
     "category": "Secure application development",
@@ -4423,11 +4535,13 @@
         "decision_answer": 0
       },
       "explanation": "Scope should match the file and operation.",
-      "reference_solution": "Select target option 2 and answer 0."
-    }
+      "reference_solution": "Select target option 2 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-062",
+    "id": "CTF-061",
     "lab_id": "LAB-058",
     "title": "Removing sensitive information from logs (CTF)",
     "category": "Secure application development",
@@ -4495,11 +4609,13 @@
         "decision_answer": 0
       },
       "explanation": "A timeout can be diagnosed without financial data.",
-      "reference_solution": "Select target option 2 and answer 0."
-    }
+      "reference_solution": "Select target option 2 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-063",
+    "id": "CTF-062",
     "lab_id": "LAB-059",
     "title": "Dependency maintenance (CTF)",
     "category": "Secure application development",
@@ -4567,11 +4683,13 @@
         "decision_answer": 0
       },
       "explanation": "Pinning preserves reproducibility while tests check compatibility.",
-      "reference_solution": "Select target option 0 and answer 0."
-    }
+      "reference_solution": "Select target option 0 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-064",
+    "id": "CTF-063",
     "lab_id": "LAB-061",
     "title": "Evidence handling fundamentals (CTF)",
     "category": "Mobile digital forensics",
@@ -4631,19 +4749,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 2,
-        "decision_answer": 1
+        "decision_answer": 1,
+        "fixture_target": 2
       },
       "explanation": "A working copy reduces accidental changes to the original.",
-      "reference_solution": "Select target option 2 and answer 1."
-    }
+      "reference_solution": "Select target option 2 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-065",
+    "id": "CTF-064",
     "lab_id": "LAB-062",
     "title": "Digital chain of custody (CTF)",
     "category": "Mobile digital forensics",
@@ -4711,11 +4831,13 @@
         "decision_answer": 0
       },
       "explanation": "A custody record makes possession traceable.",
-      "reference_solution": "Select target option 2 and answer 0."
-    }
+      "reference_solution": "Select target option 2 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-066",
+    "id": "CTF-065",
     "lab_id": "LAB-063",
     "title": "Examining synthetic device information (CTF)",
     "category": "Mobile digital forensics",
@@ -4775,19 +4897,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 2,
-        "decision_answer": 1
+        "decision_answer": 1,
+        "fixture_target": 2
       },
       "explanation": "A user-editable label is weaker than a recorded system field.",
-      "reference_solution": "Select target option 2 and answer 1."
-    }
+      "reference_solution": "Select target option 2 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-067",
+    "id": "CTF-066",
     "lab_id": "LAB-064",
     "title": "Reviewing sample application databases (CTF)",
     "category": "Mobile digital forensics",
@@ -4847,19 +4971,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 0,
-        "decision_answer": 1
+        "decision_answer": 1,
+        "fixture_target": 0
       },
       "explanation": "Rows 11 and 13 meet the condition.",
-      "reference_solution": "Select target option 0 and answer 1."
-    }
+      "reference_solution": "Select target option 0 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-068",
+    "id": "CTF-067",
     "lab_id": "LAB-065",
     "title": "Examining prepared message records (CTF)",
     "category": "Mobile digital forensics",
@@ -4927,11 +5053,13 @@
         "decision_answer": 1
       },
       "explanation": "Delivery alone cannot prove reading.",
-      "reference_solution": "Select target option 2 and answer 1."
-    }
+      "reference_solution": "Select target option 2 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-069",
+    "id": "CTF-068",
     "lab_id": "LAB-066",
     "title": "Reviewing synthetic call records (CTF)",
     "category": "Mobile digital forensics",
@@ -4999,11 +5127,13 @@
         "decision_answer": 0
       },
       "explanation": "A zero duration missed record cannot establish speech.",
-      "reference_solution": "Select target option 1 and answer 0."
-    }
+      "reference_solution": "Select target option 1 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-070",
+    "id": "CTF-069",
     "lab_id": "LAB-067",
     "title": "Understanding image metadata (CTF)",
     "category": "Mobile digital forensics",
@@ -5063,19 +5193,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 2,
-        "decision_answer": 0
+        "decision_answer": 0,
+        "fixture_target": 2
       },
       "explanation": "Subtract two hours to normalize this offset.",
-      "reference_solution": "Select target option 2 and answer 0."
-    }
+      "reference_solution": "Select target option 2 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-071",
+    "id": "CTF-070",
     "lab_id": "LAB-069",
     "title": "Correlating prepared evidence sources (CTF)",
     "category": "Mobile digital forensics",
@@ -5143,11 +5275,13 @@
         "decision_answer": 0
       },
       "explanation": "A shared identifier is more specific than timing.",
-      "reference_solution": "Select target option 1 and answer 0."
-    }
+      "reference_solution": "Select target option 1 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-072",
+    "id": "CTF-071",
     "lab_id": "LAB-070",
     "title": "Writing a mobile investigation report (CTF)",
     "category": "Mobile digital forensics",
@@ -5207,19 +5341,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 1,
-        "decision_answer": 0
+        "decision_answer": 0,
+        "fixture_target": 1
       },
       "explanation": "Missing observations do not prove inactivity.",
-      "reference_solution": "Select target option 1 and answer 0."
-    }
+      "reference_solution": "Select target option 1 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-073",
+    "id": "CTF-072",
     "lab_id": "LAB-071",
     "title": "Recognizing suspicious application behavior (CTF)",
     "category": "Mobile threats and incident response",
@@ -5287,11 +5423,13 @@
         "decision_answer": 1
       },
       "explanation": "The capability exceeds the stated purpose.",
-      "reference_solution": "Select target option 1 and answer 1."
-    }
+      "reference_solution": "Select target option 1 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-074",
+    "id": "CTF-073",
     "lab_id": "LAB-072",
     "title": "Identifying misleading application listings (CTF)",
     "category": "Mobile threats and incident response",
@@ -5359,11 +5497,13 @@
         "decision_answer": 0
       },
       "explanation": "Artwork is easy to reuse.",
-      "reference_solution": "Select target option 2 and answer 0."
-    }
+      "reference_solution": "Select target option 2 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-075",
+    "id": "CTF-074",
     "lab_id": "LAB-073",
     "title": "SMS phishing awareness (CTF)",
     "category": "Mobile threats and incident response",
@@ -5423,19 +5563,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 0,
-        "decision_answer": 1
+        "decision_answer": 1,
+        "fixture_target": 0
       },
       "explanation": "An independent channel avoids trusting an unsolicited destination.",
-      "reference_solution": "Select target option 0 and answer 1."
-    }
+      "reference_solution": "Select target option 0 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-076",
+    "id": "CTF-075",
     "lab_id": "LAB-074",
     "title": "QR code safety (CTF)",
     "category": "Mobile threats and incident response",
@@ -5503,11 +5645,13 @@
         "decision_answer": 0
       },
       "explanation": "Printed context does not verify a destination.",
-      "reference_solution": "Select target option 2 and answer 0."
-    }
+      "reference_solution": "Select target option 2 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-077",
+    "id": "CTF-076",
     "lab_id": "LAB-075",
     "title": "Recognizing suspicious notifications (CTF)",
     "category": "Mobile threats and incident response",
@@ -5567,19 +5711,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 0,
-        "decision_answer": 1
+        "decision_answer": 1,
+        "fixture_target": 0
       },
       "explanation": "Source attribution contradicts the displayed claim.",
-      "reference_solution": "Select target option 0 and answer 1."
-    }
+      "reference_solution": "Select target option 0 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-078",
+    "id": "CTF-077",
     "lab_id": "LAB-077",
     "title": "Responding to excessive permission requests (CTF)",
     "category": "Mobile threats and incident response",
@@ -5639,19 +5785,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 0,
-        "decision_answer": 1
+        "decision_answer": 1,
+        "fixture_target": 0
       },
       "explanation": "Cropping an image needs no address book.",
-      "reference_solution": "Select target option 0 and answer 1."
-    }
+      "reference_solution": "Select target option 0 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-079",
+    "id": "CTF-078",
     "lab_id": "LAB-078",
     "title": "Lost-device response (CTF)",
     "category": "Mobile threats and incident response",
@@ -5711,19 +5859,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 1,
-        "decision_answer": 0
+        "decision_answer": 0,
+        "fixture_target": 1
       },
       "explanation": "Prompt reporting limits exposure.",
-      "reference_solution": "Select target option 1 and answer 0."
-    }
+      "reference_solution": "Select target option 1 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-080",
+    "id": "CTF-079",
     "lab_id": "LAB-079",
     "title": "Mobile incident containment simulation (CTF)",
     "category": "Mobile threats and incident response",
@@ -5783,19 +5933,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 0,
-        "decision_answer": 0
+        "decision_answer": 0,
+        "fixture_target": 0
       },
       "explanation": "Isolation limits continued traffic while retaining context.",
-      "reference_solution": "Select target option 0 and answer 0."
-    }
+      "reference_solution": "Select target option 0 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-081",
+    "id": "CTF-080",
     "lab_id": "LAB-081",
     "title": "Enterprise device security fundamentals (CTF)",
     "category": "Enterprise mobile security",
@@ -5863,11 +6015,13 @@
         "decision_answer": 1
       },
       "explanation": "Individual accountability supports review.",
-      "reference_solution": "Select target option 2 and answer 1."
-    }
+      "reference_solution": "Select target option 2 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-082",
+    "id": "CTF-081",
     "lab_id": "LAB-082",
     "title": "Work profile concepts (CTF)",
     "category": "Enterprise mobile security",
@@ -5927,19 +6081,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 1,
-        "decision_answer": 0
+        "decision_answer": 0,
+        "fixture_target": 1
       },
       "explanation": "The badge distinguishes the managed profile.",
-      "reference_solution": "Select target option 1 and answer 0."
-    }
+      "reference_solution": "Select target option 1 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-083",
+    "id": "CTF-082",
     "lab_id": "LAB-083",
     "title": "Personal and corporate data separation (CTF)",
     "category": "Enterprise mobile security",
@@ -6007,11 +6163,13 @@
         "decision_answer": 1
       },
       "explanation": "The destination must remain within the managed boundary.",
-      "reference_solution": "Select target option 2 and answer 1."
-    }
+      "reference_solution": "Select target option 2 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-084",
+    "id": "CTF-083",
     "lab_id": "LAB-084",
     "title": "Device compliance assessment (CTF)",
     "category": "Enterprise mobile security",
@@ -6079,11 +6237,13 @@
         "decision_answer": 1
       },
       "explanation": "May precedes the stated minimum.",
-      "reference_solution": "Select target option 1 and answer 1."
-    }
+      "reference_solution": "Select target option 1 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-085",
+    "id": "CTF-084",
     "lab_id": "LAB-085",
     "title": "Screen-lock policies (CTF)",
     "category": "Enterprise mobile security",
@@ -6143,19 +6303,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 2,
-        "decision_answer": 0
+        "decision_answer": 0,
+        "fixture_target": 2
       },
       "explanation": "The configured maximum is inclusive.",
-      "reference_solution": "Select target option 2 and answer 0."
-    }
+      "reference_solution": "Select target option 2 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-086",
+    "id": "CTF-085",
     "lab_id": "LAB-086",
     "title": "Application approval policies (CTF)",
     "category": "Enterprise mobile security",
@@ -6223,11 +6385,13 @@
         "decision_answer": 0
       },
       "explanation": "Approval binds identity as well as display text.",
-      "reference_solution": "Select target option 1 and answer 0."
-    }
+      "reference_solution": "Select target option 1 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-087",
+    "id": "CTF-086",
     "lab_id": "LAB-087",
     "title": "Enterprise application distribution simulation (CTF)",
     "category": "Enterprise mobile security",
@@ -6295,11 +6459,13 @@
         "decision_answer": 0
       },
       "explanation": "Staging bounds the impact of regression.",
-      "reference_solution": "Select target option 2 and answer 0."
-    }
+      "reference_solution": "Select target option 2 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-088",
+    "id": "CTF-087",
     "lab_id": "LAB-088",
     "title": "Device inventory management (CTF)",
     "category": "Enterprise mobile security",
@@ -6367,11 +6533,13 @@
         "decision_answer": 1
       },
       "explanation": "Model names repeat across inventory.",
-      "reference_solution": "Select target option 2 and answer 1."
-    }
+      "reference_solution": "Select target option 2 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-089",
+    "id": "CTF-088",
     "lab_id": "LAB-089",
     "title": "Corporate data protection (CTF)",
     "category": "Enterprise mobile security",
@@ -6439,11 +6607,13 @@
         "decision_answer": 0
       },
       "explanation": "Cross-profile sharing needs explicit policy.",
-      "reference_solution": "Select target option 0 and answer 0."
-    }
+      "reference_solution": "Select target option 0 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-090",
+    "id": "CTF-089",
     "lab_id": "LAB-090",
     "title": "Enterprise compliance investigation (CTF)",
     "category": "Enterprise mobile security",
@@ -6511,11 +6681,13 @@
         "decision_answer": 0
       },
       "explanation": "An exception has an end date.",
-      "reference_solution": "Select target option 2 and answer 0."
-    }
+      "reference_solution": "Select target option 2 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-091",
+    "id": "CTF-090",
     "lab_id": "LAB-091",
     "title": "Threat modeling a training application (CTF)",
     "category": "Android security engineering",
@@ -6575,19 +6747,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 2,
-        "decision_answer": 0
+        "decision_answer": 0,
+        "fixture_target": 2
       },
       "explanation": "External input crosses into protected storage.",
-      "reference_solution": "Select target option 2 and answer 0."
-    }
+      "reference_solution": "Select target option 2 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-092",
+    "id": "CTF-091",
     "lab_id": "LAB-092",
     "title": "Identifying sensitive data flows (CTF)",
     "category": "Android security engineering",
@@ -6598,7 +6772,7 @@
     "assessment_type": "browser_simulation",
     "flag_mechanism": "per_participant",
     "version": "1.0.0",
-    "description": "A diagram shows diagnosis \u2192 analytics and theme \u2192 settings. Flag the sensitive transfer.\n\nObjective: Set the destination to review for secondary use.",
+    "description": "A diagram shows diagnosis → analytics and theme → settings. Flag the sensitive transfer.\n\nObjective: Set the destination to review for secondary use.",
     "initial_state": "Unconfigured case with no selected response.",
     "objectives": [
       "Inspect the synthetic HealthRecord case.",
@@ -6655,11 +6829,13 @@
         "decision_answer": 1
       },
       "explanation": "Health data crosses to a secondary recipient.",
-      "reference_solution": "Select target option 2 and answer 1."
-    }
+      "reference_solution": "Select target option 2 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-093",
+    "id": "CTF-092",
     "lab_id": "LAB-093",
     "title": "Data minimization (CTF)",
     "category": "Android security engineering",
@@ -6727,11 +6903,13 @@
         "decision_answer": 1
       },
       "explanation": "A narrow response prevents unnecessary disclosure.",
-      "reference_solution": "Select target option 0 and answer 1."
-    }
+      "reference_solution": "Select target option 0 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-094",
+    "id": "CTF-093",
     "lab_id": "LAB-094",
     "title": "Secure architecture decisions (CTF)",
     "category": "Android security engineering",
@@ -6791,19 +6969,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 0,
-        "decision_answer": 0
+        "decision_answer": 0,
+        "fixture_target": 0
       },
       "explanation": "The service owns transaction state and can enforce policy.",
-      "reference_solution": "Select target option 0 and answer 0."
-    }
+      "reference_solution": "Select target option 0 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-095",
+    "id": "CTF-094",
     "lab_id": "LAB-095",
     "title": "Security requirements documentation (CTF)",
     "category": "Android security engineering",
@@ -6814,7 +6994,7 @@
     "assessment_type": "browser_simulation",
     "flag_mechanism": "per_participant",
     "version": "1.0.0",
-    "description": "Rewrite \u201ckeep exports secure\u201d as a testable requirement.\n\nObjective: Choose a negative test for selected-recipient sharing.",
+    "description": "Rewrite “keep exports secure” as a testable requirement.\n\nObjective: Choose a negative test for selected-recipient sharing.",
     "initial_state": "Unconfigured case with no selected response.",
     "objectives": [
       "Inspect the synthetic SecureFiles case.",
@@ -6871,11 +7051,13 @@
         "decision_answer": 0
       },
       "explanation": "A scoped actor and operation make verification possible.",
-      "reference_solution": "Select target option 0 and answer 0."
-    }
+      "reference_solution": "Select target option 0 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-096",
+    "id": "CTF-095",
     "lab_id": "LAB-096",
     "title": "Reviewing original training application source (CTF)",
     "category": "Android security engineering",
@@ -6943,11 +7125,13 @@
         "decision_answer": 1
       },
       "explanation": "Changing a label leaves content exposed.",
-      "reference_solution": "Select target option 2 and answer 1."
-    }
+      "reference_solution": "Select target option 2 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-097",
+    "id": "CTF-096",
     "lab_id": "LAB-097",
     "title": "Writing defensive unit tests (CTF)",
     "category": "Android security engineering",
@@ -7007,19 +7191,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 0,
-        "decision_answer": 0
+        "decision_answer": 0,
+        "fixture_target": 0
       },
       "explanation": "Values on both sides catch off-by-one errors.",
-      "reference_solution": "Select target option 0 and answer 0."
-    }
+      "reference_solution": "Select target option 0 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-098",
+    "id": "CTF-097",
     "lab_id": "LAB-098",
     "title": "Writing Android security instrumentation tests (CTF)",
     "category": "Android security engineering",
@@ -7087,11 +7273,13 @@
         "decision_answer": 1
       },
       "explanation": "The assertion tests graceful degradation directly.",
-      "reference_solution": "Select target option 1 and answer 1."
-    }
+      "reference_solution": "Select target option 1 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-099",
+    "id": "CTF-098",
     "lab_id": "LAB-099",
     "title": "Mapping controls to OWASP MASVS (CTF)",
     "category": "Android security engineering",
@@ -7159,11 +7347,13 @@
         "decision_answer": 1
       },
       "explanation": "Transport peer authentication belongs to network communication.",
-      "reference_solution": "Select target option 2 and answer 1."
-    }
+      "reference_solution": "Select target option 2 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-100",
+    "id": "CTF-099",
     "lab_id": "LAB-100",
     "title": "Producing an application security review (CTF)",
     "category": "Android security engineering",
@@ -7231,11 +7421,13 @@
         "decision_answer": 0
       },
       "explanation": "A repeatable check links the finding to remediation.",
-      "reference_solution": "Select target option 1 and answer 0."
-    }
+      "reference_solution": "Select target option 1 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-101",
+    "id": "CTF-100",
     "lab_id": "LAB-101",
     "title": "Understanding mobile security telemetry (CTF)",
     "category": "Mobile security operations",
@@ -7295,19 +7487,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 2,
-        "decision_answer": 0
+        "decision_answer": 0,
+        "fixture_target": 2
       },
       "explanation": "Aggregate counts require little context.",
-      "reference_solution": "Select target option 2 and answer 0."
-    }
+      "reference_solution": "Select target option 2 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-102",
+    "id": "CTF-101",
     "lab_id": "LAB-102",
     "title": "Reading structured application events (CTF)",
     "category": "Mobile security operations",
@@ -7367,19 +7561,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 2,
-        "decision_answer": 0
+        "decision_answer": 0,
+        "fixture_target": 2
       },
       "explanation": "The result field sets the outcome.",
-      "reference_solution": "Select target option 2 and answer 0."
-    }
+      "reference_solution": "Select target option 2 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-103",
+    "id": "CTF-102",
     "lab_id": "LAB-103",
     "title": "Classifying simulated security alerts (CTF)",
     "category": "Mobile security operations",
@@ -7439,19 +7635,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 2,
-        "decision_answer": 1
+        "decision_answer": 1,
+        "fixture_target": 2
       },
       "explanation": "A later pass supersedes the prior result for current status.",
-      "reference_solution": "Select target option 2 and answer 1."
-    }
+      "reference_solution": "Select target option 2 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-104",
+    "id": "CTF-103",
     "lab_id": "LAB-104",
     "title": "Investigating unusual permission activity (CTF)",
     "category": "Mobile security operations",
@@ -7519,11 +7717,13 @@
         "decision_answer": 0
       },
       "explanation": "Later access needs a separate explanation.",
-      "reference_solution": "Select target option 2 and answer 0."
-    }
+      "reference_solution": "Select target option 2 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-105",
+    "id": "CTF-104",
     "lab_id": "LAB-105",
     "title": "Reviewing synthetic authentication events (CTF)",
     "category": "Mobile security operations",
@@ -7583,19 +7783,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 1,
-        "decision_answer": 1
+        "decision_answer": 1,
+        "fixture_target": 1
       },
       "explanation": "A pattern warrants investigation without proving identity.",
-      "reference_solution": "Select target option 1 and answer 1."
-    }
+      "reference_solution": "Select target option 1 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-106",
+    "id": "CTF-105",
     "lab_id": "LAB-106",
     "title": "Identifying privacy policy violations (CTF)",
     "category": "Mobile security operations",
@@ -7663,11 +7865,13 @@
         "decision_answer": 1
       },
       "explanation": "The preview exceeded its lifetime by twelve hours.",
-      "reference_solution": "Select target option 0 and answer 1."
-    }
+      "reference_solution": "Select target option 0 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-107",
+    "id": "CTF-106",
     "lab_id": "LAB-107",
     "title": "Creating defensive monitoring rules (CTF)",
     "category": "Mobile security operations",
@@ -7735,11 +7939,13 @@
         "decision_answer": 0
       },
       "explanation": "Both frequency and interval matter.",
-      "reference_solution": "Select target option 1 and answer 0."
-    }
+      "reference_solution": "Select target option 1 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-108",
+    "id": "CTF-107",
     "lab_id": "LAB-108",
     "title": "Prioritizing incidents (CTF)",
     "category": "Mobile security operations",
@@ -7807,11 +8013,13 @@
         "decision_answer": 0
       },
       "explanation": "Current impact on sensitive information takes precedence.",
-      "reference_solution": "Select target option 2 and answer 0."
-    }
+      "reference_solution": "Select target option 2 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-109",
+    "id": "CTF-108",
     "lab_id": "LAB-109",
     "title": "Preparing an incident escalation (CTF)",
     "category": "Mobile security operations",
@@ -7879,11 +8087,13 @@
         "decision_answer": 1
       },
       "explanation": "The receiving team needs actionable context.",
-      "reference_solution": "Select target option 2 and answer 1."
-    }
+      "reference_solution": "Select target option 2 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-110",
+    "id": "CTF-109",
     "lab_id": "LAB-110",
     "title": "Operating a simulated mobile SOC (CTF)",
     "category": "Mobile security operations",
@@ -7943,19 +8153,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 1,
-        "decision_answer": 1
+        "decision_answer": 1,
+        "fixture_target": 1
       },
       "explanation": "Shared identifiers support a stronger initial association.",
-      "reference_solution": "Select target option 1 and answer 1."
-    }
+      "reference_solution": "Select target option 1 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-111",
+    "id": "CTF-110",
     "lab_id": "LAB-111",
     "title": "Secure calculator application (CTF)",
     "category": "Capstone projects",
@@ -8023,11 +8235,13 @@
         "decision_answer": 0
       },
       "explanation": "Arithmetic needs no ambient recording.",
-      "reference_solution": "Select target option 0 and answer 0."
-    }
+      "reference_solution": "Select target option 0 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-112",
+    "id": "CTF-111",
     "lab_id": "LAB-112",
     "title": "Privacy-conscious photo application (CTF)",
     "category": "Capstone projects",
@@ -8087,19 +8301,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 0,
-        "decision_answer": 1
+        "decision_answer": 1,
+        "fixture_target": 0
       },
       "explanation": "Media selection and caption retention are separate boundaries.",
-      "reference_solution": "Select target option 0 and answer 1."
-    }
+      "reference_solution": "Select target option 0 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-113",
+    "id": "CTF-112",
     "lab_id": "LAB-113",
     "title": "Protected personal notes application (CTF)",
     "category": "Capstone projects",
@@ -8167,11 +8383,13 @@
         "decision_answer": 0
       },
       "explanation": "State recovery and storage protection require independent checks.",
-      "reference_solution": "Select target option 1 and answer 0."
-    }
+      "reference_solution": "Select target option 1 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-114",
+    "id": "CTF-113",
     "lab_id": "LAB-114",
     "title": "Secure student portal (CTF)",
     "category": "Capstone projects",
@@ -8239,11 +8457,13 @@
         "decision_answer": 0
       },
       "explanation": "Server-side scoping enforces enrollment.",
-      "reference_solution": "Select target option 0 and answer 0."
-    }
+      "reference_solution": "Select target option 0 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-115",
+    "id": "CTF-114",
     "lab_id": "LAB-115",
     "title": "Privacy-friendly messaging application (CTF)",
     "category": "Capstone projects",
@@ -8311,11 +8531,13 @@
         "decision_answer": 1
       },
       "explanation": "Lock-screen presentation has a different audience.",
-      "reference_solution": "Select target option 1 and answer 1."
-    }
+      "reference_solution": "Select target option 1 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-116",
+    "id": "CTF-115",
     "lab_id": "LAB-116",
     "title": "Secure fictional healthcare application (CTF)",
     "category": "Capstone projects",
@@ -8375,19 +8597,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 1,
-        "decision_answer": 1
+        "decision_answer": 1,
+        "fixture_target": 1
       },
       "explanation": "Scheduling needs limited information.",
-      "reference_solution": "Select target option 1 and answer 1."
-    }
+      "reference_solution": "Select target option 1 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-117",
+    "id": "CTF-116",
     "lab_id": "LAB-117",
     "title": "Secure fictional banking application (CTF)",
     "category": "Capstone projects",
@@ -8455,11 +8679,13 @@
         "decision_answer": 0
       },
       "explanation": "The ledger is the authoritative outcome.",
-      "reference_solution": "Select target option 1 and answer 0."
-    }
+      "reference_solution": "Select target option 1 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-118",
+    "id": "CTF-117",
     "lab_id": "LAB-118",
     "title": "Mobile digital investigation (CTF)",
     "category": "Capstone projects",
@@ -8519,19 +8745,21 @@
         "Choose a response and submit both decisions."
       ],
       "evidence_fields": [
-        "fixture_target",
-        "decision_answer"
+        "decision_answer",
+        "fixture_target"
       ],
       "expected_evidence": {
-        "fixture_target": 0,
-        "decision_answer": 0
+        "decision_answer": 0,
+        "fixture_target": 0
       },
       "explanation": "Temporal proximity cannot establish authorship.",
-      "reference_solution": "Select target option 0 and answer 0."
-    }
+      "reference_solution": "Select target option 0 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-119",
+    "id": "CTF-118",
     "lab_id": "LAB-119",
     "title": "Enterprise mobile compliance project (CTF)",
     "category": "Capstone projects",
@@ -8599,11 +8827,13 @@
         "decision_answer": 1
       },
       "explanation": "Averages conceal unresolved devices.",
-      "reference_solution": "Select target option 0 and answer 1."
-    }
+      "reference_solution": "Select target option 0 and answer 1.",
+      "static_flag": ""
+    },
+    "path": ""
   },
   {
-    "id": "CTF-120",
+    "id": "CTF-119",
     "lab_id": "LAB-120",
     "title": "Complete Android security engineering project (CTF)",
     "category": "Capstone projects",
@@ -8671,7 +8901,9 @@
         "decision_answer": 0
       },
       "explanation": "A full review includes adverse cases and trust boundaries.",
-      "reference_solution": "Select target option 0 and answer 0."
-    }
+      "reference_solution": "Select target option 0 and answer 0.",
+      "static_flag": ""
+    },
+    "path": ""
   }
 ]

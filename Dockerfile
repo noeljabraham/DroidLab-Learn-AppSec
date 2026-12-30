@@ -1,8 +1,19 @@
-FROM python:3.12-slim
-WORKDIR /academy
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-COPY apps/server apps/server
-COPY apps/web/public/labs.json apps/web/public/
-USER 65534:65534
-CMD ["python","-m","uvicorn","apps.server.main:app","--host","0.0.0.0","--port","8787"]
+FROM rust:1.85-slim AS builder
+WORKDIR /app
+COPY Cargo.toml Cargo.lock ./
+COPY crates ./crates
+RUN cargo build --release --bin droidlab-server
+
+FROM debian:bookworm-slim
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
+COPY --from=builder /app/target/release/droidlab-server /usr/local/bin/droidlab-server
+COPY apps/web/public/labs.json apps/web/public/labs.json
+COPY apps/server/index.html apps/server/index.html
+COPY labs ./labs
+COPY challenges ./challenges
+COPY curriculum ./curriculum
+ENV DROIDLAB_ROOT=/app
+ENV BIND_ADDR=0.0.0.0:8787
+EXPOSE 8787
+CMD ["droidlab-server"]
